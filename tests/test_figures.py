@@ -15,6 +15,7 @@ from csixenv.figures import (
     series_from_report,
     to_latex_few_shot_table,
     to_latex_zero_shot_table,
+    to_latex_zero_shot_transform_table,
     write_macros_tex,
 )
 
@@ -80,6 +81,32 @@ def test_build_from_real_log(tmp_path):
     rep = load_eval_report(logs[-1])
     tex = to_latex_zero_shot_table(rep)
     assert r"\end{table}" in tex
+
+
+def test_latex_zero_shot_transform_table(tmp_path):
+    rows = []
+    for i, env in enumerate(ENV_ORDER[:4]):
+        for seed in (42, 43):
+            rows.append(
+                {
+                    "env": env,
+                    "subset": "test",
+                    "loss": "nmse",
+                    "r": 128,
+                    "seed": seed,
+                    "transform_nmse": 0.5 + i * 0.2 + seed * 1e-6,
+                }
+            )
+    report = {"rows": rows}
+    fac = {
+        "results": {
+            "A": {"nmse": {"bootstrap_95ci": {"lo": 1.0, "hi": 1.2}}},
+        }
+    }
+    tex = to_latex_zero_shot_transform_table(report, factorial_report=fac, r=128)
+    assert r"\label{tab:zero_shot_transform}" in tex
+    assert "E4 Raymobtime" in tex
+    assert "[1.0000, 1.2000]" in tex
 
 
 def test_plot_smoke(tmp_path):

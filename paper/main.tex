@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{cite}
 \usepackage{hyperref}
 
 \title{Cross-Environment Generalization of Transform-Domain CSI Compression\\
@@ -37,11 +38,11 @@ controls.
 
 \section{Introduction}
 Deep learning CSI feedback models are typically trained and evaluated on the same
-channel distribution. We ask how transform-domain compression degrades when
-propagation statistics change, and which components of the deployment pipeline
-(beam indices, per-dataset scaling, codec weights) must move together under transfer.
-We enforce train/test separation with cryptographic manifests and namespaced
-preprocessing artifacts (\texttt{by\_fit/<fit\_id>/<env\_id>/}).
+channel distribution~\cite{wen2018csinet,guo2021domain}. We ask how transform-domain
+compression degrades when propagation statistics change, and which components of the
+deployment pipeline (beam indices, per-dataset scaling, codec weights) must move
+together under transfer. We enforce train/test separation with cryptographic manifests
+and namespaced preprocessing artifacts (\texttt{by\_fit/<fit\_id>/<env\_id>/}).
 
 Our contributions are:
 (i)~a leakage-controlled CSI compression protocol with manifest-locked preprocessing
@@ -54,23 +55,45 @@ codec weights; and
 MSE-PCA references, and precoding-aware objectives can lead to different conclusions
 if not reported separately.
 
+\section{Related work}
+\textbf{Deep CSI feedback.}
+CsiNet~\cite{wen2018csinet} established convolutional autoencoders for FDD massive
+MIMO feedback; successors such as CsiNet+~\cite{guo2020csinetplus} and
+TransNet~\cite{ji2021transnet} improve rate--distortion but are still trained and
+tuned on a single channel distribution~\cite{guo2021domain,jiang2019attention}.
+
+\textbf{Transform-domain compression.}
+Classical pipelines compress beamspace or angular-delay representations via DFT
+selection and DCT truncation~\cite{sayeed2002beamspace,rao2014sparsity}, with
+rank-$r$ PCA providing a linear baseline~\cite{jolliffe2002pca}. Our autoencoder is
+PCA-initialized in this domain rather than in raw antenna space.
+
+\textbf{Cross-scenario generalization.}
+Several studies report transfer across scenarios or deployments~\cite{liu2022generalization,wang2020federated}, but rarely freeze preprocessing
+artifacts or separate beam fit, scaling, and codec weights. Without such controls,
+improved test scores can reflect silent reuse of target statistics rather than true
+zero-shot generalization~\cite{kapoor2022leakage}. Our factorial design and
+manifest-locked namespaces address this gap directly.
+
 \section{System and representation}
 The common tensor geometry uses an $8\times8$ UPA ($N_t=64$) with
-$N_{\mathrm{sc}}=256$ OFDM subcarriers. The Sionna environments (E1--E3) use a
-3.5~GHz carrier; Raymobtime E4 is evaluated in its native V2I ray-tracing setting.
-Each user channel undergoes 2D beamspace DFT, selection of
+$N_{\mathrm{sc}}=256$ OFDM subcarriers. The Sionna environments (E1--E3) follow
+3GPP TR~38.901~\cite{3gpp38901} at 3.5~GHz; Raymobtime E4 is evaluated in its
+native V2I ray-tracing setting~\cite{klautau2018raymobtime}. Each user channel
+undergoes 2D beamspace DFT~\cite{sayeed2002beamspace}, selection of
 $N_b=32$ beams fit on the training environment only, unit-power normalization, and
-orthonormal DCT-II with $K=64$ retained coefficients. A per-user CNN autoencoder maps
-$\mathbf{x}\in\mathbb{R}^{2\times 32\times 64}$ to a latent code and back; the same
-architecture is used for both losses. Primary operating point $r\!=\!128$; we also
-sweep $r\in\{32,64,128,256\}$.
+orthonormal DCT-II~\cite{rao2004dct} with $K=64$ retained coefficients. A per-user
+CsiNet-style autoencoder~\cite{wen2018csinet} maps
+$\mathbf{x}\in\mathbb{R}^{2\times 32\times 64}$ to a latent code and back. Primary
+operating point $r\!=\!128$; we also sweep $r\in\{32,64,128,256\}$.
 
 \section{Environments and training}
-Training uses Sionna 3GPP 38.901 UMi NLOS (E1). Zero-shot tests use UMa (E2), RMa
-(E3), and Raymobtime Rosslyn V2I ray-tracing (E4, Protocol~v2, 300-user test pool).
-Both NMSE and precoding-aware models share the same CsiNet-style encoder--decoder: a
-rank-$r$ linear bottleneck ($4096\!\rightarrow\!r\!\rightarrow\!4096$) warm-started
-from PCA fit on E1 train users, with optional full-resolution conv refinement
+Training uses Sionna 3GPP 38.901 UMi NLOS (E1)~\cite{hoydis2022sionna,3gpp38901}.
+Zero-shot tests use UMa (E2), RMa (E3), and Raymobtime Rosslyn V2I ray-tracing
+(E4, Protocol~v2, 300-user test pool)~\cite{klautau2018raymobtime}. Both NMSE and
+precoding-aware models share the same encoder--decoder: a rank-$r$ linear bottleneck
+($4096\!\rightarrow\!r\!\rightarrow\!4096$) warm-started from PCA fit on E1 train
+users~\cite{jolliffe2002pca}, with optional full-resolution conv refinement
 initialized to zero so $t\!=\!0$ equals PCA. An E4 \emph{oracle} upper bound trains
 separate checkpoints on E4 with E4-fitted beams and scaling (\texttt{fit\_id =
 e4\_raymobtime}); these are not part of the zero-shot setting.
@@ -80,9 +103,39 @@ Before training, we hash every processed tensor and raw channel file, freeze use
 splits, and commit manifests to git. Loaders re-verify SHA-256 digests;
 cross-environment evaluation asserts disjoint file hashes between training and test
 environments. Transform tensors resolve through \texttt{by\_fit/<fit\_id>/<env\_id>/}
-so beam indices, scaling, and codec weights cannot be mixed silently.
+so beam indices, scaling, and codec weights cannot be mixed silently, following
+reproducibility practice for ML-based wireless benchmarks~\cite{kapoor2022leakage}.
 
 \section{Results}
+
+\subsection{E1 compressibility and zero-shot transfer}
+\label{sec:zeroshot}
+
+On E1 held-out test users, transform-domain NMSE decreases monotonically with rank
+(Table~\ref{tab:compressibility}): at $r\!=\!128$ the NMSE-trained autoencoder
+reaches $0.5017\!\pm\!0.0001$, tracking the MSE-PCA reference ($0.5016$) and
+confirming that the E1 codec is well calibrated in distribution. Under the frozen
+E1 preprocessing namespace, zero-shot transfer degrades unevenly across held-out
+environments (Table~\ref{tab:zero_shot_transform}, Fig.~\ref{fig:transfer}). UMa
+(E2) rises moderately to $0.6049\!\pm\!0.0001$ ($\approx$1.21$\times$ E1), while
+RMa (E3) is lower at $0.3799\!\pm\!0.0004$ on transform NMSE. By contrast,
+out-of-simulator Raymobtime (E4) \emph{collapses} to $1.1111\!\pm\!0.0002$ with a
+wide bootstrap interval [$1.0558$, $1.1721$] over 300 test users---NMSE above unity
+indicates the E1-trained codec is worse than the per-user energy of the target
+tensor. Within-simulator transfer (E2/E3) therefore degrades moderately or remains
+mixed, while cross-simulator E4 failure is severe; the factorial decomposition below
+asks which deployment components must move together to recover E4 compressibility.
+
+\input{generated/table_compressibility.tex}
+\input{generated/table_zero_shot_transform_r128.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_transform_transfer_r128.pdf}
+  \caption{Zero-shot transform-domain NMSE across environments ($r\!=\!128$,
+  E1-trained NMSE checkpoints, E1 preprocessing namespace).}
+  \label{fig:transfer}
+\end{figure}
 
 \subsection{Factorial E4 transfer decomposition}
 \label{sec:factorial}
@@ -159,17 +212,6 @@ inflation, although the beam, scale, and codec distributions remain coupled.
   \label{fig:factorial_cdf}
 \end{figure}
 
-\subsection{E1 compressibility and zero-shot transfer}
-\input{generated/table_compressibility.tex}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{../results/figures/fig_transform_transfer_r128.pdf}
-  \caption{Zero-shot transform-domain NMSE across environments ($r\!=\!128$,
-  E1-trained NMSE checkpoints, E1 preprocessing namespace).}
-  \label{fig:transfer}
-\end{figure}
-
 \subsection{Precoding-aware training}
 A precoding-aware objective blending beam-DCT NMSE with a differentiable ZF
 spectral-efficiency surrogate does not improve cross-environment transfer relative to
@@ -209,7 +251,11 @@ decomposition make this failure mode explicit and reproducible.
 
 \section*{Reproducibility}
 Manifest SHA-256: \texttt{\ManifestHash}. Git commit: \texttt{\GitCommit}. Training
-seeds: \TrainSeeds{}. Regenerate all paper artifacts with
+seeds: \TrainSeeds{}. Checkpoint families and their preprocessing namespaces are listed
+in Table~\ref{tab:checkpoint_provenance}. Regenerate all paper artifacts with
 \texttt{scripts/build\_paper\_results.sh}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
 
 \end{document}

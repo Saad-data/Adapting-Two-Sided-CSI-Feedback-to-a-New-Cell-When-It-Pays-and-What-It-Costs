@@ -45,3 +45,20 @@ if [[ "$FAIL" -eq 0 ]]; then
 else
   exit 1
 fi
+
+echo "=== Provenance table fit_id check ==="
+PROV="paper/generated/table_checkpoint_provenance.tex"
+if [[ -f "$PROV" ]]; then
+  STALE=0
+  while IFS= read -r fid; do
+    [[ -z "$fid" ]] && continue
+    if ! ls configs/environments/ 2>/dev/null | grep -q "$fid"; then
+      echo "STALE fit_id in provenance table: $fid"
+      STALE=1
+    fi
+  done < <(grep -oE 'e[0-9]_[a-z0-9_]+' "$PROV" | sort -u)
+  if [[ "$STALE" -ne 0 ]]; then
+    exit 1
+  fi
+  echo "PASS: provenance fit_id strings match configs/environments/."
+fi

@@ -657,6 +657,54 @@ def to_latex_compressibility_table(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def to_latex_zero_shot_transform_table(
+    report: dict[str, Any],
+    *,
+    factorial_report: dict[str, Any] | None = None,
+    r: int = 128,
+    loss: str = "nmse",
+) -> str:
+    """Zero-shot transform NMSE per environment at fixed rank (full-grid source)."""
+    envs = [e for e in ENV_ORDER if e != "e4_deepmimo"]
+    e4_ci = None
+    if factorial_report:
+        e4_ci = (
+            factorial_report.get("results", {})
+            .get("A", {})
+            .get("nmse", {})
+            .get("bootstrap_95ci")
+        )
+    lines = [
+        r"\begin{table}[t]",
+        r"\centering",
+        rf"\caption{{Zero-shot transform-domain NMSE ($r$={r}, E1-trained NMSE checkpoints, "
+        r"E1 preprocessing namespace). Mean $\pm$ seed std over seeds 42--46; "
+        r"E4 bracketed interval: 95\% bootstrap CI over 300 test users.}",
+        r"\label{tab:zero_shot_transform}",
+        r"\begin{tabular}{ll}",
+        r"\toprule",
+        r"Environment & Transform NMSE \\",
+        r"\midrule",
+    ]
+    for env_id in envs:
+        sub = [
+            row
+            for row in _rows_by(report, env=env_id)
+            if row["loss"] == loss and row["r"] == r
+        ]
+        label = ENV_LABELS.get(env_id, env_id)
+        if not sub:
+            lines.append(f"{label} & -- \\\\")
+            continue
+        m, s = _mean_std(sub, "transform_nmse")
+        nm_s = f"{m:.4f}$\\pm${s:.4f}"
+        if env_id == "e4_raymobtime" and e4_ci and e4_ci.get("lo") is not None:
+            nm_s = f"{nm_s} [{e4_ci['lo']:.4f}, {e4_ci['hi']:.4f}]"
+        lines.append(f"{label} & {nm_s} \\\\")
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+    return "\n".join(lines)
+
+
 def latest_relative_metrics_log(log_dir: Path) -> Path | None:
     candidates = sorted(log_dir.glob("relative_metrics_*.json"))
     return candidates[-1] if candidates else None
@@ -1080,6 +1128,11 @@ def build_paper_artifacts(
         candidates = sorted(log_dir.glob("full_grid_eval_*_augmented.json"))
         fg_path = candidates[-1] if candidates else None
 
+    fac_path = factorial_report
+    if fac_path is None:
+        fac_path = latest_factorial_log(log_dir, r=128)
+    fac_data = load_eval_report(fac_path) if fac_path and Path(fac_path).exists() else None
+
     if fg_path and Path(fg_path).exists():
         fg = load_eval_report(fg_path)
         outputs["fig_compressibility"] = plot_e1_compressibility(
@@ -1097,13 +1150,14 @@ def build_paper_artifacts(
         tbl = paper_dir / "table_compressibility.tex"
         tbl.write_text(to_latex_compressibility_table(fg))
         outputs["table_compressibility"] = tbl
-
-    fac_path = factorial_report
-    if fac_path is None:
-        fac_path = latest_factorial_log(log_dir, r=128)
+        tbl_zs = paper_dir / "table_zero_shot_transform_r128.tex"
+        tbl_zs.write_text(
+            to_latex_zero_shot_transform_table(fg, factorial_report=fac_data, r=128)
+        )
+        outputs["table_zero_shot_transform"] = tbl_zs
 
     if fac_path and Path(fac_path).exists():
-        fac = load_eval_report(fac_path)
+        fac = fac_data if fac_data is not None else load_eval_report(fac_path)
         r = int(fac.get("protocol", {}).get("r", 128))
         outputs["fig_factorial_r128"] = plot_factorial_transfer(
             fac, fig_dir / f"fig_factorial_transfer_r{r}.pdf", r=r

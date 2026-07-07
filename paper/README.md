@@ -24,6 +24,7 @@ Key generated artifacts:
 - `generated/table_factorial_by_rank.tex`
 - `generated/table_factorial_gap_closed.tex`
 - `generated/table_factorial_scale_diagnostic.tex`
+- `generated/table_zero_shot_transform_r128.tex`
 - `generated/table_negative_controls.tex`
 - `generated/table_compressibility.tex` — E1 held-out test NMSE vs rank
 - `generated/table_checkpoint_provenance.tex` — checkpoint families (hand-maintained)

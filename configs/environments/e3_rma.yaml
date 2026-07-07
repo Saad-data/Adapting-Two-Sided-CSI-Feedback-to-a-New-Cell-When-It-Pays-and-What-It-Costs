@@ -1,0 +1,7 @@
+env_id: e3_rma
+role: zero_shot_test
+simulator: sionna
+sionna_scenario: rma
+scenario: "3GPP 38.901 RMa NLOS"   # Sionna 38.901 has UMi/UMa/RMa (no InH)
+carrier_hz: 3.5e9
+num_users: 500

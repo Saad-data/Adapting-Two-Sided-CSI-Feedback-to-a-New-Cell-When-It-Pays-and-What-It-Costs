@@ -1,0 +1,215 @@
+\documentclass[conference]{IEEEtran}
+\input{generated/macros.tex}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Cross-Environment Generalization of Transform-Domain CSI Compression\\
+with Leakage-Controlled Evaluation}
+
+\author{
+\IEEEauthorblockN{Author One, Author Two}
+\IEEEauthorblockA{Department, University\\
+Email: \texttt{author@university.edu}}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We train per-user beamspace-DCT autoencoders on 3GPP UMi channels and evaluate
+zero-shot transfer to held-out Sionna scenarios and a ray-tracing simulator outside
+the training family. A manifest-locked protocol freezes preprocessing namespaces,
+data hashes, and user splits before training; every reported number traces to git
+commit \texttt{\GitCommit} and manifest \texttt{\ManifestHash}. Our primary metric
+is \emph{transform-domain NMSE}. A factorial decomposition on E4, repeated at
+$r\!\in\!\{32,64,128,256\}$, shows that cross-simulator failure is a coupled
+representation--codec mismatch: swapping beam indices without matched scaling
+consistently worsens transfer,
+target preprocessing alone gives limited recovery, target-trained weights close a
+larger but incomplete fraction of the gap, and only the matched target
+preprocessing--codec pair reaches oracle performance. Antenna-domain NMSE, MSE-PCA
+references, and precoding-aware training are reported separately as diagnostic
+controls.
+\end{abstract}
+
+\section{Introduction}
+Deep learning CSI feedback models are typically trained and evaluated on the same
+channel distribution. We ask how transform-domain compression degrades when
+propagation statistics change, and which components of the deployment pipeline
+(beam indices, per-dataset scaling, codec weights) must move together under transfer.
+We enforce train/test separation with cryptographic manifests and namespaced
+preprocessing artifacts (\texttt{by\_fit/<fit\_id>/<env\_id>/}).
+
+Our contributions are:
+(i)~a leakage-controlled CSI compression protocol with manifest-locked preprocessing
+namespaces;
+(ii)~a cross-environment evaluation of an E1-trained PCA-initialized CSI
+autoencoder under frozen source preprocessing;
+(iii)~a factorial E4 transfer decomposition separating beam indices, scaling, and
+codec weights; and
+(iv)~metric controls showing that transform-domain NMSE, antenna-domain NMSE,
+MSE-PCA references, and precoding-aware objectives can lead to different conclusions
+if not reported separately.
+
+\section{System and representation}
+The common tensor geometry uses an $8\times8$ UPA ($N_t=64$) with
+$N_{\mathrm{sc}}=256$ OFDM subcarriers. The Sionna environments (E1--E3) use a
+3.5~GHz carrier; Raymobtime E4 is evaluated in its native V2I ray-tracing setting.
+Each user channel undergoes 2D beamspace DFT, selection of
+$N_b=32$ beams fit on the training environment only, unit-power normalization, and
+orthonormal DCT-II with $K=64$ retained coefficients. A per-user CNN autoencoder maps
+$\mathbf{x}\in\mathbb{R}^{2\times 32\times 64}$ to a latent code and back; the same
+architecture is used for both losses. Primary operating point $r\!=\!128$; we also
+sweep $r\in\{32,64,128,256\}$.
+
+\section{Environments and training}
+Training uses Sionna 3GPP 38.901 UMi NLOS (E1). Zero-shot tests use UMa (E2), RMa
+(E3), and Raymobtime Rosslyn V2I ray-tracing (E4, Protocol~v2, 300-user test pool).
+Both NMSE and precoding-aware models share the same CsiNet-style encoder--decoder: a
+rank-$r$ linear bottleneck ($4096\!\rightarrow\!r\!\rightarrow\!4096$) warm-started
+from PCA fit on E1 train users, with optional full-resolution conv refinement
+initialized to zero so $t\!=\!0$ equals PCA. An E4 \emph{oracle} upper bound trains
+separate checkpoints on E4 with E4-fitted beams and scaling (\texttt{fit\_id =
+e4\_raymobtime}); these are not part of the zero-shot setting.
+
+\section{Manifest-locked evaluation}
+Before training, we hash every processed tensor and raw channel file, freeze user
+splits, and commit manifests to git. Loaders re-verify SHA-256 digests;
+cross-environment evaluation asserts disjoint file hashes between training and test
+environments. Transform tensors resolve through \texttt{by\_fit/<fit\_id>/<env\_id>/}
+so beam indices, scaling, and codec weights cannot be mixed silently.
+
+\section{Results}
+
+\subsection{Factorial E4 transfer decomposition}
+\label{sec:factorial}
+
+The E4 factorial decomposition shows that cross-simulator transfer failure is not a
+beam-only effect. Under the frozen E1 deployment pipeline, E4 zero-shot NMSE is
+1.1068. Swapping to E4 beam indices while retaining E1 scaling and E1 weights worsens
+NMSE to 1.1490, indicating that beam indices cannot be changed independently of the
+rest of the preprocessing pipeline. Cell C (target preprocessing + source weights)
+improves NMSE only to 1.0314, closing 7.8\% of the zero-shot-to-oracle
+gap. E4-trained weights under the frozen E1 representation reduce NMSE to 0.8673,
+closing 24.7\% of the gap, but remain far from the full-oracle NMSE of 0.1355. Thus,
+E4 is highly compressible only when target preprocessing and target-trained codec
+weights are aligned.
+
+We do not use beam-energy retention as evidence for the E4 transfer mechanism, because
+retention diagnostics were not stable under verification on E4 train users
+(\texttt{scripts/verify\_e4\_beam\_retention.py}). The factorial NMSE decomposition
+is therefore the primary evidence for the coupled representation--codec mismatch.
+Bootstrap confidence intervals over the 300 E4 test users are substantially wider
+than seed standard deviations (Table~\ref{tab:factorial_transfer}), indicating that
+user heterogeneity dominates training stochasticity in the E4 transfer setting.
+
+\input{generated/table_factorial_transfer_r128.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_factorial_transfer_r128.pdf}
+  \caption{Factorial E4 transfer decomposition ($r\!=\!128$, transform-domain NMSE,
+  300-user test). Cell C: target preprocessing + source weights.}
+  \label{fig:factorial}
+\end{figure}
+
+The same decomposition pattern holds across compression ratios
+(Tables~\ref{tab:factorial_by_rank}--\ref{tab:factorial_gap_closed},
+Fig.~\ref{fig:factorial_gap}). Clean beam swapping (Cell~B) is \emph{negative} at
+every rank. Target preprocessing with source weights (Cell~C) closes up to
+$\approx$15\% of the gap at low ranks but fades to near zero by $r\!=\!256$.
+Target-trained weights (Cell~D) consistently recover $\approx$21--28\% of the gap,
+while the full oracle (Cell~E) closes all of it. Across all evaluated compression
+ranks, E4 transfer failure is therefore not repaired by swapping beam indices or by
+target preprocessing alone.
+
+\input{generated/table_factorial_by_rank.tex}
+\input{generated/table_factorial_gap_closed.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_factorial_gap_closed_by_rank.pdf}
+  \caption{Fraction of zero-shot-to-oracle gap closed by factorial cells B--E across
+  ranks ($r\!\in\!\{32,64,128,256\}$). Cell~B is negative at every rank.}
+  \label{fig:factorial_gap}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_factorial_transfer_by_rank.pdf}
+  \caption{Factorial transform-domain NMSE (cells A--E) across ranks on the E4 test
+  pool.}
+  \label{fig:factorial_by_rank}
+\end{figure}
+
+A scale diagnostic (Table~\ref{tab:scale_diagnostic}) shows that Cell~B is not worse
+because of a gross global-amplitude error: the post-scale RMS of Cell~B is nearly
+identical to Cell~A. The failure is therefore not explained by simple input magnitude
+inflation, although the beam, scale, and codec distributions remain coupled.
+
+\input{generated/table_factorial_scale_diagnostic.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_factorial_per_user_cdf_r128.pdf}
+  \caption{Per-user transform NMSE CDF on E4 test ($r\!=\!128$; cells A, C, D, E).}
+  \label{fig:factorial_cdf}
+\end{figure}
+
+\subsection{E1 compressibility and zero-shot transfer}
+\input{generated/table_compressibility.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../results/figures/fig_transform_transfer_r128.pdf}
+  \caption{Zero-shot transform-domain NMSE across environments ($r\!=\!128$,
+  E1-trained NMSE checkpoints, E1 preprocessing namespace).}
+  \label{fig:transfer}
+\end{figure}
+
+\subsection{Precoding-aware training}
+A precoding-aware objective blending beam-DCT NMSE with a differentiable ZF
+spectral-efficiency surrogate does not improve cross-environment transfer relative to
+NMSE training at matched rank and seeds; we report it as a negative result.
+
+\subsection{Diagnostic metrics}
+\textbf{Transform-domain NMSE} is the primary paper metric. \textbf{Antenna-domain
+NMSE} applies the full inverse chain and can diverge sharply from transform NMSE
+under cross-environment preprocessing and scaling shifts; we treat it as
+diagnostic only. \textbf{MSE-PCA} provides a rank-$r$ linear reference fit on the
+training environment; it is not an NMSE floor under per-user NMSE scoring.
+
+\subsection{Negative controls}
+Several controls rule out simpler explanations (Table~\ref{tab:negative_controls}).
+On E4 oracle test at $r\!=\!128$, the convolutional autoencoder tracks the
+linear-NMSE-AE ($\rho_{\mathrm{NMSE}}\!\approx\!0.99$), indicating that nonlinear
+model capacity is not the main bottleneck. Precoding-aware training does not improve
+downstream spectral efficiency under the evaluated protocol ($\pi_{\mathrm{SE}}\!\approx\!0$
+on E1) and slightly degrades transform-domain NMSE. Antenna-domain NMSE is treated
+only as a diagnostic ($\gamma\!\approx\!0.39$ on E4 zero-shot), since it can give a
+more optimistic impression than the transform-domain metric used by the feedback codec.
+Beam-energy retention was not stable under verification and is therefore excluded as
+mechanistic evidence.
+
+\input{generated/table_negative_controls.tex}
+
+\input{generated/table_checkpoint_provenance.tex}
+
+\section{Conclusion}
+Across all evaluated compression ranks, E4 transfer failure is not repaired by
+swapping beam indices or by target preprocessing alone. Target-trained weights recover
+a larger but still limited fraction of the gap, while full oracle performance requires
+target preprocessing and target-trained codec weights to be aligned. Cross-simulator
+CSI feedback is therefore a coupled representation--codec transfer problem rather than
+a beam-only or capacity-only failure. Manifest-locked namespaces and factorial
+decomposition make this failure mode explicit and reproducible.
+
+\section*{Reproducibility}
+Manifest SHA-256: \texttt{\ManifestHash}. Git commit: \texttt{\GitCommit}. Training
+seeds: \TrainSeeds{}. Regenerate all paper artifacts with
+\texttt{scripts/build\_paper\_results.sh}.
+
+\end{document}

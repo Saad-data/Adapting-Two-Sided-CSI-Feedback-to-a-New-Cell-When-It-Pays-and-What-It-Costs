@@ -1,0 +1,9 @@
+env_id: e1_umi
+role: train
+simulator: sionna
+sionna_scenario: umi
+scenario: "3GPP 38.901 UMi NLOS"
+carrier_hz: 3.5e9
+num_users: 2000
+split: {train: 0.70, val: 0.15, test: 0.15}
+seed_split: 42

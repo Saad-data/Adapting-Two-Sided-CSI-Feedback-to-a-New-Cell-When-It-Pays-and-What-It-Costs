@@ -1,0 +1,41 @@
+system:
+  nt: 64
+  panel: [8, 8]
+  nsc: 256
+  bandwidth_hz: 50.0e6
+  noise_variance: 1.0e-3
+
+transform:
+  nb: 32
+  k_dct: 64
+  fit_env: e1_umi          # beam selection + scale fit on E1 TRAIN only
+
+model:
+  latent_dim: 128
+  sweep_r: [32, 64, 128, 256]
+
+train:
+  loss: nmse               # nmse | precoding
+  batch_size: 64
+  lr: 1.0e-3
+  weight_decay: 1.0e-5     # applied to encoder conv only
+  warmup_epochs: 5
+  max_epochs: 300
+  early_stop_patience: 30
+  scheduler_patience: 10
+  seeds: [42, 43, 44, 45, 46]
+
+precoding_loss:
+  precoder: zf
+  subcarrier_subsample: 16   # legacy sweep: random 16 SC/step; use --aligned for full 256
+  alpha_nmse: 0.3
+  group_size: 8          # users co-precoded per ZF/MRT step
+  # Aligned ablation (--aligned): sigma2 = eval.se_sigma2, fixed all nsc subcarriers
+
+eval:
+  few_shot_sizes: [10, 50]
+  few_shot_epochs: 20
+  few_shot_lr: 1.0e-4
+  se_group_size: 8
+  se_group_seed: 42
+  se_sigma2: 0.015          # stated median ~15 dB SNR at G=8 on E1

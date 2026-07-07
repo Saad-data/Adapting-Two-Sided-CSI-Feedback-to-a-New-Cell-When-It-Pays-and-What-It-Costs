@@ -1,0 +1,7 @@
+env_id: e2_uma
+role: zero_shot_test
+simulator: sionna
+sionna_scenario: uma
+scenario: "3GPP 38.901 UMa NLOS"
+carrier_hz: 3.5e9
+num_users: 500

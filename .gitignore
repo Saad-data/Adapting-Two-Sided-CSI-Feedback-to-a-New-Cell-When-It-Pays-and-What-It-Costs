@@ -21,6 +21,8 @@ paper/*.log
 paper/*.aux
 paper/*.out
 paper/*.toc
+paper/*.blg
+paper/*.bbl
 
 
 # Raymobtime / DeepMIMO scenarios (large, at project root)

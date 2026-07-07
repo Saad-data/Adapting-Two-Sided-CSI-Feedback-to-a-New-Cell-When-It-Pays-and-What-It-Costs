@@ -69,16 +69,23 @@ fi
 echo "PASS: paper artifacts and table labels verified."
 
 if command -v pdflatex >/dev/null 2>&1; then
-  echo "=== 1.4 Two-pass pdflatex (pdflatex found) ==="
+  echo "=== 1.4 Two-pass pdflatex ==="
   pdflatex -interaction=nonstopmode main.tex >/dev/null
   pdflatex -interaction=nonstopmode main.tex >/dev/null
-  if grep -nE '\?\?|undefined' main.log; then
-    echo "FAIL: undefined references in main.log"
-    exit 1
-  fi
-  echo "PASS: two-pass build, no undefined references."
+  LOG=main.log
+elif command -v tectonic >/dev/null 2>&1; then
+  echo "=== 1.4 Tectonic compile (pdflatex not in PATH) ==="
+  tectonic -X compile --keep-logs main.tex >/dev/null
+  LOG=main.log
 else
-  echo "SKIP 1.4: pdflatex not in PATH — run locally:"
+  echo "SKIP 1.4: no pdflatex or tectonic in PATH — run locally:"
   echo "  cd paper && pdflatex main.tex && pdflatex main.tex"
-  echo "  grep -n '??\\|undefined' main.log"
+  echo "  grep -nE 'Reference.*undefined| \\\\?\\\\? ' main.log"
+  exit 0
 fi
+
+if grep -nE 'Reference.*undefined|Citation.*undefined|LaTeX Warning:.*ref.*undefined| \?\? ' "$LOG"; then
+  echo "FAIL: undefined references in $LOG"
+  exit 1
+fi
+echo "PASS: build complete, no undefined references in $LOG."

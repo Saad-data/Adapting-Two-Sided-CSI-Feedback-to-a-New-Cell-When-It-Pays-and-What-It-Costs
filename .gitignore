@@ -16,6 +16,11 @@ results/
 
 # Generated paper artifacts (figures live under results/figures/)
 paper/generated/
+paper/*.pdf
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.toc
 
 
 # Raymobtime / DeepMIMO scenarios (large, at project root)

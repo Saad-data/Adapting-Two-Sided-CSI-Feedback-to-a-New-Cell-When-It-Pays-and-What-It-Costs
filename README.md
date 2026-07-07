@@ -62,7 +62,7 @@ pip install -e ".[dev,raymobtime]"
 
 ```bash
 ./scripts/build_paper_results.sh
-cd paper && pdflatex main.tex
+cd paper && pdflatex main.tex && pdflatex main.tex
 ```
 
 Or stepwise:

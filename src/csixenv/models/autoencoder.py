@@ -6,7 +6,7 @@ import torch.nn as nn
 
 
 class CSIAutoencoder(nn.Module):
-    """Per-user CsiNet-style autoencoder with PCA-planted linear bottleneck.
+    """PCA-warm-started linear autoencoder with residual conv refinement.
 
     Encoder: x + conv(x) with zero-init on the last conv (residual path starts
     disabled), then Linear(4096, r).  Decoder: single Linear(r, 4096).

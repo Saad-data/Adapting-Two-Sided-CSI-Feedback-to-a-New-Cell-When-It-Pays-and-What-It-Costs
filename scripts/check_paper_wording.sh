@@ -40,6 +40,43 @@ if rg -ni 'beam-only' paper/ README.md docs/PROJECT_REPORT.md 2>/dev/null \
   echo "WARN: review 'beam-only' hits above (negations are OK)"
 fi
 
+echo "=== Architecture / author consistency ==="
+if rg -ni 'cnn autoencoder' paper/main.tex 2>/dev/null; then
+  echo "FAIL: 'cnn autoencoder' in paper/main.tex"
+  FAIL=1
+fi
+
+# CsiNet name only in Related work (bib keys like wen2018csinet are OK elsewhere).
+if awk '/^\\section\{Related work\}/,/^\\section\{System and representation\}/ {next} {print}' paper/main.tex \
+  | rg 'CsiNet' 2>/dev/null; then
+  echo "FAIL: CsiNet mention outside Related work in paper/main.tex"
+  FAIL=1
+fi
+
+if rg -ni 'per-user autoencoder' paper/main.tex docs/PROJECT_REPORT.md 2>/dev/null; then
+  echo "FAIL: 'per-user autoencoder' in paper/docs"
+  FAIL=1
+fi
+
+if rg -ni 'author one|university\.edu' paper/main.tex 2>/dev/null; then
+  echo "FAIL: placeholder author block in paper/main.tex"
+  FAIL=1
+fi
+
+# fit_env: at most one documentation hit in paper + docs combined.
+FIT_ENV_N=$(rg -n 'fit_env' paper/ docs/PROJECT_REPORT.md 2>/dev/null | wc -l | tr -d ' ')
+if [[ "${FIT_ENV_N}" -gt 1 ]]; then
+  echo "FAIL: fit_env documented more than once in paper/docs (found ${FIT_ENV_N})"
+  rg -n 'fit_env' paper/ docs/PROJECT_REPORT.md 2>/dev/null || true
+  FAIL=1
+fi
+
+# Submission paths must not escape the paper directory.
+if rg -n '\.\./results/' paper/main.tex 2>/dev/null; then
+  echo "FAIL: paper/main.tex still references ../results/ (use figures/...)"
+  FAIL=1
+fi
+
 if [[ "$FAIL" -eq 0 ]]; then
   echo "PASS: no stale submission phrases in paper-facing docs."
 else

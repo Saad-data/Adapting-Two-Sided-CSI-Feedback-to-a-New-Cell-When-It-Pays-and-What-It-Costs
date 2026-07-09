@@ -31,4 +31,17 @@ if [[ -n "${AUGMENTED}" ]]; then
 fi
 "${ARGS[@]}"
 
+echo "=== Sync paper figures (self-contained submission paths) ==="
+mkdir -p paper/figures
+while IFS= read -r rel; do
+  [[ -z "$rel" ]] && continue
+  src="results/figures/$(basename "$rel")"
+  if [[ ! -f "$src" ]]; then
+    echo "FAIL: missing source figure $src for paper/$rel"
+    exit 1
+  fi
+  cp "$src" "paper/$rel"
+  echo "  paper/$rel"
+done < <(grep -oE 'figures/[a-zA-Z0-9_]+\.pdf' paper/main.tex | sort -u)
+
 echo "=== Done ==="

@@ -21,11 +21,11 @@ grep -oE 'generated/[a-zA-Z0-9_]+\.tex' "$MAIN" | sort -u | while read -r f; do
 done
 
 echo "=== 1.2 Figure PDFs ==="
-grep -oE '\.\./results/figures/[a-zA-Z0-9_]+\.pdf' "$MAIN" | sort -u | while read -r f; do
+grep -oE 'figures/[a-zA-Z0-9_]+\.pdf' "$MAIN" | sort -u | while read -r f; do
   if [[ -f "$f" ]]; then
     echo "OK  $f"
   else
-    echo "MISSING  $f"
+    echo "MISSING  $f  (run scripts/build_paper_results.sh to sync paper/figures/)"
     FAIL=1
   fi
 done

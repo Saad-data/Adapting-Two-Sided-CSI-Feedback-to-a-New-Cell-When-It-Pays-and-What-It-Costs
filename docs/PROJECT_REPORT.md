@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-This project implements a reproducible benchmark for **per-user PCA-initialized autoencoders** that compress CSI in the **beamspace–DCT domain**, trained on one 3GPP environment (E1 UMi) and evaluated under **zero-shot** transfer to three held-out environments—including one **out-of-simulator** ray-tracing set (E4, Protocol v2).
+This project implements a reproducible benchmark for **PCA-initialized autoencoders with per-user normalization** that compress CSI in the **beamspace–DCT domain**, trained on one 3GPP environment (E1 UMi) and evaluated under **zero-shot** transfer to three held-out environments—including one **out-of-simulator** ray-tracing set (E4, Protocol v2).
 
 Design constraints enforced in code:
 
@@ -27,7 +27,7 @@ Design constraints enforced in code:
 | Item | Actual state |
 |------|----------------|
 | Source code | ~9,000 lines Python across `src/`, `scripts/`, `tests/` |
-| Unit/integration tests | **54/54 passing** (`pytest`) |
+| Unit/integration tests | **57/57 passing** (`pytest`) |
 | Raw channels | E1: 2000 users; E4 Raymobtime: 2000 users (resampled to shared geometry) |
 | Training checkpoints | 5-seed E1 NMSE/precoding AEs; E4 oracle conv + linear controls |
 | Factorial eval | Cells A–E at ranks 32/64/128/256; bootstrap CI at r=128 |
@@ -75,6 +75,17 @@ How does transform-domain CSI compression degrade under zero-shot transfer to un
 
 Shared tensor geometry: Nt = 64 (8×8 UPA), Nsc = 256, Nb = 32 beams, K = 64 DCT → `[2, 32, 64]`.
 
+### Frozen user splits (manifest-locked)
+
+| Env | Role | Train | Val | Adaptation | Test | Total |
+|-----|------|------:|----:|-----------:|-----:|------:|
+| E1 (`e1_umi`) | Train + in-dist. test | 1400 | 300 | — | 300 | 2000 |
+| E2 (`e2_uma`) | Zero-shot test | — | — | 100 | 400 | 500 |
+| E3 (`e3_rma`) | Zero-shot test | — | — | 100 | 400 | 500 |
+| E4 (`e4_raymobtime`) | Out-of-simulator test | 1400 | 300 | — | 300 | 2000 |
+
+Factorial and bootstrap evaluation on E4 use the **300-user test pool** only.
+
 **Explicitly excluded from paper:** O1_3p5, graph-based models, user graphs, beam-energy retention (verification failed).
 
 ---
@@ -91,7 +102,14 @@ From `configs/default.yaml`:
 | DCT coefficients per beam | `transform.k_dct` | 64 |
 | Autoencoder input shape | — | `[2, 32, 64]` |
 | Flat input dimension | — | 4096 |
-| Beam-fit environment | `transform.fit_env` | `e1_umi` (train users only) |
+| Beam-fit namespace | `transform.fit_env` → `fit_id` | `e1_umi` (train users only) |
+
+### Two-stage normalization
+
+1. **Per-user RMS** `s_u`: computed from each user's own selected beams at preprocessing; stored in `user_scale.npy` (always target-side).
+2. **Dataset-level scale** `s_fit` (`train_rms` in `scale.json`): scalar RMS over fit-environment train users on stored `x.npy` (after per-user norm); applied as `x / s_fit` at train/eval.
+
+The factorial **scale** axis swaps only `s_fit` (E1 vs E4 namespaces); per-user `s_u` is always computed on the target channel.
 
 ### Forward transform chain (`src/csixenv/transforms.py`)
 
@@ -101,7 +119,7 @@ Per user, complex channel **H ∈ ℂ⁶⁴ˣ²⁵⁶**:
 2. Select **32 beams** (indices fit on E1 train only)  
 3. Per-user RMS normalization → `user_scale.npy` per environment  
 4. Orthonormal **DCT-II** along subcarriers, keep **64** coeffs (real/imag separately)  
-5. Stack → **x ∈ ℝ²ˣ³²ˣ⁶⁴** (`float32`)
+5. Stack → **x ∈ ℝ²ˣ³²ˣ⁶⁴** (`float32`); training/eval additionally divide by **`train_rms`** (`s_fit`) from the fit namespace
 
 ---
 
@@ -132,7 +150,7 @@ Per-user NMSE in beam-DCT domain, batch-averaged. Training normalizes **x** by `
 
 ### Precoding-aware loss
 
-Blends beam-DCT NMSE with a differentiable ZF spectral-efficiency surrogate. Reported as a **null/negative** result relative to NMSE training (π_SE ≈ 0 on E1 at r=128; transform NMSE slightly worse).
+Blends beam-DCT NMSE with a differentiable ZF spectral-efficiency surrogate. Reported as a **null/negative** result relative to NMSE training: at r=128 on E1 test, π_SE = −0.46 pp (precoding-trained minus NMSE-trained, grouped ZF SE loss) and transform NMSE degrades from 0.5017 (NMSE-trained) to 0.5241 (precoding-trained).
 
 ---
 
@@ -185,7 +203,7 @@ Cell C eval script: `run_e4_v2_cell_C_target_preproc_eval.py`.
 | Control | Evidence | Conclusion |
 |---------|----------|------------|
 | Conv vs linear (E4 oracle) | ρ_NMSE ≈ 0.991 | Deep residual inert |
-| Precoding-aware loss (E1) | π_SE ≈ −0.46 pp; NMSE 0.502 vs 0.524 | Null/negative |
+| Precoding-aware loss (E1) | π_SE = −0.46 pp; NMSE 0.5017 vs 0.5241 | Null/negative |
 | Antenna vs transform (E4) | γ ≈ 0.39 | Diagnostic only |
 
 Source: `results/logs/relative_metrics_*_latest.json` via `scripts/compute_relative_metrics.py`.
@@ -202,6 +220,7 @@ Source: `results/logs/relative_metrics_*_latest.json` via `scripts/compute_relat
 
 | File | Content |
 |------|---------|
+| `results/figures/fig_transform_transfer_r128.pdf` | Zero-shot E1–E4 transfer |
 | `results/figures/fig_factorial_transfer_r128.pdf` | **Primary E4 result** — factorial A–E |
 | `results/figures/fig_factorial_gap_closed_by_rank.pdf` | Gap closed across ranks |
 | `results/figures/fig_factorial_transfer_by_rank.pdf` | Factorial NMSE across ranks |
@@ -231,15 +250,16 @@ Written to `paper/generated/legacy/` and `results/figures/`:
 configs/environments/     e1_umi, e2_uma, e3_rma, e4_raymobtime
 src/csixenv/eval/factorial.py   cells A–E (single source of truth)
 scripts/build_paper_results.sh  canonical paper pipeline
-scripts/check_paper_wording.sh  pre-submission stale-phrase grep
+scripts/verify_submission_gate.sh  full pre-submission gate
+scripts/check_paper_wording.sh  stale-phrase + consistency grep
 paper/generated/          LaTeX tables + macros
 results/figures/          paper PDFs
 results/logs/             eval JSON logs
-tests/                    11 test files, 54 tests
+tests/                    12 test files, 57 tests
 docs/                     this report
 ```
 
-### Test suite (54 tests)
+### Test suite (57 tests)
 
 | File | Focus |
 |------|-------|
@@ -250,6 +270,7 @@ docs/                     this report
 | `test_precoding_loss.py` | Differentiable inverse + loss |
 | `test_evaluate.py` | Eval runner smoke |
 | `test_figures.py` | Table/figure generation |
+| `test_factorial_scaling_sanity.py` | Cell A scaling + NMSE regression |
 | `test_e4_factorial_transfer_eval.py` | Factorial CLI |
 | `test_e4_v2_cell_C_target_preproc_eval.py` | Cell C eval |
 | `test_e4_v2_zeroshot_eval.py` | E4 zero-shot eval |
@@ -260,8 +281,14 @@ docs/                     this report
 ## 12. End-to-end paper pipeline
 
 ```bash
+./scripts/verify_submission_gate.sh
+```
+
+Or stepwise:
+
+```bash
 ./scripts/build_paper_results.sh
-cd paper && pdflatex main.tex && pdflatex main.tex
+cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ./scripts/check_paper_wording.sh
 ```
 
@@ -283,7 +310,7 @@ cd paper && pdflatex main.tex && pdflatex main.tex
 | Negative-control table | **Done** |
 | Beam retention verification | **Failed** — dropped from paper |
 | Docs aligned with generated tables | **Done** |
-| Author placeholders in `main.tex` | **Replace before submission** |
+| Author block in `main.tex` | **Done** |
 
 ---
 
@@ -303,11 +330,10 @@ These remain in the repo but are **not part of the paper story**:
 
 ## 15. Dependencies
 
-**Core (`pyproject.toml`):** Python ≥3.10, numpy, scipy, PyYAML, torch, tqdm  
-**Dev:** pytest, matplotlib  
+**Core (`pyproject.toml` / `requirements.txt`):** `pip install -e .[dev,raymobtime]` — Python ≥3.10, numpy, scipy, PyYAML, torch, tqdm, pytest, matplotlib  
 **Generation (optional):** `sionna`, Raymobtime tooling  
-**Paper:** `pdflatex`, IEEEtran class
+**Paper:** `pdflatex` or `tectonic`, IEEEtran class
 
 ---
 
-*This document reflects repository state verified 2026-07-07: `pytest` 54 passed, factorial E4 bootstrap numbers in generated LaTeX tables, `build_paper_results.sh` canonical pipeline.*
+*This document reflects repository state verified 2026-07-07: `pytest` 57 passed, factorial E4 bootstrap numbers in generated LaTeX tables, `build_paper_results.sh` canonical pipeline.*

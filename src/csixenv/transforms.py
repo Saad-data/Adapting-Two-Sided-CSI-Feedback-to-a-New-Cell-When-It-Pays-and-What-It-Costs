@@ -4,7 +4,7 @@ Forward chain per user:
   H [64, 256] complex antenna-frequency channel (8x8 UPA, 256 subcarriers)
   -> orthonormal 2D-DFT over the 8x8 antenna grid  -> beamspace [64, 256]
   -> select Nb beams (indices fit on E1 TRAIN ONLY, frozen for all envs)
-  -> per-user unit-power normalization (scale returned, stored separately)
+  -> per-user RMS normalization (scale returned, stored separately)
   -> orthonormal DCT-II over subcarriers, truncate to K coefficients
   -> stack real/imag -> x [2, Nb, K] float32
 

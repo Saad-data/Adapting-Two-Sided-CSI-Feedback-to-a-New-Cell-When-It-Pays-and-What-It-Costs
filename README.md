@@ -37,7 +37,8 @@ result relative to NMSE training.
 | Factorial A–E eval + figure/table | done |
 | E4 oracle + linear control checkpoints | done |
 | `build_paper_results.sh` | done |
-| Tests | 54/54 pass |
+| Tests | 57/57 pass |
+| `verify_submission_gate.sh` | pre-submission gate |
 | `paper/main.tex` | factorial-centric draft |
 
 ## Environment matrix
@@ -61,8 +62,17 @@ pip install -e ".[dev,raymobtime]"
 ## Paper pipeline (canonical)
 
 ```bash
+./scripts/verify_submission_gate.sh
+```
+
+This runs `build_paper_results.sh`, `pytest`, LaTeX build, artifact/wording checks,
+and a standalone `paper/` compile (figures synced to `paper/figures/`).
+
+Manual build:
+
+```bash
 ./scripts/build_paper_results.sh
-cd paper && pdflatex main.tex && pdflatex main.tex
+cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 
 Or stepwise:
@@ -100,9 +110,10 @@ pytest -q
 configs/environments/     e1_umi, e2_uma, e3_rma, e4_raymobtime
 src/csixenv/eval/factorial.py   single source of truth for cells A–E
 scripts/build_paper_results.sh  canonical paper artifact pipeline
+scripts/verify_submission_gate.sh  full pre-submission gate
+paper/figures/            synced figure PDFs (self-contained upload)
+  fig_transform_transfer_r128.pdf
+  fig_factorial_transfer_r128.pdf
 paper/generated/          LaTeX tables + macros (legacy under generated/legacy/)
-results/figures/          fig_factorial_transfer_r128.pdf (main E4 figure)
-                          fig_factorial_gap_closed_by_rank.pdf
-                          fig_factorial_transfer_by_rank.pdf
-                          fig_factorial_per_user_cdf_r128.pdf
+results/figures/          source figures (copied into paper/figures/ at build)
 ```

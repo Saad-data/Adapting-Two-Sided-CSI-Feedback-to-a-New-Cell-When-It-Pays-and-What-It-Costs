@@ -16,6 +16,7 @@ results/
 
 # Generated paper artifacts (figures live under results/figures/)
 paper/generated/
+paper/figures/
 paper/*.pdf
 paper/*.log
 paper/*.aux

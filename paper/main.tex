@@ -66,6 +66,10 @@ compression degrades when propagation statistics change, and which components of
 deployment pipeline (beam indices, dataset-level scale fit $s_{\mathrm{fit}}$,
 codec weights) must move together under transfer. We enforce train/test separation with cryptographic manifests
 and namespaced preprocessing artifacts (\texttt{by\_fit/<fit\_id>/<env\_id>/}).
+Learned CSI feedback has no comparable benchmark, although the gap is recognized in
+standardization: the 3GPP study of two-sided CSI compression flagged model
+generalization as an open concern, and the study continued into the following release
+for that reason~\cite{3gpp38843}.
 
 Our contributions are:
 (i)~a leakage-controlled CSI compression protocol with manifest-locked preprocessing
@@ -96,7 +100,13 @@ Several studies report transfer across scenarios or deployments~\cite{liu2022gen
 artifacts or separate beam fit, scaling, and codec weights. Without such controls,
 improved test scores can reflect silent reuse of target statistics rather than true
 zero-shot generalization~\cite{kapoor2022leakage}. Our factorial design and
-manifest-locked namespaces address this gap directly.
+manifest-locked namespaces address this gap directly. Recent work adapts learned CSI
+feedback to new environments through translation modules and dataset
+augmentation~\cite{liu2024adapting}, environment-specific codebook
+enhancement~\cite{guo2022environment}, dataset mixing across sources, and alignment
+of inputs to a reference CSI sample~\cite{universalnet}. Mixing and alignment move
+every pipeline component at once, so neither can localize which component carries a
+transfer failure.
 
 \section{System and representation}
 The common tensor geometry uses an $8\times8$ UPA ($N_t=64$) with
@@ -305,6 +315,10 @@ geometry, and carrier frequency jointly, our E4 conclusions are scoped to
 pipeline coupling under that compound shift rather than to any single physical
 confound. Manifest-locked namespaces and factorial
 decomposition make this failure mode explicit and reproducible.
+The same coupling bears on the inter-vendor training problem for two-sided models
+under standardization~\cite{3gpp38843}: an encoder and decoder whose preprocessing
+must be refit jointly with the weights constrains how the two sides can be trained and
+exchanged.
 
 \ifblind
 \else

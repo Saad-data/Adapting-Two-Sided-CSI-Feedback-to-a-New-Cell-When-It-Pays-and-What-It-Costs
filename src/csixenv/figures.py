@@ -447,6 +447,104 @@ def plot_few_shot_curves(
     return _save_fig(fig, out_path, dpi=dpi)
 
 
+def _fewshot_adaptation_stats(report: dict[str, Any]) -> dict[str, dict[int, tuple[float, float]]]:
+    stats: dict[str, dict[int, tuple[float, float]]] = {}
+    rows = report.get("results", [])
+    for condition in ("frozen", "refit"):
+        by_k: dict[int, list[float]] = {}
+        for r in rows:
+            if r.get("condition") != condition:
+                continue
+            k = int(r["k"])
+            by_k.setdefault(k, []).append(float(r["nmse"]))
+        stats[condition] = {
+            k: (float(np.mean(v)), float(np.std(v))) for k, v in sorted(by_k.items())
+        }
+    return stats
+
+
+def _factorial_refs(factorial_report: dict[str, Any]) -> dict[str, float]:
+    refs = {}
+    res = factorial_report.get("results", {})
+    for c in ("A", "D", "E"):
+        m = res.get(c, {}).get("nmse", {}).get("mean")
+        if m is not None:
+            refs[c] = float(m)
+    return refs
+
+
+def plot_fewshot_adaptation_e4(
+    report: dict[str, Any],
+    out_path: Path,
+    *,
+    factorial_report: dict[str, Any] | None = None,
+    dpi: int = FIG_DPI,
+) -> Path:
+    import matplotlib.pyplot as plt
+
+    _configure_matplotlib()
+    stats = _fewshot_adaptation_stats(report)
+    if not stats.get("frozen") or not stats.get("refit"):
+        raise ValueError("fewshot adaptation report missing frozen/refit data")
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
+    styles = {
+        "frozen": {"color": COLORS["nmse"], "label": "Frozen preprocessing"},
+        "refit": {"color": COLORS["precoding"], "label": "Refit preprocessing"},
+    }
+    for cond in ("frozen", "refit"):
+        xs = sorted(stats[cond])
+        ys = [stats[cond][k][0] for k in xs]
+        ss = [stats[cond][k][1] for k in xs]
+        ax.plot(xs, ys, marker="o", color=styles[cond]["color"], label=styles[cond]["label"])
+        low = np.asarray(ys) - np.asarray(ss)
+        high = np.asarray(ys) + np.asarray(ss)
+        ax.fill_between(xs, low, high, color=styles[cond]["color"], alpha=0.2, linewidth=0)
+    if factorial_report:
+        refs = _factorial_refs(factorial_report)
+        ref_style = {"A": ("--", "Cell A"), "D": (":", "Cell D"), "E": ("-.", "Cell E")}
+        for c in ("A", "D", "E"):
+            if c in refs:
+                ls, label = ref_style[c]
+                ax.axhline(refs[c], color="#666666", linestyle=ls, linewidth=1.0, label=label)
+    ax.set_xscale("log", base=2)
+    ax.set_xlabel("Target training samples $k$")
+    ax.set_ylabel("Transform-domain NMSE")
+    ax.set_title("Few-shot adaptation on E4 ($r=128$)")
+    ax.legend(frameon=False, fontsize=8)
+    _style_axes(ax, grid_axis="both")
+    fig.tight_layout()
+    return _save_fig(fig, out_path, dpi=dpi)
+
+
+def to_latex_fewshot_adaptation_table(
+    report: dict[str, Any],
+    *,
+    label: str = "tab:fewshot",
+) -> str:
+    stats = _fewshot_adaptation_stats(report)
+    ks = sorted(set(stats.get("frozen", {}).keys()) | set(stats.get("refit", {}).keys()))
+    if not ks:
+        return "% fewshot adaptation table: no data"
+    lines = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\caption{Few-shot adaptation on E4 ($r=128$): transform-domain NMSE over seeds.}",
+        rf"\label{{{label}}}",
+        r"\begin{tabular}{lcc}",
+        r"\toprule",
+        r"$k$ & Frozen preprocessing & Refit preprocessing \\",
+        r"\midrule",
+    ]
+    for k in ks:
+        f = stats.get("frozen", {}).get(k)
+        r = stats.get("refit", {}).get(k)
+        fs = f"{f[0]:.4f}$\\pm${f[1]:.4f}" if f else "--"
+        rs = f"{r[0]:.4f}$\\pm${r[1]:.4f}" if r else "--"
+        lines.append(f"{k} & {fs} & {rs} \\\\")
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+    return "\n".join(lines)
+
+
 E1_E3 = ("e1_umi", "e2_uma", "e3_rma")
 
 
@@ -1097,7 +1195,10 @@ def build_paper_artifacts(
     legacy_dir.mkdir(parents=True, exist_ok=True)
 
     zs_path = zero_shot_report or latest_eval_log(log_dir, "zero-shot")
-    fs_path = few_shot_report or latest_eval_log(log_dir, "few-shot")
+    fs_path = few_shot_report
+    if fs_path is None:
+        fs_candidates = sorted(log_dir.glob("fewshot_adaptation_e4_*.json"))
+        fs_path = fs_candidates[-1] if fs_candidates else latest_eval_log(log_dir, "few-shot")
     outputs: dict[str, Path] = {}
 
     repro = reproducibility_block(root)
@@ -1118,10 +1219,24 @@ def build_paper_artifacts(
 
     if fs_path and fs_path.exists():
         fs = load_eval_report(fs_path)
-        outputs["fig_few_shot"] = plot_few_shot_curves(fs, fig_dir / "fig_few_shot_nmse.pdf")
-        tbl = legacy_dir / "table_few_shot_smoke_legacy.tex"
-        tbl.write_text(to_latex_few_shot_table(fs))
-        outputs["table_few_shot_legacy"] = tbl
+        if fs.get("experiment") == "e4_fewshot_adaptation":
+            fac_ref = None
+            fac_latest = latest_factorial_log(log_dir, r=128)
+            if fac_latest and fac_latest.exists():
+                fac_ref = load_eval_report(fac_latest)
+            outputs["fig_fewshot_adaptation"] = plot_fewshot_adaptation_e4(
+                fs,
+                fig_dir / "fig_fewshot_adaptation_e4.pdf",
+                factorial_report=fac_ref,
+            )
+            tbl_fs = paper_dir / "table_fewshot_adaptation.tex"
+            tbl_fs.write_text(to_latex_fewshot_adaptation_table(fs))
+            outputs["table_fewshot"] = tbl_fs
+        else:
+            outputs["fig_few_shot"] = plot_few_shot_curves(fs, fig_dir / "fig_few_shot_nmse.pdf")
+            tbl = legacy_dir / "table_few_shot_smoke_legacy.tex"
+            tbl.write_text(to_latex_few_shot_table(fs))
+            outputs["table_few_shot_legacy"] = tbl
 
     fg_path = full_grid_report
     if fg_path is None:

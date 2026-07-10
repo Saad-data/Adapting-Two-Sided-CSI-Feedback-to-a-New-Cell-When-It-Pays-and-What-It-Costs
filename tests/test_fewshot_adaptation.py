@@ -37,7 +37,8 @@ def test_finetune_disjoint_from_testpool():
 
 def test_namespace_resolution_per_condition():
     assert resolve_fit_id("frozen") == "e1_umi"
-    assert resolve_fit_id("refit") == "e4_raymobtime"
+    assert resolve_fit_id("refit", refit_mode="full") == "e4_raymobtime"
+    assert resolve_fit_id("refit", k=8, seed=42, refit_mode="kshot") == "e4_raymobtime_k8_seed42"
     with pytest.raises(ValueError):
         resolve_fit_id("bad")
 
@@ -52,7 +53,8 @@ def test_smoke_run_k8_writes_valid_json(tmp_path):
         seeds=(42,),
         conditions=("frozen", "refit"),
         device="cpu",
-        max_epochs=2,
+        max_epochs_small_k=2,
+        max_epochs_large_k=2,
     )
     report = run_experiment(REPO, cfg)
     out = tmp_path / "fewshot_smoke.json"

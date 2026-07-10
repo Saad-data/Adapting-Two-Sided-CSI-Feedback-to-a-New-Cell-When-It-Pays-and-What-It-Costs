@@ -9,22 +9,13 @@ build/
 venv/
 .pytest_cache/
 
-# Data and results (manifests are committed in Stage 2)
+# Data and results (manifests are committed)
 data/raw/
 data/processed/
 results/
 
-# Generated paper artifacts (figures live under results/figures/)
-paper/generated/
-paper/figures/
-paper/*.pdf
-paper/*.log
-paper/*.aux
-paper/*.out
-paper/*.toc
-paper/*.blg
-paper/*.bbl
-
+# Paper (LaTeX, figures, generated tables) — kept locally, not in git
+paper/
 
 # Raymobtime / DeepMIMO scenarios (large, at project root)
 ray_tracing_data_s007_carrie2.8GHz/
@@ -35,3 +26,7 @@ boston5g_3p5/
 .vscode/
 .DS_Store
 *.swp
+
+# Local audit outputs
+verify_paper_fixes.out
+*.out

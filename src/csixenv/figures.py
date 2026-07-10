@@ -23,6 +23,20 @@ ENV_LABELS = {
 FIG_DPI = 300
 FIG_W = 7.0
 FIG_H = 3.75
+LEGEND_FONTSIZE = 8.5
+ANNOT_FONTSIZE = 9.0
+
+FEWSHOT_STYLES = {
+    "frozen": {"color": "#2166ac", "marker": "o", "label": "Frozen preprocessing"},
+    "refit": {"color": "#b2182b", "marker": "s", "label": "Refit preprocessing"},
+}
+
+FEWSHOT_REF_DEFAULTS = {
+    "A": 1.1068,
+    "D": 0.8673,
+    "E": 0.1355,
+    "nmse1": 1.0,
+}
 
 CELL_LABELS_PAPER = {
     "A": "zero-shot",
@@ -43,7 +57,8 @@ def _configure_matplotlib() -> None:
             "font.size": 10,
             "axes.labelsize": 10.5,
             "axes.titlesize": 11,
-            "legend.fontsize": 8.5,
+            "axes.titleweight": "normal",
+            "legend.fontsize": LEGEND_FONTSIZE,
             "xtick.labelsize": 9,
             "ytick.labelsize": 9,
             "axes.linewidth": 0.8,
@@ -53,16 +68,90 @@ def _configure_matplotlib() -> None:
             "axes.labelcolor": "#222222",
             "xtick.color": "#333333",
             "ytick.color": "#333333",
+            "xtick.direction": "out",
+            "ytick.direction": "out",
+            "xtick.major.pad": 4,
+            "ytick.major.pad": 4,
             "grid.color": "#CCCCCC",
             "grid.linewidth": 0.6,
-            "lines.linewidth": 2.0,
+            "grid.alpha": 0.35,
+            "lines.linewidth": 1.8,
             "lines.markersize": 6,
+            "errorbar.capsize": 3,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "savefig.facecolor": "white",
             "savefig.edgecolor": "white",
+            "savefig.dpi": FIG_DPI,
+            "pdf.fonttype": 42,
+            "ps.fonttype": 42,
+            "mathtext.fontset": "dejavusans",
         }
     )
+
+
+def _style_axes(ax, *, grid_axis: str = "y") -> None:
+    ax.grid(axis=grid_axis, alpha=0.35, linewidth=0.6, zorder=0)
+    ax.set_axisbelow(True)
+
+
+def _legend_left(ax, **kwargs) -> None:
+    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(0.0, 0.32), **kwargs)
+
+
+def _legend_upper_left(ax, **kwargs) -> None:
+    ax.legend(frameon=False, loc="upper left", **kwargs)
+
+
+def _legend_upper_right(ax, **kwargs) -> None:
+    ax.legend(frameon=False, loc="upper right", **kwargs)
+
+
+def _legend_below(ax, *, ncol: int, y: float = -0.18, **kwargs) -> None:
+    ax.legend(
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, y),
+        ncol=ncol,
+        **kwargs,
+    )
+
+
+def _finalize_figure(
+    fig,
+    *,
+    bottom: float | None = None,
+    right: float | None = None,
+    left: float | None = None,
+    top: float | None = None,
+) -> None:
+    fig.tight_layout()
+    kwargs: dict[str, float] = {}
+    if bottom is not None:
+        kwargs["bottom"] = bottom
+    if right is not None:
+        kwargs["right"] = right
+    if left is not None:
+        kwargs["left"] = left
+    if top is not None:
+        kwargs["top"] = top
+    if kwargs:
+        fig.subplots_adjust(**kwargs)
+
+
+def _set_log2_xticks(
+    ax,
+    values: list[int] | tuple[int, ...],
+    *,
+    xmin_factor: float = 0.82,
+    xmax_factor: float = 1.08,
+) -> None:
+    budgets = [int(v) for v in values]
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(budgets)
+    ax.set_xticklabels([str(k) for k in budgets])
+    if budgets:
+        ax.set_xlim(budgets[0] * xmin_factor, budgets[-1] * xmax_factor)
 
 
 def _shade_palette(n: int, *, lo: float = 0.32, hi: float = 0.92) -> list[str]:
@@ -94,14 +183,28 @@ def _factorial_color(cell: str) -> str:
     return shades[idx]
 
 
-def _style_axes(ax, *, grid_axis: str = "y") -> None:
-    ax.grid(axis=grid_axis, alpha=0.35, linewidth=0.6, zorder=0)
-    ax.set_axisbelow(True)
+
+def _bar_style() -> dict[str, Any]:
+    return {"edgecolor": "white", "linewidth": 0.6, "zorder": 3, "capsize": 3}
 
 
-def _save_fig(fig, out_path: Path, *, dpi: int = FIG_DPI) -> Path:
+def _save_fig(
+    fig,
+    out_path: Path,
+    *,
+    dpi: int = FIG_DPI,
+    pad_inches: float = 0.05,
+    tight: bool = True,
+) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=dpi, bbox_inches="tight", facecolor="white")
+    save_kwargs: dict[str, Any] = {
+        "dpi": dpi,
+        "facecolor": "white",
+    }
+    if tight:
+        save_kwargs["bbox_inches"] = "tight"
+        save_kwargs["pad_inches"] = pad_inches
+    fig.savefig(out_path, **save_kwargs)
     import matplotlib.pyplot as plt
 
     plt.close(fig)
@@ -331,20 +434,17 @@ def plot_nmse_transfer(
             means,
             width,
             yerr=errs,
-            capsize=2.5,
             color=style["color"],
-            edgecolor="white",
-            linewidth=0.6,
             label=style["label"],
-            zorder=3,
+            **_bar_style(),
         )
     ax.set_xticks(x)
     ax.set_xticklabels([ENV_LABELS[e] for e in envs])
     ax.set_ylabel("Antenna-domain NMSE")
     ax.set_title("Zero-shot transfer (diagnostic)")
-    ax.legend(frameon=False, loc="upper left")
+    _legend_upper_left(ax)
     _style_axes(ax)
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -383,20 +483,17 @@ def plot_se_loss(
             means,
             width,
             yerr=errs,
-            capsize=2.5,
             color=style["color"],
-            edgecolor="white",
-            linewidth=0.6,
             label=style["label"],
-            zorder=3,
+            **_bar_style(),
         )
     ax.set_xticks(x)
     ax.set_xticklabels([ENV_LABELS[e] for e in envs])
     ax.set_ylabel(f"{precoder.upper()} SE loss (%)")
     ax.set_title(f"Mismatched {precoder.upper()} spectral-efficiency loss")
-    ax.legend(frameon=False, loc="upper left")
+    _legend_upper_left(ax)
     _style_axes(ax)
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -433,7 +530,7 @@ def plot_few_shot_curves(
                 linestyle=linestyles[loss],
                 color=env_shades[j],
                 label=f"{ENV_LABELS[env_id]} ({_loss_style(loss)['label']})",
-                capsize=2.5,
+                capsize=3,
                 markeredgecolor="white",
                 markeredgewidth=0.6,
                 zorder=3,
@@ -441,9 +538,9 @@ def plot_few_shot_curves(
     ax.set_xlabel("Adaptation shots $k$")
     ax.set_ylabel("NMSE" if "nmse" in metric else metric)
     ax.set_title("Few-shot adaptation on held-out environments")
-    ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="upper right")
+    _legend_upper_right(ax, ncol=2)
     _style_axes(ax, grid_axis="both")
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -473,6 +570,86 @@ def _factorial_refs(factorial_report: dict[str, Any]) -> dict[str, float]:
     return refs
 
 
+def _fewshot_rows_summary(
+    report: dict[str, Any],
+) -> tuple[list[int], dict[tuple[str, int], list[float]]]:
+    rows = report.get("results", [])
+    budgets = sorted({int(r["k"]) for r in rows})
+    summary: dict[tuple[str, int], list[float]] = {}
+    for row in rows:
+        summary.setdefault((row["condition"], int(row["k"])), []).append(float(row["nmse"]))
+    return budgets, summary
+
+
+def _fewshot_reference_lines(factorial_report: dict[str, Any] | None = None) -> dict[str, float]:
+    refs = dict(FEWSHOT_REF_DEFAULTS)
+    if factorial_report:
+        for cell, value in _factorial_refs(factorial_report).items():
+            refs[cell] = value
+    return refs
+
+
+def _draw_fewshot_adaptation_curves(
+    ax,
+    *,
+    summary: dict[tuple[str, int], list[float]],
+    budgets: list[int],
+    refs: dict[str, float],
+) -> None:
+    y_lows: list[float] = []
+    y_highs: list[float] = []
+    for condition in ("frozen", "refit"):
+        style = FEWSHOT_STYLES[condition]
+        xs, ys, yerr = [], [], []
+        for k in budgets:
+            vals = summary.get((condition, k), [])
+            if not vals:
+                continue
+            xs.append(k)
+            mean = float(np.mean(vals))
+            err = 1.96 * float(np.std(vals)) / np.sqrt(len(vals))
+            ys.append(mean)
+            yerr.append(err)
+            y_lows.append(mean - err)
+            y_highs.append(mean + err)
+        ax.errorbar(
+            xs,
+            ys,
+            yerr=yerr,
+            color=style["color"],
+            marker=style["marker"],
+            label=style["label"],
+            capsize=3,
+            linewidth=1.8,
+            markersize=6,
+            markeredgecolor="white",
+            markeredgewidth=0.6,
+            zorder=3,
+        )
+
+    ref_lines = (("A", ":"), ("D", ":"), ("E", ":"), ("nmse1", "--"))
+    ref_vals: list[float] = []
+    for key, ls in ref_lines:
+        value = refs.get(key)
+        if value is None:
+            continue
+        ref_vals.append(float(value))
+        color = "#888888" if key == "nmse1" else "#666666"
+        ax.axhline(value, linestyle=ls, linewidth=0.9, color=color, zorder=1)
+
+    _set_log2_xticks(ax, budgets, xmax_factor=1.30)
+    ax.set_xlabel("Number of E4 adaptation users, $k$")
+    ax.set_ylabel("E4 test transform-domain NMSE")
+    ax.set_title("Few-shot E4 adaptation ($r=128$)")
+    _legend_left(ax)
+    _style_axes(ax, grid_axis="both")
+
+    ymin = min(y_lows + ref_vals)
+    ymax = max(y_highs + ref_vals)
+    pad = 0.10 * (ymax - ymin)
+    ax.set_ylim(max(0.0, ymin - pad), ymax + pad)
+
+
 def plot_fewshot_adaptation_e4(
     report: dict[str, Any],
     out_path: Path,
@@ -483,37 +660,14 @@ def plot_fewshot_adaptation_e4(
     import matplotlib.pyplot as plt
 
     _configure_matplotlib()
-    stats = _fewshot_adaptation_stats(report)
-    if not stats.get("frozen") or not stats.get("refit"):
+    budgets, summary = _fewshot_rows_summary(report)
+    if not any(k[0] == "frozen" for k in summary) or not any(k[0] == "refit" for k in summary):
         raise ValueError("fewshot adaptation report missing frozen/refit data")
+    refs = _fewshot_reference_lines(factorial_report)
     fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
-    styles = {
-        "frozen": {"color": COLORS["nmse"], "label": "Frozen preprocessing"},
-        "refit": {"color": COLORS["precoding"], "label": "Refit preprocessing"},
-    }
-    for cond in ("frozen", "refit"):
-        xs = sorted(stats[cond])
-        ys = [stats[cond][k][0] for k in xs]
-        ss = [stats[cond][k][1] for k in xs]
-        ax.plot(xs, ys, marker="o", color=styles[cond]["color"], label=styles[cond]["label"])
-        low = np.asarray(ys) - np.asarray(ss)
-        high = np.asarray(ys) + np.asarray(ss)
-        ax.fill_between(xs, low, high, color=styles[cond]["color"], alpha=0.2, linewidth=0)
-    if factorial_report:
-        refs = _factorial_refs(factorial_report)
-        ref_style = {"A": ("--", "Cell A"), "D": (":", "Cell D"), "E": ("-.", "Cell E")}
-        for c in ("A", "D", "E"):
-            if c in refs:
-                ls, label = ref_style[c]
-                ax.axhline(refs[c], color="#666666", linestyle=ls, linewidth=1.0, label=label)
-    ax.set_xscale("log", base=2)
-    ax.set_xlabel("Target training samples $k$")
-    ax.set_ylabel("Transform-domain NMSE")
-    ax.set_title("Few-shot adaptation on E4 ($r=128$)")
-    ax.legend(frameon=False, fontsize=8)
-    _style_axes(ax, grid_axis="both")
-    fig.tight_layout()
-    return _save_fig(fig, out_path, dpi=dpi)
+    _draw_fewshot_adaptation_curves(ax, summary=summary, budgets=budgets, refs=refs)
+    _finalize_figure(fig, left=0.15, top=0.92)
+    return _save_fig(fig, out_path, dpi=dpi, pad_inches=0.10)
 
 
 def to_latex_fewshot_adaptation_table(
@@ -585,7 +739,7 @@ def plot_e1_compressibility(
     x = np.array(ranks)
     shades = _shade_palette(3, lo=0.40, hi=0.90)
 
-    fig, ax = plt.subplots(figsize=(6.2, FIG_H))
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
     ax.plot(
         x,
         [pca[str(r)] for r in ranks],
@@ -603,7 +757,7 @@ def plot_e1_compressibility(
             yerr=[nmse[str(r)]["std"] for r in ranks if str(r) in nmse],
             fmt="o-",
             color=shades[2],
-            capsize=2.5,
+            capsize=3,
             markeredgecolor="white",
             markeredgewidth=0.6,
             label=_loss_style("nmse")["label"],
@@ -617,7 +771,7 @@ def plot_e1_compressibility(
             yerr=[prec[str(r)]["std"] for r in pr],
             fmt="s--",
             color=shades[1],
-            capsize=2.5,
+            capsize=3,
             markeredgecolor="white",
             markeredgewidth=0.6,
             label=_loss_style("precoding")["label"],
@@ -627,9 +781,9 @@ def plot_e1_compressibility(
     ax.set_ylabel("Transform-domain NMSE (E1 test)")
     ax.set_title("E1 compressibility (held-out test)")
     ax.set_xticks(ranks)
-    ax.legend(frameon=False, loc="upper right")
+    _legend_upper_right(ax)
     _style_axes(ax, grid_axis="both")
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -662,10 +816,10 @@ def plot_transform_transfer(
         x,
         means,
         yerr=errs,
-        capsize=2.5,
         color=shades,
         edgecolor="white",
         linewidth=0.7,
+        capsize=3,
         zorder=3,
     )
     ax.set_xticks(x)
@@ -673,7 +827,7 @@ def plot_transform_transfer(
     ax.set_ylabel("Transform-domain NMSE")
     ax.set_title(f"Zero-shot transfer ($r$={r})")
     _style_axes(ax)
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -710,20 +864,17 @@ def plot_se_from_full_grid(
             means,
             width,
             yerr=errs,
-            capsize=2.5,
             color=style["color"],
-            edgecolor="white",
-            linewidth=0.6,
             label=style["label"],
-            zorder=3,
+            **_bar_style(),
         )
     ax.set_xticks(x)
     ax.set_xticklabels([ENV_LABELS[e] for e in envs])
     ax.set_ylabel(f"{precoder.upper()} SE loss (%)")
     ax.set_title(f"Grouped SE loss ($r$={r})")
-    ax.legend(frameon=False, loc="upper right")
+    _legend_upper_right(ax)
     _style_axes(ax)
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -897,11 +1048,11 @@ def plot_factorial_transfer(
         x,
         means,
         yerr=[yerr_lo, yerr_hi],
-        capsize=2.5,
         color=colors,
         edgecolor="white",
         linewidth=0.8,
         width=0.62,
+        capsize=3,
         zorder=3,
     )
     ax.set_xticks(x)
@@ -917,7 +1068,7 @@ def plot_factorial_transfer(
             f"{m:.3f}",
             ha="center",
             va="bottom",
-            fontsize=8.5,
+            fontsize=ANNOT_FONTSIZE,
             color="#333333",
         )
     legend_labels = [f"{k}: {CELL_LABELS_PAPER.get(k, k)}" for k in keys]
@@ -925,12 +1076,11 @@ def plot_factorial_transfer(
         [plt.Rectangle((0, 0), 1, 1, fc=c) for c in colors],
         legend_labels,
         frameon=False,
-        fontsize=7.5,
         loc="upper right",
         ncol=1,
     )
     _style_axes(ax)
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -1010,10 +1160,9 @@ def plot_factorial_nmse_by_rank(
     ax.set_ylabel("Transform-domain NMSE (E4 test)")
     ax.set_title("Factorial NMSE across ranks")
     ax.set_xticks(ranks)
-    ax.legend(frameon=False, fontsize=8, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.18))
+    _legend_below(ax, ncol=5, y=-0.18)
     _style_axes(ax, grid_axis="both")
-    fig.tight_layout()
-    fig.subplots_adjust(bottom=0.22)
+    _finalize_figure(fig, bottom=0.22)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -1053,10 +1202,9 @@ def plot_factorial_gap_closed_by_rank(
     ax.set_xlabel("Latent rank $r$")
     ax.set_ylabel("% of A$\\rightarrow$E gap closed")
     ax.set_title("Gap closed by factorial cell")
-    ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.16))
+    _legend_below(ax, ncol=4, y=-0.16)
     _style_axes(ax)
-    fig.tight_layout()
-    fig.subplots_adjust(bottom=0.20)
+    _finalize_figure(fig, bottom=0.20)
     return _save_fig(fig, out_path, dpi=dpi)
 
 
@@ -1073,7 +1221,7 @@ def plot_factorial_per_user_cdf(
     results = report.get("results", {})
     if not any("per_user_nmse" in results.get(c, {}) for c in cells):
         return None
-    fig, ax = plt.subplots(figsize=(6.4, FIG_H))
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
     linestyles = {"A": "-", "C": "--", "D": "-.", "E": ":"}
     for cell in cells:
         row = results.get(cell, {})
@@ -1095,9 +1243,9 @@ def plot_factorial_per_user_cdf(
     ax.set_ylabel("CDF")
     r = report.get("protocol", {}).get("r", 128)
     ax.set_title(f"Per-user NMSE distribution ($r$={r})")
-    ax.legend(frameon=False, loc="lower right")
+    _legend_upper_right(ax)
     _style_axes(ax, grid_axis="both")
-    fig.tight_layout()
+    _finalize_figure(fig)
     return _save_fig(fig, out_path, dpi=dpi)
 
 

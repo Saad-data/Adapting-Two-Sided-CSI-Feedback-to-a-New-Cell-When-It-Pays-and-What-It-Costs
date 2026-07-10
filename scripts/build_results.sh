@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Canonical paper-results pipeline: factorial → augment → relative metrics → figures.
+# Reproduce factorial eval, relative metrics, and figures under results/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,26 +22,17 @@ if [[ -f scripts/compute_relative_metrics.py ]]; then
   python scripts/compute_relative_metrics.py
 fi
 
-echo "=== Paper figures and tables ==="
+echo "=== Figures and tables ==="
 FACTORIAL="results/logs/e4_v2_factorial_transfer_r128_latest.json"
 AUGMENTED="$(ls -t results/logs/full_grid_eval_*_augmented.json 2>/dev/null | head -1 || true)"
+FEWSHOT="results/logs/fewshot_adaptation_e4_latest.json"
 ARGS=(python scripts/make_figures.py --factorial "${FACTORIAL}")
 if [[ -n "${AUGMENTED}" ]]; then
   ARGS+=(--full-grid "${AUGMENTED}")
 fi
+if [[ -f "${FEWSHOT}" ]]; then
+  ARGS+=(--few-shot "${FEWSHOT}")
+fi
 "${ARGS[@]}"
 
-echo "=== Sync paper figures (self-contained submission paths) ==="
-mkdir -p paper/figures
-while IFS= read -r rel; do
-  [[ -z "$rel" ]] && continue
-  src="results/figures/$(basename "$rel")"
-  if [[ ! -f "$src" ]]; then
-    echo "FAIL: missing source figure $src for paper/$rel"
-    exit 1
-  fi
-  cp "$src" "paper/$rel"
-  echo "  paper/$rel"
-done < <(grep -oE 'figures/[a-zA-Z0-9_]+\.pdf' paper/main.tex | sort -u)
-
-echo "=== Done ==="
+echo "=== Done (outputs under results/figures/ and paper/generated/ if present locally) ==="

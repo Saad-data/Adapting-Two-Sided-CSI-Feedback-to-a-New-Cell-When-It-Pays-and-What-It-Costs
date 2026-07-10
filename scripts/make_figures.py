@@ -1,8 +1,8 @@
-"""Generate paper figures and LaTeX tables from evaluation logs.
+"""Generate figures and LaTeX tables from evaluation logs.
 
 Usage:
-  python scripts/make_figures.py --latest
   python scripts/make_figures.py --factorial results/logs/e4_v2_factorial_transfer_r128_latest.json
+  python scripts/make_figures.py --few-shot results/logs/fewshot_adaptation_e4_latest.json
 """
 
 from __future__ import annotations

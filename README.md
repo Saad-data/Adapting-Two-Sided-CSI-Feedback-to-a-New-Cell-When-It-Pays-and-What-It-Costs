@@ -1,56 +1,31 @@
-# Cross-Environment CSI Compression (csixenv)
+# csixenv
 
-Benchmark for zero-shot transfer of beamspace-DCT CSI autoencoders across propagation
-environments, with manifest-locked evaluation and namespaced preprocessing
+Cross-environment CSI compression benchmark: beamspace–DCT autoencoders trained on
+E1 (3GPP UMi), evaluated under manifest-locked splits and namespaced preprocessing
 (`by_fit/<fit_id>/<env_id>/`).
 
-**Target venue:** EIEAI 2026
-
-**Full implementation report:** [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
-
-## Scientific story (E4 v2, r=128)
-
-Cross-simulator transfer failure on E4 is a **coupled representation–codec mismatch**,
-not a beam-only failure. The factorial decomposition (cells A–E) is the primary E4
-evidence; beam-energy retention is **not** used in the paper (verification failed on
-E4 train users).
+## Main results (E4 factorial, r=128)
 
 | Cell | Beam | Scale | Weights | Transform NMSE |
 |------|------|-------|---------|----------------|
 | A zero-shot | E1 | E1 | E1 | 1.1068 |
 | B | E4 | E1 | E1 | 1.1490 |
-| C target-preproc + src weights | E4 | E4 | E1 | 1.0314 |
+| C | E4 | E4 | E1 | 1.0314 |
 | D weight-only | E1 | E1 | E4 | 0.8673 |
 | E full oracle | E4 | E4 | E4 | 0.1355 |
 
-Gap closed at $r=128$: B $-4.3\%$, C $+7.8\%$, D $+24.7\%$, E $100\%$.
+Primary metric: transform-domain NMSE. Antenna-domain NMSE is diagnostic only.
 
-**Metrics:** transform-domain NMSE is primary. Antenna-domain NMSE is diagnostic.
-MSE-PCA is a linear reference, not an NMSE floor. Precoding-aware loss is a null
-result relative to NMSE training.
+## Environments
 
-## Status
+| ID | Role | Source |
+|----|------|--------|
+| E1 `e1_umi` | Train + in-distribution test | Sionna 3GPP UMi |
+| E2 `e2_uma` | Zero-shot test | Sionna 3GPP UMa |
+| E3 `e3_rma` | Zero-shot test | Sionna 3GPP RMa |
+| E4 `e4_raymobtime` | Out-of-simulator test | Raymobtime s007 V2I |
 
-| Component | Status |
-|-----------|--------|
-| Protocol v2 + `by_fit/` namespaces | done |
-| Factorial A–E eval + figure/table | done |
-| E4 oracle + linear control checkpoints | done |
-| `build_paper_results.sh` | done |
-| Tests | 57/57 pass |
-| `verify_submission_gate.sh` | pre-submission gate |
-| `paper/main.tex` | factorial-centric draft |
-
-## Environment matrix
-
-| ID | Role | Simulator | Scenario |
-|----|------|-----------|----------|
-| E1 | Train + in-distribution test | Sionna | 3GPP 38.901 UMi NLOS |
-| E2 | Zero-shot test | Sionna | 3GPP 38.901 UMa NLOS |
-| E3 | Zero-shot test | Sionna | 3GPP 38.901 RMa NLOS |
-| E4 | Out-of-simulator test | Raymobtime | s007 Rosslyn V2I (Protocol v2) |
-
-Shared geometry: Nt = 64 (8×8 UPA), Nsc = 256, Nb = 32 beams, K = 64 DCT → `[2, 32, 64]`.
+Shared geometry: Nt=64, Nsc=256, Nb=32, K=64 DCT → tensor shape `[2, 32, 64]`.
 
 ## Setup
 
@@ -59,23 +34,18 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,raymobtime]"
 ```
 
-## Paper pipeline (canonical)
+Requires Python ≥3.10.
+
+## Reproduce results
+
+Full pipeline (factorial, metrics, figures):
 
 ```bash
-./scripts/verify_submission_gate.sh
+./scripts/build_results.sh
+pytest -q
 ```
 
-This runs `build_paper_results.sh`, `pytest`, LaTeX build, artifact/wording checks,
-and a standalone `paper/` compile (figures synced to `paper/figures/`).
-
-Manual build:
-
-```bash
-./scripts/build_paper_results.sh
-cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
-```
-
-Or stepwise:
+Stepwise:
 
 ```bash
 python scripts/run_e4_factorial_transfer_eval.py --ranks 32 64 128 256
@@ -83,19 +53,27 @@ python scripts/augment_full_grid_report.py results/logs/full_grid_eval_*.json
 python scripts/compute_relative_metrics.py
 python scripts/make_figures.py \
   --factorial results/logs/e4_v2_factorial_transfer_r128_latest.json \
-  --full-grid results/logs/full_grid_eval_*_augmented.json
+  --full-grid results/logs/full_grid_eval_*_augmented.json \
+  --few-shot results/logs/fewshot_adaptation_e4_latest.json
 ```
 
-Cell C eval (target preprocessing + E1 weights):
+### Few-shot E4 adaptation
 
 ```bash
-python scripts/run_e4_v2_cell_C_target_preproc_eval.py
+python scripts/run_e4_fewshot_adaptation.py \
+  --rank 128 --refit-mode kshot \
+  --out results/logs/fewshot_adaptation_e4_latest.json
+python scripts/plot_fewshot_adaptation.py \
+  --input results/logs/fewshot_adaptation_e4_latest.json \
+  --out results/figures/fig_fewshot_adaptation_e4.pdf
 ```
 
-Internal sanity check (do **not** cite in paper if it fails):
+Spec: [docs/fewshot_spec.md](docs/fewshot_spec.md)
+
+### Environment shift distance
 
 ```bash
-python scripts/verify_e4_beam_retention.py
+python scripts/compute_env_shift_distance.py
 ```
 
 ## Tests
@@ -107,13 +85,18 @@ pytest -q
 ## Layout
 
 ```
-configs/environments/     e1_umi, e2_uma, e3_rma, e4_raymobtime
-src/csixenv/eval/factorial.py   single source of truth for cells A–E
-scripts/build_paper_results.sh  canonical paper artifact pipeline
-scripts/verify_submission_gate.sh  full pre-submission gate
-paper/figures/            synced figure PDFs (self-contained upload)
-  fig_transform_transfer_r128.pdf
-  fig_factorial_transfer_r128.pdf
-paper/generated/          LaTeX tables + macros (legacy under generated/legacy/)
-results/figures/          source figures (copied into paper/figures/ at build)
+configs/                  default.yaml + per-environment configs
+data/manifests/           frozen user indices and file hashes
+src/csixenv/              library (transforms, models, eval, figures)
+scripts/                  data generation, training, evaluation CLIs
+tests/                    unit and integration tests
+docs/                     project report and experiment specs
+results/                  logs, checkpoints, figures (gitignored)
 ```
+
+LaTeX for the conference paper is maintained locally under `paper/` (gitignored).
+
+## Documentation
+
+- [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) — implementation notes and protocol
+- [docs/fewshot_spec.md](docs/fewshot_spec.md) — few-shot adaptation protocol

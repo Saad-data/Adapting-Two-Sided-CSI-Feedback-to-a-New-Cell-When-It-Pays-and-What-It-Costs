@@ -4,15 +4,19 @@
   "simulator": "sionna",
   "scenario": "3GPP 38.901 RMa NLOS",
   "num_users": 500,
-  "created_at": "2026-07-05T21:27:12.332385+00:00",
+  "created_at": "2026-07-17T23:15:36.292499+00:00",
   "files": {
-    "data/processed/e3_rma/x.npy": "6556e3be2c8c8949cb2ada523c7fdd44ac09a4ec1e921adaf438a8e07bcfeed3",
-    "data/processed/e3_rma/user_scale.npy": "d9f8b1f78456ad7ac03b1ab31aff0055a2c24832531fc12e8d6aa8194d551165",
     "data/raw/e3_rma/H.npy": "915d6952fc3946d0713016d9198b96717f4cb593e4d7449392f51108c476caa4",
-    "data/processed/_fitted/beam_indices.npy": "ec34c78570a3dfccbde55a51d70de7c50db1df529280616de9531ed44b0ba659",
-    "data/processed/_fitted/scale.json": "9f8598de563f04a25c13b1a24edcb4a7397b4ae6478d98de715ec116fb45f67d",
-    "data/processed/_fitted/e1_split.json": "a6417375d2d7b0d8d02d0bda60057ceae508f4711db401fb49b083c21fa9c1fa",
-    "data/processed/_fitted/fit_meta.json": "396bc8acb31cc2bd41906ba2db2ccaa05eb9bb82e13e538945de7009d779d030"
+    "data/processed/by_fit/e1_umi/e3_rma/x.npy": "c4e2a5bb3691ef341e5dd2c01968260e480ea66b748750880df63df7c62a142a",
+    "data/processed/by_fit/e1_umi/e3_rma/user_scale.npy": "4754b0249db4e9d4c8f3fdd86e64d68a5a1495ef3c30417c05a98071b4dad01a",
+    "data/processed/_fitted/e1_umi/beam_indices.npy": "ec34c78570a3dfccbde55a51d70de7c50db1df529280616de9531ed44b0ba659",
+    "data/processed/_fitted/e1_umi/scale.json": "aa14a607e2e94d3371b139806c7b24075a146ab9c5a6baf5517d1810c14fbede",
+    "data/processed/_fitted/e1_umi/split.json": "a6417375d2d7b0d8d02d0bda60057ceae508f4711db401fb49b083c21fa9c1fa",
+    "data/processed/_fitted/e1_umi/fit_meta.json": "396bc8acb31cc2bd41906ba2db2ccaa05eb9bb82e13e538945de7009d779d030",
+    "data/processed/_fitted/e1_umi/pca_r32.npz": "4b9a4316a14b1ebec2ad43c6b4feae70aad0bbcac0a3e57912276c0265acbc7d",
+    "data/processed/_fitted/e1_umi/pca_r64.npz": "ba3e7147f845451e9460db422cbbf6856cb3dddc962f9212bfe124c156e060ae",
+    "data/processed/_fitted/e1_umi/pca_r128.npz": "f38e03124856eb80c8c97f675dce66a76c40ab777a8d00727d81a03ae4486c95",
+    "data/processed/_fitted/e1_umi/pca_r256.npz": "3860785f8f28a252a07b8bc15edfc30fcc9e602233c0770a0e3f6d2e5d50c226"
   },
   "splits": {
     "adaptation": [
@@ -521,5 +525,22 @@
     ]
   },
   "adaptation_pool_size": 100,
-  "adaptation_seed": 2026
+  "adaptation_seed": 2026,
+  "fit_id": "e1_umi",
+  "sweep_r": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "fitted_rel_paths": [
+    "data/processed/_fitted/e1_umi/beam_indices.npy",
+    "data/processed/_fitted/e1_umi/scale.json",
+    "data/processed/_fitted/e1_umi/split.json",
+    "data/processed/_fitted/e1_umi/fit_meta.json",
+    "data/processed/_fitted/e1_umi/pca_r32.npz",
+    "data/processed/_fitted/e1_umi/pca_r64.npz",
+    "data/processed/_fitted/e1_umi/pca_r128.npz",
+    "data/processed/_fitted/e1_umi/pca_r256.npz"
+  ]
 }

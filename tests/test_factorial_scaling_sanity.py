@@ -60,7 +60,7 @@ def test_cell_a_five_user_nmse_matches_eval_path():
     assert np.allclose(x_manual, x_norm[:5], rtol=0, atol=1e-6)
     assert np.allclose(manual, pu[:5], rtol=0, atol=1e-5)
     assert float(np.mean(pu[:5])) == pytest.approx(
-        eval_model_on_x(model, x_norm[:5], device="cpu"), rel=0, abs=1e-6
+        eval_model_on_x(model, x_norm[:5], device="cpu")[0], rel=0, abs=1e-6
     )
     assert parse_seed(ckpt) == 42
 

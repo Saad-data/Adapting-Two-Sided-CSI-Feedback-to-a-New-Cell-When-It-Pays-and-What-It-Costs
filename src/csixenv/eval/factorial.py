@@ -16,6 +16,7 @@ from torch.utils.data import DataLoader
 from csixenv import manifest
 from csixenv.baselines.pca import train_rms
 from csixenv.datasets import CSIDataset
+from csixenv.eval.bootstrap import bootstrap_block_mean_ci, test_episode_ids
 from csixenv.eval.runner import load_checkpoint
 from csixenv.fitted import DEFAULT_FIT_ID, processed_env_dir, resolve_fitted_dir
 from csixenv.models.losses import nmse_loss
@@ -23,7 +24,6 @@ from csixenv.transforms import forward, to_beamspace
 
 EVAL_ENV = "e4_raymobtime"
 SUBSET = "test"
-EXPECTED_TEST_USERS = 300
 E1 = DEFAULT_FIT_ID
 E4 = EVAL_ENV
 CELL_B_TENSOR_FIT = "e4_beams_e1_scale"
@@ -84,13 +84,29 @@ def verify_v2(root: Path) -> list[int]:
     if m.get("protocol_version") != "v2":
         raise SystemExit(f"{EVAL_ENV} must be protocol v2")
     test_idx = manifest.subset_indices(m, SUBSET)
-    if len(test_idx) != EXPECTED_TEST_USERS:
-        raise SystemExit(f"expected {EXPECTED_TEST_USERS} test users, got {len(test_idx)}")
+    if not test_idx:
+        raise SystemExit(f"{EVAL_ENV} {SUBSET} split is empty")
     return test_idx
+
+
+def parse_seed(path: Path) -> int:
+    m = re.search(r"_seed(\d+)", path.stem)
+    return int(m.group(1)) if m else -1
+
+
+def _dedupe_by_seed(paths: list[Path]) -> list[Path]:
+    """Keep one checkpoint per seed; prefer earlier paths (aligned before sweep)."""
+    by_seed: dict[int, Path] = {}
+    for p in paths:
+        seed = parse_seed(p)
+        if seed not in by_seed:
+            by_seed[seed] = p
+    return [by_seed[s] for s in sorted(by_seed)]
 
 
 def discover_e1_checkpoints(root: Path, r: int) -> list[Path]:
     ckpt_dir = root / "results/checkpoints"
+    # Prefer aligned naming; fall back to sweep copies of the same weights.
     patterns = [f"nmse_aligned_r{r}_seed*.pt", f"nmse_r{r}_seed*.pt"]
     paths: list[Path] = []
     for pat in patterns:
@@ -98,6 +114,7 @@ def discover_e1_checkpoints(root: Path, r: int) -> list[Path]:
     paths = [
         p for p in paths if "e4_raymobtime" not in p.stem and "linear" not in p.stem
     ]
+    paths = _dedupe_by_seed(paths)
     if not paths:
         raise FileNotFoundError(f"no E1 nmse r={r} checkpoints")
     return paths
@@ -106,14 +123,10 @@ def discover_e1_checkpoints(root: Path, r: int) -> list[Path]:
 def discover_e4_checkpoints(root: Path, r: int) -> list[Path]:
     paths = sorted((root / "results/checkpoints").glob(f"nmse_e4_raymobtime_r{r}_seed*.pt"))
     paths = [p for p in paths if "linear" not in p.stem]
+    paths = _dedupe_by_seed(paths)
     if not paths:
         raise FileNotFoundError(f"no E4 oracle r={r} checkpoints")
     return paths
-
-
-def parse_seed(path: Path) -> int:
-    m = re.search(r"_seed(\d+)", path.stem)
-    return int(m.group(1)) if m else -1
 
 
 def load_cfg(root: Path) -> dict:
@@ -147,8 +160,47 @@ def load_normalized_tensor(root: Path, cell: FactorialCell) -> np.ndarray:
     return build_tensor_on_the_fly(root, test_idx, cell)
 
 
-def eval_model_on_x(model, x_norm: np.ndarray, device: str, batch: int = 64) -> float:
-    loader = DataLoader(_ArraySet(x_norm), batch_size=batch, shuffle=False)
+def eval_model_on_x(
+    model,
+    x_norm: np.ndarray,
+    device: str,
+    batch: int = 64,
+) -> tuple[float, np.ndarray]:
+    """Exact mean-of-per-user-NMSE via unreduced batch accumulation.
+
+    Returns ``(mean, per_user_vector)`` with ``per_user_vector.shape == (N,)``.
+    """
+    loader = DataLoader(_ArraySet(x_norm), batch_size=batch, shuffle=False, drop_last=False)
+    model.eval()
+    chunks: list[np.ndarray] = []
+    with torch.no_grad():
+        for batch_x, _ in loader:
+            batch_x = batch_x.to(device)
+            x_hat, _ = model(batch_x)
+            chunks.append(nmse_loss(x_hat, batch_x, reduction="none").detach().cpu().numpy())
+    per_user = np.concatenate(chunks, axis=0).astype(np.float64)
+    return float(per_user.mean()), per_user
+
+
+def per_user_nmse_on_x(
+    model,
+    x_norm: np.ndarray,
+    device: str,
+    batch: int = 64,
+) -> np.ndarray:
+    """Per-user transform NMSE; identical to ``eval_model_on_x(...)[1]``."""
+    _, per_user = eval_model_on_x(model, x_norm, device, batch=batch)
+    return per_user
+
+
+def eval_model_on_x_batched_mean(
+    model,
+    x_norm: np.ndarray,
+    device: str,
+    batch: int = 64,
+) -> float:
+    """Legacy mean-of-batch-means (pre-fix). Kept for verification only."""
+    loader = DataLoader(_ArraySet(x_norm), batch_size=batch, shuffle=False, drop_last=False)
     model.eval()
     losses: list[float] = []
     with torch.no_grad():
@@ -157,36 +209,6 @@ def eval_model_on_x(model, x_norm: np.ndarray, device: str, batch: int = 64) -> 
             x_hat, _ = model(batch_x)
             losses.append(float(nmse_loss(x_hat, batch_x)))
     return float(np.mean(losses))
-
-
-def per_user_nmse_on_x(model, x_norm: np.ndarray, device: str) -> np.ndarray:
-    model.eval()
-    losses: list[float] = []
-    with torch.no_grad():
-        for i in range(len(x_norm)):
-            xb = torch.from_numpy(x_norm[i : i + 1].astype(np.float32)).to(device)
-            x_hat, _ = model(xb)
-            losses.append(float(nmse_loss(x_hat, xb)))
-    return np.asarray(losses, dtype=np.float64)
-
-
-def bootstrap_mean_ci(
-    values: np.ndarray,
-    *,
-    n_boot: int = 2000,
-    seed: int = 0,
-    alpha: float = 0.05,
-) -> dict[str, float]:
-    arr = np.asarray(values, dtype=np.float64)
-    if len(arr) == 0:
-        return {"lo": float("nan"), "hi": float("nan"), "n_boot": n_boot}
-    rng = np.random.default_rng(seed)
-    boots = [
-        float(rng.choice(arr, size=len(arr), replace=True).mean()) for _ in range(n_boot)
-    ]
-    lo = float(np.percentile(boots, 100.0 * alpha / 2.0))
-    hi = float(np.percentile(boots, 100.0 * (1.0 - alpha / 2.0)))
-    return {"lo": lo, "hi": hi, "n_boot": n_boot}
 
 
 def post_scale_rms_stats(x_norm: np.ndarray) -> dict[str, float]:
@@ -226,7 +248,12 @@ def eval_cell(
     bootstrap: bool = False,
     bootstrap_seed: int = 0,
 ) -> dict:
+    test_idx = verify_v2(root)
     x_norm = load_normalized_tensor(root, cell)
+    if len(x_norm) != len(test_idx):
+        raise SystemExit(
+            f"tensor length {len(x_norm)} != test split {len(test_idx)} for cell {cell.key}"
+        )
     ckpts = (
         discover_e4_checkpoints(root, r)
         if cell.checkpoint == "e4"
@@ -237,12 +264,9 @@ def eval_cell(
     for ckpt_path in ckpts:
         seed = parse_seed(ckpt_path)
         model, meta = load_checkpoint(ckpt_path, device)
+        nmse, pu = eval_model_on_x(model, x_norm, device)
         if per_user or bootstrap:
-            pu = per_user_nmse_on_x(model, x_norm, device)
             per_user_by_seed.append(pu)
-            nmse = float(pu.mean())
-        else:
-            nmse = eval_model_on_x(model, x_norm, device)
         per_seed.append(
             {
                 "seed": seed,
@@ -284,8 +308,11 @@ def eval_cell(
             "p95": float(np.percentile(per_user_mean, 95)),
         }
         if bootstrap:
-            out["nmse"]["bootstrap_95ci"] = bootstrap_mean_ci(
-                per_user_mean, seed=bootstrap_seed
+            # E4: episode-blocked cluster bootstrap (users within an episode
+            # are correlated). User-level resampling understates uncertainty.
+            ep = test_episode_ids(root, EVAL_ENV, test_idx)
+            out["nmse"]["bootstrap_95ci"] = bootstrap_block_mean_ci(
+                per_user_mean, ep, seed=bootstrap_seed
             )
     return out
 

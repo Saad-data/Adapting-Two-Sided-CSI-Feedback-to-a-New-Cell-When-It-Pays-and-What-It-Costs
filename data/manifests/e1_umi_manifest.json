@@ -4,15 +4,19 @@
   "simulator": "sionna",
   "scenario": "3GPP 38.901 UMi NLOS",
   "num_users": 2000,
-  "created_at": "2026-07-05T21:27:12.230138+00:00",
+  "created_at": "2026-07-17T23:15:36.110924+00:00",
   "files": {
-    "data/processed/e1_umi/x.npy": "02f0ee3d09db47795f92aa71e571c0471c706e24bc242e31edcc74903f309129",
-    "data/processed/e1_umi/user_scale.npy": "80330e8d306ee83a6ecf0a96823d638294e200bc4bd26a7d19596999cff13a64",
     "data/raw/e1_umi/H.npy": "48716c93ba97b8be044481a5aafe013352748865516c3ea2f2687c8356b98b34",
-    "data/processed/_fitted/beam_indices.npy": "ec34c78570a3dfccbde55a51d70de7c50db1df529280616de9531ed44b0ba659",
-    "data/processed/_fitted/scale.json": "9f8598de563f04a25c13b1a24edcb4a7397b4ae6478d98de715ec116fb45f67d",
-    "data/processed/_fitted/e1_split.json": "a6417375d2d7b0d8d02d0bda60057ceae508f4711db401fb49b083c21fa9c1fa",
-    "data/processed/_fitted/fit_meta.json": "396bc8acb31cc2bd41906ba2db2ccaa05eb9bb82e13e538945de7009d779d030"
+    "data/processed/e1_umi/x.npy": "0305104643beca77f53810bbbc162233195ea8a71d6f74f1fc420bc2339e71fc",
+    "data/processed/e1_umi/user_scale.npy": "2a72d910276e76ca2f913f17bb869005946486b94db0fdd9e5c02a8b456c693d",
+    "data/processed/_fitted/e1_umi/beam_indices.npy": "ec34c78570a3dfccbde55a51d70de7c50db1df529280616de9531ed44b0ba659",
+    "data/processed/_fitted/e1_umi/scale.json": "aa14a607e2e94d3371b139806c7b24075a146ab9c5a6baf5517d1810c14fbede",
+    "data/processed/_fitted/e1_umi/split.json": "a6417375d2d7b0d8d02d0bda60057ceae508f4711db401fb49b083c21fa9c1fa",
+    "data/processed/_fitted/e1_umi/fit_meta.json": "396bc8acb31cc2bd41906ba2db2ccaa05eb9bb82e13e538945de7009d779d030",
+    "data/processed/_fitted/e1_umi/pca_r32.npz": "4b9a4316a14b1ebec2ad43c6b4feae70aad0bbcac0a3e57912276c0265acbc7d",
+    "data/processed/_fitted/e1_umi/pca_r64.npz": "ba3e7147f845451e9460db422cbbf6856cb3dddc962f9212bfe124c156e060ae",
+    "data/processed/_fitted/e1_umi/pca_r128.npz": "f38e03124856eb80c8c97f675dce66a76c40ab777a8d00727d81a03ae4486c95",
+    "data/processed/_fitted/e1_umi/pca_r256.npz": "3860785f8f28a252a07b8bc15edfc30fcc9e602233c0770a0e3f6d2e5d50c226"
   },
   "splits": {
     "train": [
@@ -2023,5 +2027,22 @@
     ]
   },
   "adaptation_pool_size": 100,
-  "adaptation_seed": 2026
+  "adaptation_seed": 2026,
+  "fit_id": "e1_umi",
+  "sweep_r": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "fitted_rel_paths": [
+    "data/processed/_fitted/e1_umi/beam_indices.npy",
+    "data/processed/_fitted/e1_umi/scale.json",
+    "data/processed/_fitted/e1_umi/split.json",
+    "data/processed/_fitted/e1_umi/fit_meta.json",
+    "data/processed/_fitted/e1_umi/pca_r32.npz",
+    "data/processed/_fitted/e1_umi/pca_r64.npz",
+    "data/processed/_fitted/e1_umi/pca_r128.npz",
+    "data/processed/_fitted/e1_umi/pca_r256.npz"
+  ]
 }

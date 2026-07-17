@@ -20,6 +20,8 @@ from torch.utils.data import DataLoader, TensorDataset
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv import manifest  # noqa: E402
 from csixenv.baselines.pca import train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
@@ -90,8 +92,8 @@ def verify_protocol(root: Path) -> tuple[list[int], list[int], str]:
         raise SystemExit(f"{EVAL_ENV} must be protocol v2")
     train_idx = manifest.subset_indices(m, "train")
     test_idx = manifest.subset_indices(m, "test")
-    if len(test_idx) != 300:
-        raise SystemExit(f"expected 300 test users, got {len(test_idx)}")
+    if not test_idx:
+        raise SystemExit(f"{EVAL_ENV} test split is empty")
     if set(train_idx) & set(test_idx):
         raise SystemExit("train/test overlap in manifest")
     mh = hashlib.sha256((root / "data/manifests" / f"{EVAL_ENV}_manifest.json").read_bytes()).hexdigest()
@@ -267,6 +269,10 @@ def run_experiment(root: Path, cfg: FewShotConfig) -> dict:
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     ap = argparse.ArgumentParser(description="Run E4 few-shot adaptation experiment")
     ap.add_argument("--rank", type=int, default=128, help="base checkpoint rank (must be 128)")
     ap.add_argument("--target-env", default=EVAL_ENV, help="target environment id")

@@ -928,7 +928,7 @@ def to_latex_zero_shot_transform_table(
         r"\centering",
         rf"\caption{{Zero-shot transform-domain NMSE ($r$={r}, E1-trained NMSE checkpoints, "
         r"E1 preprocessing namespace). Mean $\pm$ seed std over seeds 42--46; "
-        r"E4 bracketed interval: 95\% bootstrap CI over 300 test users.}",
+        r"E4 bracketed interval: 95\% episode-blocked bootstrap CI over the test set.}",
         r"\label{tab:zero_shot_transform}",
         r"\begin{tabular}{ll}",
         r"\toprule",
@@ -1091,9 +1091,9 @@ def to_latex_factorial_table(report: dict[str, Any]) -> str:
     lines = [
         r"\begin{table}[t]",
         r"\centering",
-        rf"\caption{{E4 factorial transfer (transform NMSE, $r$={r}, 300-user test). "
+        rf"\caption{{E4 factorial transfer (transform NMSE, $r$={r}, manifest test pool). "
         r"Cell C: target preprocessing + source weights. "
-        r"Bracketed intervals: 95\% bootstrap CI over test users when available.}",
+        r"Bracketed intervals: 95\% episode-blocked bootstrap CI when available.}",
         r"\label{tab:factorial_transfer}",
         r"\begin{tabular}{clllll}",
         r"\toprule",

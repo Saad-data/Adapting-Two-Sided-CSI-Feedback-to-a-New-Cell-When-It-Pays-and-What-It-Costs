@@ -21,6 +21,8 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv.baselines.pca import load_normalized, load_pca, pca_artifact_path, pca_nmse, reconstruct_pca, train_rms as pca_train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
 from csixenv.eval.nmse import evaluate_antenna_nmse  # noqa: E402
@@ -53,14 +55,16 @@ def train_rms(root: Path) -> float:
 
 
 def eval_transform_nmse(model, loader, device: str) -> float:
+    """Exact mean of per-user transform NMSE (unreduced accumulation)."""
     model.eval()
-    losses = []
+    chunks: list[np.ndarray] = []
     with torch.no_grad():
         for batch in loader:
             x = batch[0].to(device)
             x_hat, _ = model(x)
-            losses.append(float(nmse_loss(x_hat, x)))
-    return float(np.mean(losses))
+            chunks.append(nmse_loss(x_hat, x, reduction="none").detach().cpu().numpy())
+    per_user = np.concatenate(chunks, axis=0)
+    return float(np.mean(per_user))
 
 
 def parse_ckpt(path: Path) -> tuple[str, int, int, str]:
@@ -153,6 +157,10 @@ def pca_antenna_nmse(root: Path, env_id: str, subset: str, r: int) -> float:
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     root = Path(__file__).resolve().parents[1]
     cfg = yaml.safe_load((root / "configs/default.yaml").read_text())
     ev = cfg["eval"]

@@ -16,6 +16,15 @@ E1 (3GPP UMi), evaluated under manifest-locked splits and namespaced preprocessi
 
 Primary metric: transform-domain NMSE. Antenna-domain NMSE is diagnostic only.
 
+### Measurement note (NMSE aggregation)
+
+Eval reports the **exact mean of per-user NMSE ratios**. Earlier reports used a
+mean-of-batch-means with `batch_size=64`, which is not identical when the last
+batch is short. Training still minimizes the batch-mean `nmse_loss` (default
+`reduction='mean'`); only evaluation aggregation changed. Checkpoint discovery
+now keeps one E1 checkpoint per seed (aligned preferred over duplicate sweep
+copies). Verify with `python scripts/verify_nmse_aggregation.py`.
+
 ## Environments
 
 | ID | Role | Source |

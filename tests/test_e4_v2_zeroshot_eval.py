@@ -34,7 +34,8 @@ def test_verify_preconditions_v2():
     assert meta["eval_env"] == "e4_raymobtime"
     assert meta["fit_id"] == "e1_umi"
     assert meta["subset"] == "test"
-    assert meta["num_users"] == 300
+    assert meta["num_users"] == len(m["splits"]["test"])
+    assert meta["num_users"] > 0
     assert meta["transform_namespace"] == "data/processed/by_fit/e1_umi/e4_raymobtime"
     assert meta["eval_protocol_version"] == "v2"
 

@@ -42,7 +42,38 @@ from csixenv.fitted import (  # noqa: E402
     processed_env_dir,
     sha256_file,
 )
+from csixenv.runtime import pin_blas_threads  # noqa: E402
+from csixenv.splits import make_env_split, split_summary  # noqa: E402
 from csixenv.transforms import fit_beam_selection, forward  # noqa: E402
+
+
+def _guard_overwrite(root: Path, out_dir: Path, *, force: bool) -> None:
+    """Refuse to overwrite tensors listed in a committed manifest unless --force."""
+    if force:
+        return
+    x_path = out_dir / "x.npy"
+    if not x_path.exists():
+        return
+    # Find any manifest that hashes this path
+    rel = str(x_path.relative_to(root)).replace("\\", "/")
+    man_dir = root / "data/manifests"
+    if not man_dir.exists():
+        return
+    for man_path in man_dir.glob("*_manifest.json"):
+        m = json.loads(man_path.read_text())
+        expected = m.get("files", {}).get(rel)
+        if expected is None:
+            continue
+        actual = sha256_file(x_path)
+        if actual == expected:
+            raise SystemExit(
+                f"refusing to overwrite manifest-locked {rel} "
+                f"(matches {man_path.name}). Pass --force to regenerate."
+            )
+        raise SystemExit(
+            f"refusing to overwrite {rel}: on-disk hash differs from "
+            f"{man_path.name} (run with --force after intentional remanifest)."
+        )
 
 
 def load_cfg(root: Path):
@@ -54,16 +85,34 @@ def load_cfg(root: Path):
     return cfg, envs
 
 
-def env_split(env_cfg: dict, num_users: int) -> dict:
-    rng = np.random.default_rng(env_cfg["seed_split"])
-    perm = rng.permutation(num_users)
-    n_tr = int(env_cfg["split"]["train"] * num_users)
-    n_va = int(env_cfg["split"]["val"] * num_users)
-    return {
-        "train": sorted(int(i) for i in perm[:n_tr]),
-        "val": sorted(int(i) for i in perm[n_tr : n_tr + n_va]),
-        "test": sorted(int(i) for i in perm[n_tr + n_va :]),
-    }
+def env_split(env_cfg: dict, num_users: int, *, root: Path | None = None) -> dict:
+    """Draw train/val/test indices. Episode-blocked only when explicitly enabled."""
+    episode_ids = None
+    use_blocked = bool(env_cfg.get("episode_blocked_split", False))
+    if root is not None and use_blocked:
+        pos_path = root / "data/raw" / env_cfg["env_id"] / "positions.npy"
+        if pos_path.exists():
+            pos = np.load(pos_path)
+            if len(pos) == num_users:
+                episode_ids = pos[:, 0]
+    split = make_env_split(
+        env_cfg,
+        num_users,
+        episode_ids=episode_ids,
+        blocked=use_blocked and episode_ids is not None,
+    )
+    if episode_ids is not None and use_blocked:
+        summary = split_summary(split, episode_ids)
+        print(
+            f"episode-blocked split {env_cfg['env_id']}: "
+            + ", ".join(
+                f"{k}={v['n_users']}u/{v['n_episodes']}ep"
+                for k, v in summary["splits"].items()
+            )
+        )
+        overlaps = {k: len(v) for k, v in summary["overlap_episodes"].items()}
+        print(f"  episode overlaps: {overlaps}")
+    return split
 
 
 def fit_pca_artifacts(
@@ -82,7 +131,7 @@ def fit_pca_artifacts(
     x = np.load(x_path)
     split = json.loads(split_path.read_text())
     rms = float(json.loads(scale_path.read_text())["train_rms"])
-    train_x = (x[split["train"]] / rms).reshape(len(split["train"]), -1)
+    train_x = (x[split["train"]] / rms).reshape(len(split["train"]), -1).astype(np.float64)
     for r in sweep_r:
         path = fitted_root / f"pca_r{int(r)}.npz"
         save_pca(fit_pca(train_x, int(r)), path)
@@ -122,7 +171,7 @@ def ensure_fitted_namespace(
             if "split" not in env_cfg or "seed_split" not in env_cfg:
                 raise SystemExit(f"{fit_id} config missing split/seed_split")
             H = np.load(raw)
-            split = env_split(env_cfg, H.shape[0])
+            split = env_split(env_cfg, H.shape[0], root=root)
             split_file.write_text(json.dumps(split, indent=2))
             beam_indices = fit_beam_selection(H[split["train"]], nb=nb, panel=panel)
             np.save(beam_file, beam_indices)
@@ -183,8 +232,15 @@ def main():
         action="store_true",
         help="refit only _fitted/<fit-env>/ without deleting processed env tensors",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="allow overwriting tensors that are listed in committed manifests",
+    )
     ap.add_argument("--root", default=".")
     args = ap.parse_args()
+
+    pin_blas_threads(1)
 
     root = Path(args.root).resolve()
     if args.refit and (root / "data/processed").exists():
@@ -219,12 +275,13 @@ def main():
         if not raw.exists():
             print(f"skip {env_id}: {raw} missing (run generation first)")
             continue
+        out = processed_env_dir(root, env_id, fit_id)
+        _guard_overwrite(root, out, force=args.force)
         H = np.load(raw)
         x, scale = forward(H, beam_indices, k_dct=k_dct, panel=panel)
-        out = processed_env_dir(root, env_id, fit_id)
         out.mkdir(parents=True, exist_ok=True)
-        np.save(out / "x.npy", x)
-        np.save(out / "user_scale.npy", scale)
+        np.save(out / "x.npy", np.asarray(x, dtype=np.float32))
+        np.save(out / "user_scale.npy", np.asarray(scale, dtype=np.float64))
         print(f"[{env_id}] x {x.shape} -> {out}")
 
     scale_file = fitted_root / "scale.json"
@@ -233,7 +290,7 @@ def main():
         if x_fit_path.exists():
             x_fit = np.load(x_fit_path)
             split = json.loads((fitted_root / NAMESPACED_SPLIT_NAME).read_text())
-            rms = float(np.sqrt(np.mean(x_fit[split["train"]] ** 2)))
+            rms = float(np.sqrt(np.mean(x_fit[split["train"]].astype(np.float64) ** 2)))
             scale_file.write_text(json.dumps({"train_rms": rms}, indent=2))
             print(f"froze dataset scale ({fit_id} train RMS = {rms:.6f})")
 

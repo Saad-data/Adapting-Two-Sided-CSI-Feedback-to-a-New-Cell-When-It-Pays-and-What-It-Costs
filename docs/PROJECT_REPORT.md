@@ -41,7 +41,11 @@ beam selection alone.
 | E1 | 1400 | 300 | 300 | 2000 |
 | E2 | — | — | 400 (+100 adapt) | 500 |
 | E3 | — | — | 400 (+100 adapt) | 500 |
-| E4 | 1400 | 300 | 300 | 2000 |
+| E4 | 1372 (34 ep) | 307 (8 ep) | 321 (8 ep) | 2000 |
+
+E4 uses episode-blocked splits (`episode_blocked_split: true`). E1 stays IID.
+Bootstrap CIs on E4 resample **episodes**, not users (`docs/bootstrap_spec.md`).
+Freeze entry point: `scripts/freeze_data.sh` (pinned BLAS threads, remanifest).
 
 ### Signal chain
 

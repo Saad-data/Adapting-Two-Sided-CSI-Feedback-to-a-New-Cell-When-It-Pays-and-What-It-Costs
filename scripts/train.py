@@ -93,14 +93,16 @@ class NormalizedDataset(torch.utils.data.Dataset):
 
 
 def eval_transform_nmse(model, loader, device: str) -> float:
+    """Exact mean of per-user transform NMSE (unreduced accumulation)."""
     model.eval()
-    losses = []
+    chunks = []
     with torch.no_grad():
         for batch in loader:
             x = batch[0].to(device)
             x_hat, _ = model(x)
-            losses.append(float(nmse_loss(x_hat, x)))
-    return float(np.mean(losses))
+            chunks.append(nmse_loss(x_hat, x, reduction="none").detach().cpu().numpy())
+    per_user = np.concatenate(chunks, axis=0)
+    return float(np.mean(per_user))
 
 
 def run_nmse_epoch(model, loader, optimizer, device, train: bool) -> float:

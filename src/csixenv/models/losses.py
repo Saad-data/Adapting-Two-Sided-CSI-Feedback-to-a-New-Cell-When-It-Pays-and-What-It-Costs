@@ -1,18 +1,36 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 import torch
 
 from csixenv.precoding import t_se_mismatched
 from csixenv.torch_transforms import t_inverse_to_antenna
 
+Reduction = Literal["mean", "none"]
 
-def nmse_loss(x_hat: torch.Tensor, x: torch.Tensor, eps: float = 1e-12) -> torch.Tensor:
-    """Per-user NMSE in the beam-DCT domain, averaged over the batch."""
+
+def nmse_loss(
+    x_hat: torch.Tensor,
+    x: torch.Tensor,
+    eps: float = 1e-12,
+    reduction: Reduction = "mean",
+) -> torch.Tensor:
+    """Per-user NMSE in the beam-DCT domain.
+
+    With ``reduction='mean'`` (default), returns the batch mean — this is the
+    training-mode signature. With ``reduction='none'``, returns a length-B
+    vector of per-user ratios for exact evaluation aggregation.
+    """
     num = torch.sum((x_hat - x) ** 2, dim=(1, 2, 3))
     den = torch.sum(x ** 2, dim=(1, 2, 3)) + eps
-    return torch.mean(num / den)
+    per_user = num / den
+    if reduction == "mean":
+        return torch.mean(per_user)
+    if reduction == "none":
+        return per_user
+    raise ValueError(f"unknown reduction: {reduction!r}")
 
 
 @dataclass

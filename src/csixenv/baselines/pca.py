@@ -40,12 +40,27 @@ def load_normalized(
     return (x / rms).reshape(len(x), -1)
 
 
+def canonicalize_component_signs(components: np.ndarray) -> np.ndarray:
+    """Flip each principal axis so its largest-magnitude entry is non-negative.
+
+    SVD left/right singular vectors are unique only up to sign; without this,
+    two fits on identical data can write different ``pca_r*.npz`` hashes.
+    """
+    out = np.array(components, dtype=np.float64, copy=True)
+    for i in range(out.shape[0]):
+        v = out[i]
+        j = int(np.argmax(np.abs(v)))
+        if v[j] < 0:
+            out[i] = -v
+    return out
+
+
 def fit_pca(train_x: np.ndarray, r: int) -> dict[str, Any]:
-    """Fit rank-r PCA on centered train rows [U, D]."""
+    """Fit rank-r PCA on centered train rows [U, D] with sign-canonical components."""
     mu = train_x.mean(axis=0)
     _, _, vt = np.linalg.svd(train_x - mu, full_matrices=False)
-    return {"mu": mu, "components": vt[:r].copy(), "r": int(r)}
-
+    comps = canonicalize_component_signs(vt[:r])
+    return {"mu": mu.astype(np.float64), "components": comps, "r": int(r)}
 
 def reconstruct_pca(x: np.ndarray, model: dict[str, Any]) -> np.ndarray:
     mu = model["mu"]
@@ -117,7 +132,9 @@ def eval_pca_all_r(
     """Fit PCA on fit-env train; score val + zero-shot test pools."""
     root = Path(root)
     rms = train_rms(root, fit_id)
-    train_x = load_normalized(root, fit_id, "train", rms=rms, fit_id=fit_id)
+    train_x = load_normalized(root, fit_id, "train", rms=rms, fit_id=fit_id).astype(
+        np.float64
+    )
 
     if envs is None:
         envs = tuple(
@@ -135,9 +152,14 @@ def eval_pca_all_r(
     out["pca_artifacts"] = {}
 
     for r in r_values:
-        model = fit_pca(train_x, r)
         pca_path = fitted_root / f"pca_r{r}.npz"
-        digest = save_pca(model, pca_path)
+        if pca_path.exists():
+            # Prefer freeze-canonical artifacts; do not silently rewrite hashes.
+            model = load_pca(pca_path)
+            digest = sha256_file(pca_path)
+        else:
+            model = fit_pca(train_x, r)
+            digest = save_pca(model, pca_path)
         out["pca_artifacts"][str(r)] = {
             "path": str(pca_path.relative_to(root)),
             "sha256": digest,

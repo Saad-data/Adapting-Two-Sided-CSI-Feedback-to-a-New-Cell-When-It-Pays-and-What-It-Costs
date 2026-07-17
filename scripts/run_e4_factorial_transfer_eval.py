@@ -20,6 +20,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv.eval.factorial import (  # noqa: E402
     CELLS,
     EVAL_ENV,
@@ -40,6 +42,10 @@ E4 = EVAL_ENV
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     ap = argparse.ArgumentParser(description="E4 v2 factorial transfer eval")
     ap.add_argument("--root", default=".")
     ap.add_argument("--ranks", nargs="*", type=int, default=[128])
@@ -48,7 +54,11 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--skip-retention", action="store_true")
     ap.add_argument("--per-user", action="store_true", help="store per-user NMSE vectors")
-    ap.add_argument("--bootstrap", action="store_true", help="95%% bootstrap CI over test users")
+    ap.add_argument(
+        "--bootstrap",
+        action="store_true",
+        help="95%% episode-blocked bootstrap CI on E4 test (see docs/bootstrap_spec.md)",
+    )
     args = ap.parse_args()
 
     root = Path(args.root).resolve()

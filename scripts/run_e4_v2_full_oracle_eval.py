@@ -21,6 +21,8 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv import manifest  # noqa: E402
 from csixenv.baselines.pca import train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
@@ -38,7 +40,6 @@ from csixenv.models.losses import nmse_loss  # noqa: E402
 EVAL_ENV = "e4_raymobtime"
 FIT_ID = EVAL_ENV
 SUBSET = "test"
-EXPECTED_TEST_USERS = 300
 RS = (32, 64, 128, 256)
 
 
@@ -66,8 +67,8 @@ def verify_preconditions(root: Path) -> dict:
     if eval_m.get("protocol_version") != "v2":
         raise SystemExit(f"{EVAL_ENV} manifest must be v2")
     test_idx = manifest.subset_indices(eval_m, SUBSET)
-    if len(test_idx) != EXPECTED_TEST_USERS:
-        raise SystemExit(f"expected {EXPECTED_TEST_USERS} test users, got {len(test_idx)}")
+    if not test_idx:
+        raise SystemExit(f"{EVAL_ENV} {SUBSET} split is empty")
     proc_dir = processed_env_dir(root, EVAL_ENV, FIT_ID)
     if not (proc_dir / "x.npy").exists():
         raise SystemExit(f"missing oracle transform: {proc_dir}")
@@ -128,6 +129,10 @@ def load_transfer_baselines(root: Path) -> dict:
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     ap = argparse.ArgumentParser(description="E4 v2 full oracle eval (E4 weights, E4 transform)")
     ap.add_argument("--root", default=".")
     ap.add_argument("--checkpoints", nargs="*", default=None)

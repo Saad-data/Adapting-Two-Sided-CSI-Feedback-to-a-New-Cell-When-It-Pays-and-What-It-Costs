@@ -27,6 +27,8 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv import manifest  # noqa: E402
 from csixenv.baselines.pca import (  # noqa: E402
     load_normalized,
@@ -45,7 +47,6 @@ TRAIN_ENV = DEFAULT_FIT_ID
 EVAL_ENV = "e4_raymobtime"
 SUBSET = "test"
 FIT_ID = DEFAULT_FIT_ID
-EXPECTED_TEST_USERS = 300
 
 # Protocol v1 reference — NOT valid for transfer-gap comparison against v2 oracle.
 V1_INVALID_REFERENCE = {
@@ -94,10 +95,8 @@ def verify_preconditions(root: Path) -> dict:
         )
 
     test_idx = manifest.subset_indices(eval_m, SUBSET)
-    if len(test_idx) != EXPECTED_TEST_USERS:
-        raise SystemExit(
-            f"expected {EXPECTED_TEST_USERS} {SUBSET} users, got {len(test_idx)}"
-        )
+    if not test_idx:
+        raise SystemExit(f"{EVAL_ENV} {SUBSET} split is empty")
 
     proc_dir = processed_env_dir(root, EVAL_ENV, FIT_ID)
     if not (proc_dir / "x.npy").exists():
@@ -197,6 +196,10 @@ def aggregate_nmse(rows: list[dict]) -> dict:
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     ap = argparse.ArgumentParser(description="E4 v2 zero-shot baseline (E1 checkpoints, E1 transform)")
     ap.add_argument("--root", default=".")
     ap.add_argument(

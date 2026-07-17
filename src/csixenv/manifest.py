@@ -26,6 +26,7 @@ from csixenv.fitted import (
     fitted_rel_paths,
     is_fitted_rel_path,
     legacy_processed_env_dir,
+    processed_env_dir,
     processed_tensor_paths,
     rel_path,
     resolve_fitted_dir,
@@ -60,6 +61,10 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _processed_files(root: Path, env_id: str) -> list[Path]:
+    """Processed tensors for non-v2 envs: prefer by_fit/e1_umi/, else flat legacy."""
+    ns = processed_env_dir(root, env_id, DEFAULT_FIT_ID)
+    if (ns / "x.npy").exists() and (ns / "user_scale.npy").exists():
+        return [ns / "x.npy", ns / "user_scale.npy"]
     env_dir = legacy_processed_env_dir(root, env_id)
     files = [env_dir / "x.npy", env_dir / "user_scale.npy"]
     missing = [p for p in files if not p.exists()]

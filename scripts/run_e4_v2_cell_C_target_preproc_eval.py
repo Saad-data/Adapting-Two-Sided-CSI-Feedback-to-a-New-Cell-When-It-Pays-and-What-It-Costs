@@ -27,6 +27,8 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
+
 from csixenv import manifest  # noqa: E402
 from csixenv.baselines.pca import (  # noqa: E402
     load_normalized,
@@ -52,7 +54,6 @@ CHECKPOINT_SOURCE_ENV = DEFAULT_FIT_ID
 EVAL_ENV = "e4_raymobtime"
 FIT_ID = EVAL_ENV
 SUBSET = "test"
-EXPECTED_TEST_USERS = 300
 ZEROSHOT_FIT_ID = DEFAULT_FIT_ID
 EVAL_TYPE = "e4_v2_cell_C_target_preproc"
 
@@ -93,10 +94,8 @@ def verify_preconditions(root: Path) -> dict:
         )
 
     test_idx = manifest.subset_indices(eval_m, SUBSET)
-    if len(test_idx) != EXPECTED_TEST_USERS:
-        raise SystemExit(
-            f"expected {EXPECTED_TEST_USERS} {SUBSET} users, got {len(test_idx)}"
-        )
+    if not test_idx:
+        raise SystemExit(f"{EVAL_ENV} {SUBSET} split is empty")
 
     zeroshot_dir = processed_env_dir(root, EVAL_ENV, ZEROSHOT_FIT_ID)
     oracle_dir = processed_env_dir(root, EVAL_ENV, FIT_ID)
@@ -219,6 +218,10 @@ def load_zeroshot_lookup(root: Path, path: Path | None) -> dict[tuple[str, str, 
 
 
 def main() -> None:
+    try:
+        assert_clean_git(Path(__file__).resolve().parents[1])
+    except DirtyTreeError as exc:
+        raise SystemExit(str(exc)) from exc
     ap = argparse.ArgumentParser(
         description="E4 v2 Cell C: target-preproc + source weights (no training)"
     )

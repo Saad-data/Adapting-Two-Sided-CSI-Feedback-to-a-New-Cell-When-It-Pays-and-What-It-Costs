@@ -5,8 +5,10 @@ scenario: "s007 Rosslyn V2I (Wireless InSite ray-tracing), 2.8 GHz FR1"
 scenario_path: ray_tracing_data_s007_carrie2.8GHz
 carrier_hz: 2.8e9
 # Protocol v2: subsample 2000 of ~12k valid Raymobtime users, then 70/15/15 split.
+# Splits are episode-blocked (whole episodes → one split) when positions.npy exists.
 # gen_seed and seed_split are independent — both must be committed for reproducibility.
 num_users: 2000
 gen_seed: 1000       # which users are subsampled from the valid pool
 split: {train: 0.70, val: 0.15, test: 0.15}
 seed_split: 42       # train/val/test partition of the subsampled users
+episode_blocked_split: true

@@ -19,7 +19,8 @@ Adam 1e-3, batch `min(64, k)`. Early stopping (patience 30) on a 20% hold-out wh
 
 ## Evaluation
 
-Transform-domain NMSE on the 300-user E4 test pool (never used in fine-tuning).
+Transform-domain NMSE on the E4 test pool (manifest-frozen size; never used in fine-tuning).
+See `docs/bootstrap_spec.md` for episode-blocked CIs on E4.
 
 ## Output
 

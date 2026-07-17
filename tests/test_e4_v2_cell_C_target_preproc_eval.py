@@ -33,6 +33,7 @@ def test_cell_c_preconditions():
     meta = mod.verify_preconditions(REPO)
     assert meta["fit_id"] == "e4_raymobtime"
     assert meta["subset"] == "test"
-    assert meta["num_users"] == 300
+    assert meta["num_users"] == len(m["splits"]["test"])
+    assert meta["num_users"] > 0
     assert meta["transform_namespace"] == "data/processed/by_fit/e4_raymobtime/e4_raymobtime"
     assert meta["rejected_transform_namespace"] == "data/processed/by_fit/e1_umi/e4_raymobtime"

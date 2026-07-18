@@ -26,14 +26,19 @@ from csixenv import manifest  # noqa: E402
 from csixenv.baselines.pca import train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
 from csixenv.eval.runner import load_checkpoint  # noqa: E402
-from csixenv.fewshot_preprocess import ensure_kshot_namespace, kshot_fit_id  # noqa: E402
+from csixenv.fewshot_preprocess import (  # noqa: E402
+    ensure_beams_only_namespace,
+    ensure_kshot_namespace,
+    ensure_scale_only_namespace,
+    kshot_fit_id,
+)
 from csixenv.models.losses import nmse_loss  # noqa: E402
 
 EXP_NAME = "e4_fewshot_adaptation"
 EVAL_ENV = "e4_raymobtime"
 FROZEN_FIT = "e1_umi"
 REFIT_FIT = "e4_raymobtime"
-DEFAULT_BUDGETS = (8, 32, 128, 512, 1400)
+DEFAULT_BUDGETS = (8, 32, 128, 512, 1372)  # 1372 = full episode-blocked E4 train
 DEFAULT_SEEDS = (42, 43, 44, 45, 46)
 DEFAULT_CONDITIONS = ("frozen", "refit")
 PATIENCE = 30
@@ -78,6 +83,17 @@ def resolve_fit_id(
                 raise ValueError("kshot refit requires k and seed")
             return kshot_fit_id(k, seed)
         raise ValueError(f"unknown refit_mode: {refit_mode}")
+    if condition in ("beams_only", "scale_only"):
+        if k is None or seed is None:
+            raise ValueError(f"{condition} requires k and seed")
+        # namespaces created in run_experiment before load
+        from csixenv.fewshot_preprocess import beams_only_fit_id, scale_only_fit_id
+
+        return (
+            beams_only_fit_id(k, seed)
+            if condition == "beams_only"
+            else scale_only_fit_id(k, seed)
+        )
     raise ValueError(f"unknown condition: {condition}")
 
 
@@ -101,8 +117,11 @@ def verify_protocol(root: Path) -> tuple[list[int], list[int], str]:
 
 
 def sample_users(train_indices: list[int], k: int, seed: int) -> list[int]:
-    if k > len(train_indices):
-        raise ValueError(f"k={k} exceeds train pool {len(train_indices)}")
+    n = len(train_indices)
+    if k > n:
+        # Episode-blocked train is 1372, not the old IID 1400.
+        print(f"warning: k={k} exceeds train pool {n}; clamping to full train")
+        k = n
     rng = np.random.default_rng(np.random.SeedSequence([k, seed]))
     sel = rng.choice(np.asarray(train_indices, dtype=np.int64), size=k, replace=False)
     return [int(x) for x in sel.tolist()]
@@ -131,16 +150,20 @@ def discover_base_checkpoint(root: Path, seed: int) -> Path:
 
 
 def nmse_mean(model, x_norm: np.ndarray, device: str, batch: int = 64) -> float:
+    return float(nmse_per_user(model, x_norm, device=device, batch=batch).mean())
+
+
+def nmse_per_user(model, x_norm: np.ndarray, device: str, batch: int = 64) -> np.ndarray:
     ds = TensorDataset(torch.from_numpy(x_norm.astype(np.float32)))
     dl = DataLoader(ds, batch_size=batch, shuffle=False)
     model.eval()
-    losses: list[float] = []
+    chunks: list[np.ndarray] = []
     with torch.no_grad():
         for (x,) in dl:
             x = x.to(device)
             x_hat, _ = model(x)
-            losses.append(float(nmse_loss(x_hat, x)))
-    return float(np.mean(losses))
+            chunks.append(nmse_loss(x_hat, x, reduction="none").detach().cpu().numpy())
+    return np.concatenate(chunks, axis=0).astype(np.float64)
 
 
 def train_nmse_fewshot(
@@ -216,14 +239,22 @@ def run_experiment(root: Path, cfg: FewShotConfig) -> dict:
                 raise SystemExit("few-shot selected users overlap test pool")
             train_users, val_users = split_train_val(selected, k, seed)
             for condition in cfg.conditions:
+                if condition == "refit" and cfg.refit_mode == "kshot":
+                    ensure_kshot_namespace(root, k=k, seed=seed, train_user_indices=selected)
+                elif condition == "beams_only":
+                    ensure_beams_only_namespace(
+                        root, k=k, seed=seed, train_user_indices=selected
+                    )
+                elif condition == "scale_only":
+                    ensure_scale_only_namespace(
+                        root, k=k, seed=seed, train_user_indices=selected
+                    )
                 fit_id = resolve_fit_id(
                     condition,
                     k=k,
                     seed=seed,
                     refit_mode=cfg.refit_mode,
                 )
-                if condition == "refit" and cfg.refit_mode == "kshot":
-                    ensure_kshot_namespace(root, k=k, seed=seed, train_user_indices=selected)
                 x_train, x_test_norm, train_subset_idx, _ = load_env_tensors(
                     root, fit_id, test_idx
                 )
@@ -242,7 +273,8 @@ def run_experiment(root: Path, cfg: FewShotConfig) -> dict:
                     device=cfg.device,
                     max_epochs=max_epochs_for_k(k, cfg),
                 )
-                nmse = nmse_mean(model, x_test_norm, device=cfg.device)
+                pu = nmse_per_user(model, x_test_norm, device=cfg.device)
+                nmse = float(pu.mean())
                 results.append(
                     {
                         "k": int(k),
@@ -250,8 +282,9 @@ def run_experiment(root: Path, cfg: FewShotConfig) -> dict:
                         "condition": condition,
                         "fit_id": fit_id,
                         "refit_mode": cfg.refit_mode if condition == "refit" else None,
-                        "nmse": float(nmse),
+                        "nmse": nmse,
                         "epochs_run": int(epochs_run),
+                        "per_user_nmse": pu.tolist(),
                     }
                 )
                 print(
@@ -313,11 +346,22 @@ def main() -> None:
     log_dir = root / "results/logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = Path(args.out) if args.out else log_dir / f"fewshot_adaptation_e4_{ts}.json"
+    hybrid_only = set(cfg.conditions).issubset({"beams_only", "scale_only"})
+    default_name = (
+        f"fewshot_hybrids_e4_{ts}.json"
+        if hybrid_only
+        else f"fewshot_adaptation_e4_{ts}.json"
+    )
+    out = Path(args.out) if args.out else log_dir / default_name
     if not out.is_absolute():
         out = root / out
     out.write_text(json.dumps(report, indent=2))
-    latest = log_dir / "fewshot_adaptation_e4_latest.json"
+    latest_name = (
+        "fewshot_hybrids_e4_latest.json"
+        if hybrid_only
+        else "fewshot_adaptation_e4_latest.json"
+    )
+    latest = log_dir / latest_name
     latest.write_text(json.dumps(report, indent=2))
     try:
         print(f"wrote {out.relative_to(root)}")

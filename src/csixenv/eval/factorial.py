@@ -27,7 +27,9 @@ SUBSET = "test"
 E1 = DEFAULT_FIT_ID
 E4 = EVAL_ENV
 CELL_B_TENSOR_FIT = "e4_beams_e1_scale"
+CELL_F_TENSOR_FIT = "e1_beams_e4_scale"  # scale-only hybrid
 DEFAULT_RANKS = (32, 64, 128, 256)
+CELL_ORDER = ("A", "B", "F", "C", "D", "E")
 
 
 @dataclass(frozen=True)
@@ -46,6 +48,16 @@ CELLS: dict[str, FactorialCell] = {
     "A": FactorialCell("A", "zero-shot", "zero_shot", E1, E1, E1, E1, "e1"),
     "B": FactorialCell(
         "B", "beam-only-clean", "beam_only_clean", E4, E1, E1, CELL_B_TENSOR_FIT, "e1"
+    ),
+    "F": FactorialCell(
+        "F",
+        "scale-only",
+        "scale_only",
+        E1,
+        E4,
+        E1,
+        CELL_F_TENSOR_FIT,
+        "e1",
     ),
     "C": FactorialCell(
         "C",

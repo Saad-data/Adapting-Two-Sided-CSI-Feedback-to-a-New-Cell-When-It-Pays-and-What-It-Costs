@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from csixenv.git_guard import DirtyTreeError, assert_clean_git  # noqa: E402
 
 from csixenv.eval.factorial import (  # noqa: E402
+    CELL_ORDER,
     CELLS,
     EVAL_ENV,
     SUBSET,
@@ -49,7 +50,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="E4 v2 factorial transfer eval")
     ap.add_argument("--root", default=".")
     ap.add_argument("--ranks", nargs="*", type=int, default=[128])
-    ap.add_argument("--cells", nargs="*", default=list("ABCDE"))
+    ap.add_argument("--cells", nargs="*", default=list(CELL_ORDER))
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--out", default=None)
     ap.add_argument("--skip-retention", action="store_true")
@@ -58,6 +59,11 @@ def main() -> None:
         "--bootstrap",
         action="store_true",
         help="95%% episode-blocked bootstrap CI on E4 test (see docs/bootstrap_spec.md)",
+    )
+    ap.add_argument(
+        "--merge-latest",
+        action="store_true",
+        help="merge new cell results into existing *_latest.json (do not drop other cells)",
     )
     args = ap.parse_args()
 
@@ -95,6 +101,18 @@ def main() -> None:
                 f"  NMSE mean={row['nmse']['mean']:.4f}  "
                 f"std={row['nmse']['std']:.4f}  n={row['nmse']['n']}"
             )
+
+        log_dir = root / "results/logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        latest = log_dir / f"e4_v2_factorial_transfer_r{r}_latest.json"
+
+        if args.merge_latest and latest.exists():
+            old = json.loads(latest.read_text())
+            merged = dict(old.get("results", {}))
+            merged.update(results)
+            results = merged
+            print(f"  merged into existing latest ({sorted(results)})")
 
         gaps = gap_table(results) if "A" in results and "E" in results else None
 
@@ -138,19 +156,15 @@ def main() -> None:
             "results": results,
             "gap_analysis": gaps,
             "beam_energy_retention": retention,
-            "scale_diagnostic": scale_diagnostic_table(root, ("A", "B", "C")),
+            "scale_diagnostic": scale_diagnostic_table(root, ("A", "B", "F", "C")),
         }
 
-        log_dir = root / "results/logs"
-        log_dir.mkdir(parents=True, exist_ok=True)
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         out = (
             Path(args.out)
             if args.out and len(args.ranks) == 1
             else log_dir / f"e4_v2_factorial_transfer_r{r}_{stamp}.json"
         )
         out.write_text(json.dumps(report, indent=2))
-        latest = log_dir / f"e4_v2_factorial_transfer_r{r}_latest.json"
         latest.write_text(json.dumps(report, indent=2))
         print(f"\nwrote {out.relative_to(root)}")
         print(f"updated {latest.relative_to(root)}")
@@ -158,7 +172,7 @@ def main() -> None:
         if gaps:
             print(f"\n--- Factorial summary (r={r}, transform NMSE) ---")
             print(f"{'Cell':<4} {'Label':<32} {'NMSE':>8} {'Δ vs A':>8} {'% of gap':>8}")
-            for key in "ABCDE":
+            for key in CELL_ORDER:
                 if key not in gaps["cells"]:
                     continue
                 c = gaps["cells"][key]

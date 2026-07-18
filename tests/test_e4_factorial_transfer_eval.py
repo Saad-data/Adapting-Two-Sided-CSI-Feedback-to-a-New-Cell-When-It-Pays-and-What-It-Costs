@@ -1,4 +1,4 @@
-"""Smoke tests for factorial cell definitions (A–E)."""
+"""Smoke tests for factorial cell definitions (A–F)."""
 
 from __future__ import annotations
 
@@ -10,11 +10,19 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from csixenv.eval.factorial import CELLS, CELL_B_TENSOR_FIT, E1, E4  # noqa: E402
+from csixenv.eval.factorial import (  # noqa: E402
+    CELL_B_TENSOR_FIT,
+    CELL_F_TENSOR_FIT,
+    CELL_ORDER,
+    CELLS,
+    E1,
+    E4,
+)
 
 
 def test_factorial_cell_definitions():
-    assert set(CELLS) == set("ABCDE")
+    assert set(CELLS) == set("ABFCDE")
+    assert CELL_ORDER == ("A", "B", "F", "C", "D", "E")
 
     a = CELLS["A"]
     assert a.beam_fit == E1 and a.scale_fit == E1 and a.weight_fit == E1
@@ -24,6 +32,12 @@ def test_factorial_cell_definitions():
     assert b.beam_fit == E4 and b.scale_fit == E1 and b.weight_fit == E1
     assert b.tensor_fit == CELL_B_TENSOR_FIT
     assert b.checkpoint == "e1"
+
+    f = CELLS["F"]
+    assert f.beam_fit == E1 and f.scale_fit == E4 and f.weight_fit == E1
+    assert f.tensor_fit == CELL_F_TENSOR_FIT
+    assert f.slug == "scale_only"
+    assert f.checkpoint == "e1"
 
     c = CELLS["C"]
     assert c.beam_fit == E4 and c.scale_fit == E4 and c.weight_fit == E1

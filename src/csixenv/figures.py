@@ -10,6 +10,8 @@ from typing import Any
 
 import numpy as np
 
+from csixenv.eval.factorial import CELL_ORDER
+
 ENV_ORDER = ("e1_umi", "e2_uma", "e3_rma", "e4_raymobtime")
 
 ENV_LABELS = {
@@ -179,7 +181,7 @@ def _loss_style(loss: str) -> dict[str, str]:
 
 def _factorial_color(cell: str) -> str:
     shades = _shade_palette(5, lo=0.38, hi=0.94)
-    idx = "ABCDE".index(cell) if cell in "ABCDE" else 0
+    idx = CELL_ORDER.index(cell) if cell in CELL_ORDER else 0
     return shades[idx]
 
 
@@ -1029,7 +1031,7 @@ def plot_factorial_transfer(
 
     _configure_matplotlib()
     results = report.get("results", {})
-    keys = [k for k in "ABCDE" if k in results]
+    keys = [k for k in CELL_ORDER if k in results]
     means = [results[k]["nmse"]["mean"] for k in keys]
     yerr_lo, yerr_hi = [], []
     for k, m in zip(keys, means):
@@ -1100,7 +1102,7 @@ def to_latex_factorial_table(report: dict[str, Any]) -> str:
         r"Cell & Setting & Beam & Scale & Weights & NMSE \\",
         r"\midrule",
     ]
-    for key in "ABCDE":
+    for key in CELL_ORDER:
         if key not in results:
             continue
         d = defs.get(key, results[key])
@@ -1141,7 +1143,7 @@ def plot_factorial_nmse_by_rank(
     by_rank = multi.get("by_rank", {})
     fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
     markers = {"A": "o", "B": "s", "C": "^", "D": "D", "E": "P"}
-    for cell in "ABCDE":
+    for cell in CELL_ORDER:
         means = []
         for r in ranks:
             res = by_rank.get(str(r), {}).get("results", {}).get(cell)
@@ -1289,7 +1291,7 @@ def to_latex_factorial_nmse_by_rank(multi: dict[str, Any]) -> str:
     for r in ranks:
         res = by_rank.get(str(r), {}).get("results", {})
         cols = []
-        for cell in "ABCDE":
+        for cell in CELL_ORDER:
             row = res.get(cell, {})
             m = row.get("nmse", {}).get("mean")
             cols.append(f"{m:.4f}" if m is not None else "--")

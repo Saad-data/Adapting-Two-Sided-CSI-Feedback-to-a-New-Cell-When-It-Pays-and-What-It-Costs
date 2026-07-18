@@ -2,8 +2,8 @@
 
 Base checkpoint: E1 NMSE autoencoder, r=128, seeds {42, 43, 44, 45, 46}.
 
-Budgets k (E4 train users): {8, 32, 128, 512, 1400}. Subsample with RNG seed `(k, seed)` on
-manifest-frozen train indices.
+Budgets k (E4 train users): {8, 32, 128, 512, 1372}. Subsample with RNG seed `(k, seed)` on
+manifest-frozen train indices. Full-train budget is **1372** (episode-blocked), not 1400.
 
 ## Conditions
 
@@ -11,6 +11,10 @@ manifest-frozen train indices.
 - **refit** — target fit namespace plus fine-tuned weights. Default (`--refit-mode kshot`)
   fits beams and `train_rms` on the k selected users into
   `by_fit/e4_raymobtime_k{k}_seed{seed}/`. `--refit-mode full` reuses the full E4 train fit.
+- **beams_only** — k-shot E4 beams + frozen E1 `train_rms` (refit decomposition).
+- **scale_only** — frozen E1 beams + k-shot `train_rms` (refit decomposition).
+
+Hybrid runs write `fewshot_hybrids_e4_*.json` and do not overwrite the frozen/refit latest log.
 
 ## Training
 
@@ -20,22 +24,9 @@ Adam 1e-3, batch `min(64, k)`. Early stopping (patience 30) on a 20% hold-out wh
 ## Evaluation
 
 Transform-domain NMSE on the E4 test pool (manifest-frozen size; never used in fine-tuning).
-See `docs/bootstrap_spec.md` for episode-blocked CIs on E4.
+Each result row stores `per_user_nmse` for episode-blocked paired bootstraps
+(`scripts/run_fewshot_paired_bootstrap.py`). See `docs/bootstrap_spec.md`.
 
 ## Output
 
-`results/logs/fewshot_adaptation_e4_<timestamp>.json`:
-
-```json
-{
-  "experiment": "e4_fewshot_adaptation",
-  "manifest_hash": "...",
-  "git_commit": "...",
-  "refit_mode": "kshot",
-  "results": [
-    {"k": 8, "seed": 42, "condition": "frozen", "nmse": 0.0, "epochs_run": 0}
-  ]
-}
-```
-
-A `fewshot_adaptation_e4_latest.json` copy is written alongside the timestamped log.
+`results/logs/fewshot_adaptation_e4_<timestamp>.json` (and `_latest` copy).

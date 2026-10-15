@@ -161,7 +161,8 @@ def fig_qstar_vs_spikes(spectral: dict, out: Path, multi: dict | None = None) ->
         if abs(y_star - y_rule) > 0.5:
             q_line = rf"$q^\star$={int(y_star)}, $q_{{\mathrm{{site}}}}$={int(y_rule)}"
         else:
-            q_line = rf"$q^\star$={int(y_star)}"        callout = (
+            q_line = rf"$q^\star$={int(y_star)}"
+        callout = (
             f"{m['label']}: {m['verdict']}\n"
             f"spikes = {int(round(x))}, {q_line}"
             f"{oe_txt}"
@@ -285,15 +286,36 @@ def fig_cost(swap: dict, out: Path) -> None:
 
 
 def main() -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--b-c",
+        type=int,
+        default=None,
+        help="prefer cell_swap_bc{b_c}_latest.json for Figs. 4/6",
+    )
+    ap.add_argument("--swap-log", type=str, default=None, help="override cell_swap log filename")
+    args = ap.parse_args()
+
     root = repo_root()
     figdir = root / "new_implementation/results/figures"
     figdir.mkdir(parents=True, exist_ok=True)
     geo = _load("geometry_latest.json")
-    swap = _load("cell_swap_latest.json")
+    if args.swap_log:
+        swap_name = args.swap_log
+    elif args.b_c is not None:
+        swap_name = f"cell_swap_bc{args.b_c}_latest.json"
+    else:
+        swap_name = "cell_swap_latest.json"
+    swap = _load(swap_name)
+    if swap is None and args.b_c is not None:
+        swap = _load("cell_swap_latest.json")
     w = _load("baseline_w_latest.json")
     multi = _load("multi_target_latest.json")
     spectral = _load("spectral_rule_latest.json")
     bc = _load("bc_sweep_latest.json")
+    print(f"figures from swap log: {swap_name} (b_c={None if swap is None else swap.get('b_c')})")
     if geo:
         fig_oracle_swap(geo, figdir / "fig3_oracle_swap.pdf")
         print("wrote fig3_oracle_swap.pdf")

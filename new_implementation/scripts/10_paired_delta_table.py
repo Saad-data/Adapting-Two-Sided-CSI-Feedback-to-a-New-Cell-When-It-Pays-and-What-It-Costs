@@ -29,11 +29,13 @@ from adapt.pools import (  # noqa: E402
     repo_root,
 )
 from adapt.stats import episode_means, paired_episode_delta_ci  # noqa: E402
+from adapt.constants import K_GRID  # noqa: E402
 from adapt.subspace_swap import (  # noqa: E402
     fixed_rank_swap,
     make_projector_codec,
     orthonormal_basis_from_svd,
     projector_nmse,
+    quantize_matrix,
 )
 from csixenv.baselines.pca import train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
@@ -133,8 +135,9 @@ def fmt_delta(d: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--k", nargs="*", type=int, default=[8, 16, 32, 64, 128, 256])
+    ap.add_argument("--k", nargs="*", type=int, default=list(K_GRID))
     ap.add_argument("--subset-seeds", nargs="*", type=int, default=list(SUBSET_SEEDS))
+    ap.add_argument("--b-c", type=int, default=8, help="uplink bits for completion collection (W/LoRA stay unquantized)")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--skip-w", action="store_true")
@@ -155,7 +158,7 @@ def main() -> None:
     V0 = orthonormal_basis_from_svd((x_e1 / rms).astype(np.float64), RANK)
     e1_ckpt = discover_e1_checkpoints(root, 128)[0]
 
-    k_grid = list(args.k)
+    k_grid = [k for k in args.k if k <= len(collect)]
     seeds = list(args.subset_seeds)
     if args.quick:
         k_grid = [8, 32, 128]
@@ -167,18 +170,31 @@ def main() -> None:
         cell="A", env=E4, ns_prep=E1, ns_weights="A", seed=-1, k_dct=k_dct, panel=panel,
     )
     eps_A = ev_a["eps_ant"]
-    print(f"A ant={float(np.mean(eps_A)):.4f} episodes={len(np.unique(test_ep))}", flush=True)
+    print(
+        f"A ant={float(np.mean(eps_A)):.4f} episodes={len(np.unique(test_ep))} "
+        f"b_c={args.b_c} (completion uplink; W/LoRA unquantized)",
+        flush=True,
+    )
 
     table_rows = []
     detail = []
     for k in k_grid:
         print(f"\n=== k={k} ===", flush=True)
-        eps_c_list, eps_w_list, eps_l_list = [], [], []
+        eps_c_list, eps_full_list, eps_w_list, eps_l_list = [], [], [], []
         q_vals, w_meta, lora_qs = [], [], []
-        for ss in seeds:
+        seed_ants_qval, seed_ants_qfull = [], []
+        for ss in seeds if k < len(collect) else seeds[:1]:
             users = draw_collection(root, collect, k, ss, hold)
-            X = load_x_e1(root, users)
-            qv, Vq = choose_q_val(V0, X, X_val)
+            X_raw = load_x_e1(root, users)
+            # Completion sees quantized uplink (review-style per-row); W/LoRA on raw.
+            from adapt.subspace_swap import unit_normalize
+            from review.methods import quantize_rows
+
+            Xf = unit_normalize(X_raw.reshape(len(X_raw), -1))
+            if args.b_c < 32:
+                Xf = unit_normalize(quantize_rows(Xf, args.b_c))
+            X_up = Xf.reshape(X_raw.shape)
+            qv, Vq = choose_q_val(V0, X_up, X_val)
             q_vals.append(qv)
             ev_c = evaluate(
                 H_test, S, s_fit, make_projector_codec(Vq),
@@ -186,11 +202,22 @@ def main() -> None:
                 seed=ss, k_dct=k_dct, panel=panel,
             )
             eps_c_list.append(ev_c["eps_ant"])
+            seed_ants_qval.append(float(np.mean(ev_c["eps_ant"])))
+
+            q_full = min(k, RANK)
+            V_full = fixed_rank_swap(V0, X_up, q_full)["V"]
+            ev_f = evaluate(
+                H_test, S, s_fit, make_projector_codec(V_full),
+                cell="completion_qfull", env=E4, ns_prep=E1, ns_weights="V",
+                seed=ss, k_dct=k_dct, panel=panel,
+            )
+            eps_full_list.append(ev_f["eps_ant"])
+            seed_ants_qfull.append(float(np.mean(ev_f["eps_ant"])))
 
             if not args.skip_w:
                 max_ep = 100 if k < 32 else (150 if k < 128 else 200)
                 model, _ = load_checkpoint(e1_ckpt, args.device)
-                meta = fine_tune_w(model, X, X_val, args.device, max_ep, 10_000 + k * 100 + ss)
+                meta = fine_tune_w(model, X_raw, X_val, args.device, max_ep, 10_000 + k * 100 + ss)
                 w_meta.append(meta)
                 ev_w = evaluate(
                     H_test, S, s_fit, make_torch_codec(model, args.device),
@@ -207,7 +234,7 @@ def main() -> None:
                 if q_lora > 0:
                     base, _ = load_checkpoint(e1_ckpt, args.device)
                     lora_model, _ = train_lora_q(
-                        base, X, X_val, q_lora, device=args.device, max_epochs=120, seed=ss + q_lora
+                        base, X_raw, X_val, q_lora, device=args.device, max_epochs=120, seed=ss + q_lora
                     )
                     ev_l = evaluate(
                         H_test, S, s_fit, make_torch_codec(lora_model, args.device),
@@ -223,15 +250,22 @@ def main() -> None:
                 eps_l_list.append(None)
 
             print(
-                f"  seed={ss}: q_val={qv} comp={float(np.mean(ev_c['eps_ant'])):.4f}"
+                f"  seed={ss}: q_val={qv} qval={seed_ants_qval[-1]:.4f} "
+                f"qfull={seed_ants_qfull[-1]:.4f}"
                 + (f" W={float(np.mean(eps_w_list[-1])):.4f}" if eps_w_list[-1] is not None else "")
                 + (f" LoRA-q{lora_qs[-1]}={float(np.mean(eps_l_list[-1])):.4f}" if eps_l_list[-1] is not None else ""),
                 flush=True,
             )
 
         d_a = pooled_paired_ci(eps_c_list, [eps_A] * len(eps_c_list), test_ep, seed=k)
+        d_a_full = pooled_paired_ci(eps_full_list, [eps_A] * len(eps_full_list), test_ep, seed=k + 10)
         d_w = (
             pooled_paired_ci(eps_c_list, eps_w_list, test_ep, seed=k + 1)
+            if not args.skip_w
+            else None
+        )
+        d_w_full = (
+            pooled_paired_ci(eps_full_list, eps_w_list, test_ep, seed=k + 11)
             if not args.skip_w
             else None
         )
@@ -240,27 +274,41 @@ def main() -> None:
             if not args.skip_lora
             else None
         )
-        # also single-seed reference CI (seed 100 or first)
         d_a_1 = paired_episode_delta_ci(eps_c_list[0], eps_A, test_ep, n_boot=2000, seed=0)
+        for d in (d_a, d_a_full, d_w, d_w_full, d_l, d_a_1):
+            if isinstance(d, dict):
+                d["weighting"] = "episode_weighted"
 
         row = {
             "k": k,
+            "b_c": args.b_c,
             "q_val_mode": int(max(set(q_vals), key=q_vals.count)),
             "q_val_mean": float(np.mean(q_vals)),
-            "comp_ant_mean": float(np.mean([np.mean(e) for e in eps_c_list])),
-            "delta_comp_minus_A": d_a,
-            "delta_comp_minus_W": d_w,
+            "comp_qval_ant_mean": float(np.mean(seed_ants_qval)),
+            "comp_qfull_ant_mean": float(np.mean(seed_ants_qfull)),
+            "comp_qval_ant_per_seed": seed_ants_qval,
+            "comp_qfull_ant_per_seed": seed_ants_qfull,
+            "delta_qval_minus_A": d_a,
+            "delta_qfull_minus_A": d_a_full,
+            "delta_qval_minus_W": d_w,
+            "delta_qfull_minus_W": d_w_full,
             "delta_comp_minus_LoRA": d_l,
             "delta_comp_minus_A_seed0": d_a_1,
+            # back-compat aliases for old table consumers
+            "comp_ant_mean": float(np.mean(seed_ants_qval)),
+            "delta_comp_minus_A": d_a,
+            "delta_comp_minus_W": d_w,
             "lora_q_mode": int(max(set(lora_qs), key=lora_qs.count)) if lora_qs else None,
             "w_best_epoch_mean": float(np.mean([m["best_epoch"] for m in w_meta])) if w_meta else None,
-            "n_seeds": len(seeds),
+            "n_seeds": len(seed_ants_qval),
+            "weighting": "episode_weighted",
         }
         table_rows.append(row)
-        detail.append({"k": k, "q_vals": q_vals, "w_meta": w_meta, "lora_qs": lora_qs})
+        detail.append({"k": k, "q_vals": q_vals, "w_meta": w_meta, "lora_qs": lora_qs,
+                       "qval_ants": seed_ants_qval, "qfull_ants": seed_ants_qfull})
         print(
-            f"  pooled Δ A={fmt_delta(d_a)}"
-            + (f"  W={fmt_delta(d_w)}" if d_w else "")
+            f"  pooled qval−A={fmt_delta(d_a)}  qfull−A={fmt_delta(d_a_full)}"
+            + (f"  qval−W={fmt_delta(d_w)}  qfull−W={fmt_delta(d_w_full)}" if d_w else "")
             + (f"  LoRA={fmt_delta(d_l)}" if d_l else ""),
             flush=True,
         )
@@ -269,21 +317,25 @@ def main() -> None:
     lines = [
         "# Paired episode-bootstrap Δ (E4, antenna NMSE)",
         "",
+        f"**Weighting: episode-weighted** (paper Table I). **b_c = {args.b_c}** for completion uplink; "
+        "W/LoRA train on unquantized channels.",
+        "",
         "Δ = completion − baseline (negative ⇒ completion better). "
         "Bootstrap: 2,000 resamples over the 16 test episodes; "
         "episode means averaged across subset seeds before resampling.",
         "",
-        f"Seeds: {seeds}. LoRA-q uses q = min(32, q_val) (or 8 if q_val=0).",
+        f"Seeds: {seeds}.",
         "",
-        "| k | q_val | completion | Δ vs A | Δ vs W | Δ vs LoRA-q |",
-        "|--:|------:|-----------:|-------:|-------:|------------:|",
+        "| k | q_val | qval ant | qfull ant | Δ qval−A | Δ qfull−A | Δ qval−W | Δ qfull−W |",
+        "|--:|------:|---------:|----------:|---------:|----------:|---------:|----------:|",
     ]
     for r in table_rows:
         lines.append(
-            f"| {r['k']} | {r['q_val_mode']} | {r['comp_ant_mean']:.4f} | "
-            f"{fmt_delta(r['delta_comp_minus_A'])} | "
-            f"{fmt_delta(r['delta_comp_minus_W']) if r['delta_comp_minus_W'] else '—'} | "
-            f"{fmt_delta(r['delta_comp_minus_LoRA']) if r['delta_comp_minus_LoRA'] else '—'} |"
+            f"| {r['k']} | {r['q_val_mode']} | {r['comp_qval_ant_mean']:.4f} | "
+            f"{r['comp_qfull_ant_mean']:.4f} | "
+            f"{fmt_delta(r['delta_qval_minus_A'])} | {fmt_delta(r['delta_qfull_minus_A'])} | "
+            f"{fmt_delta(r['delta_qval_minus_W']) if r['delta_qval_minus_W'] else '—'} | "
+            f"{fmt_delta(r['delta_qfull_minus_W']) if r['delta_qfull_minus_W'] else '—'} |"
         )
     lines.append("")
     md = "\n".join(lines) + "\n"
@@ -294,14 +346,20 @@ def main() -> None:
     report = {
         "eval_type": "paired_delta_table",
         "created_at": datetime.now(timezone.utc).isoformat(),
+        "b_c": args.b_c,
+        "weighting": "episode_weighted",
         "n_boot": 2000,
         "subset_seeds": seeds,
         "rows": table_rows,
         "detail": detail,
     }
     log = root / "new_implementation/results/logs/paired_delta_latest.json"
-    log.write_text(json.dumps(report, indent=2) + "\n")
+    log_bc = root / f"new_implementation/results/logs/paired_delta_bc{args.b_c}_latest.json"
+    text = json.dumps(report, indent=2) + "\n"
+    log.write_text(text)
+    log_bc.write_text(text)
     print(f"\nwrote {md_path.relative_to(root)}")
+    print(f"wrote {log_bc.relative_to(root)}")
     print(md)
 
 

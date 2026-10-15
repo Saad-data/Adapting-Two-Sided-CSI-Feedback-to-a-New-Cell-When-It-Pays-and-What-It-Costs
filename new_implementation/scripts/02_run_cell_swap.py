@@ -37,6 +37,7 @@ from adapt.subspace_swap import (  # noqa: E402
     make_projector_codec,
     orthonormal_basis_from_svd,
     quantize_matrix,
+    unit_normalize,
 )
 from csixenv.baselines.pca import train_rms  # noqa: E402
 from csixenv.datasets import CSIDataset  # noqa: E402
@@ -104,9 +105,16 @@ def main() -> None:
         flush=True,
     )
 
-    X_val = load_x_e1(root, val_users)
+    X_val_raw = load_x_e1(root, val_users)
+    # Match review/: held-out used for q_val sees the same uplink quantizer.
+    Xvf = unit_normalize(X_val_raw.reshape(len(X_val_raw), -1))
+    if args.b_c < 32:
+        from review.methods import quantize_rows
+
+        Xvf = unit_normalize(quantize_rows(Xvf, args.b_c))
+    X_val = Xvf.reshape(X_val_raw.shape) if len(X_val_raw) else X_val_raw
     H_test, test_ids, test_ep = load_H_included_test(root)
-    print(f"test included {len(H_test)}; val tensors {len(X_val)}", flush=True)
+    print(f"test included {len(H_test)}; val tensors {len(X_val)} b_c={args.b_c}", flush=True)
 
     # No-adapt baseline on test
     base = eval_V(root, H_test, S, s_fit, V0, k_dct, panel, "A_noadapt")
@@ -121,8 +129,14 @@ def main() -> None:
         for ss in seeds_k:
             users = draw_collection(root, collect, k, ss, hold)
             X_raw = load_x_e1(root, users)
-            # Simulate quantized uplink of x
-            X_up = quantize_matrix(X_raw.reshape(len(X_raw), -1), args.b_c).reshape(X_raw.shape)
+            # Uplink quantizer matches review/: unit-normalize, then symmetric
+            # per-row max-abs uniform quantize (not global matrix min/max).
+            Xf = unit_normalize(X_raw.reshape(len(X_raw), -1))
+            if args.b_c < 32:
+                from review.methods import quantize_rows
+
+                Xf = unit_normalize(quantize_rows(Xf, args.b_c))
+            X_up = Xf.reshape(X_raw.shape)
 
             best_q, best_val = 0, float("inf")
             per_q = []

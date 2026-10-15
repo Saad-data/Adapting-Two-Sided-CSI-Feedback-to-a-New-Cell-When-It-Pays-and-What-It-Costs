@@ -10,10 +10,8 @@ gate.py checks both against the logged numbers before any result is written:
 
   SOURCE_FIT   how V_s was fitted on E1 train ('unit' rows or 'raw' rows)
   draw_subset  how the k collected users are drawn for a subset seed.
-               Default = the episode-blocked draw from
-               docs/experimental_implementation_guide.md Step 3.1. If your
-               adapt/ package draws differently, set DRAW_FN to it (it
-               must take (ctx, k, seed) and return positions into the pool).
+               Default = adapt.pools.draw_collection (episode-blocked on
+               E4; IID on E2/E3). Override via DRAW_FN((ctx,k,seed)->pos).
 
 Run from the repo root with PYTHONPATH=src:new_implementation:.
 """
@@ -157,6 +155,7 @@ def load_e4() -> Ctx:
                H_pool=lambda pos: np.asarray(H[pool[pos]]),
                H_val=lambda: np.asarray(H[val]),
                meta=dict(counts=counts, pool_ids=pool, test_ids=te, val_ids=val,
+                         holdout_episodes=list(HOLDOUT_EPISODES),
                          S=S, source_fit=SOURCE_FIT))
 
 
@@ -175,24 +174,22 @@ def _guide_draw(ctx: Ctx, k: int, seed: int) -> np.ndarray:
 
 
 def _adapt_draw(ctx: Ctx, k: int, seed: int) -> np.ndarray:
-    """Match new_implementation/adapt/pools.draw_collection (frozen cell_swap)."""
+    """Match new_implementation/adapt/pools.draw_collection (frozen Stage-1)."""
     from adapt.pools import draw_collection, repo_root
 
     root = repo_root()
     pool_ids = [int(u) for u in ctx.meta["pool_ids"]]
-    hold = set(int(e) for e in HOLDOUT_EPISODES)
+    hold = set(int(e) for e in ctx.meta.get("holdout_episodes", HOLDOUT_EPISODES))
     users = draw_collection(root, pool_ids, k, seed, hold, env=ctx.env)
     id2pos = {int(u): i for i, u in enumerate(pool_ids)}
     return np.asarray([id2pos[int(u)] for u in users], dtype=np.int64)
 
 
 def draw_subset(ctx: Ctx, k: int, seed: int) -> np.ndarray:
+    """Positions into ctx.X_pool. Every site uses adapt.pools.draw_collection."""
     n = len(ctx.ep_pool)
     if k >= n:
         return np.arange(n)
-    if ctx.env in SIONNA.values():          # IID users: plain sample
-        return np.random.default_rng(seed).choice(n, size=k, replace=False)
-    # Prefer explicit override, else adapt/ draw (reproduces cell_swap logs).
     fn = DRAW_FN or _adapt_draw
     return fn(ctx, k, seed)
 
@@ -225,27 +222,47 @@ LOGGED_OUTSIDE = {"e2_uma": 0.627, "e3_rma": 0.395, "e4_raymobtime": 0.537}
 
 
 def load_sionna(key: str) -> Ctx:
-    """E2/E3: IID users, no episodes, no held-out set (rule-only targets).
+    """E2/E3 with the Stage-1 split: seeded 20% IID held-out (70), 80% collectable (280).
 
-    Pool = manifest 'train' subset, test = 'test' subset. The bootstrap
-    treats each user as its own cluster. gate.py compares the test outside
-    energy with headline.md to confirm these are the pools multi_target used.
+    Same ``eligible_collect_pool`` as scripts 06/08/09. Bootstrap treats each
+    test user as its own cluster (no driving episodes).
     """
+    from adapt.pools import eligible_collect_pool
     from csixenv import manifest
+
     env = SIONNA[key]
     S = _e1_prep()
     Xs, Vs = _source(S)
     m = manifest.load(ROOT, env)
-    pool = np.asarray(manifest.subset_indices(m, os.environ.get("REVIEW_POOL", "train")))
-    te = np.asarray(manifest.subset_indices(m, "test"))
+    te = np.asarray(manifest.subset_indices(m, "test"), dtype=np.int64)
+
+    collect, hold, val_users = eligible_collect_pool(ROOT, env)
+    pool = np.asarray(collect, dtype=np.int64)
+    val = np.asarray(val_users, dtype=np.int64)
+    assert len(pool) == 280 and len(val) == 70, (len(pool), len(val))
+    assert not set(pool.tolist()) & set(val.tolist())
+    assert not set(val.tolist()) & set(te.tolist())
+    assert sorted(val.tolist())[:5] == [0, 8, 32, 53, 59], (
+        f"held-out ids differ from Stage-1: {sorted(val.tolist())[:5]}"
+    )
+
     H = np.load(ROOT / f"data/raw/{env}/H.npy", mmap_mode="r")
     X_pool, _ = _forward_unit(H[pool], S)
+    X_val, _ = _forward_unit(H[val], S)
     X_test, rho = _forward_unit(H[te], S)
-    return Ctx(env=env, Vs=Vs, Xs=Xs, X_pool=X_pool, ep_pool=np.arange(len(pool)),
-               X_val=np.zeros((0, Vs.shape[0])), X_test=X_test, rho_test=rho,
-               ep_test=np.arange(len(te)), represent=lambda Hn: _forward_unit(Hn, S)[0],
-               H_pool=lambda pos: np.asarray(H[pool[pos]]), H_val=lambda: None,
-               meta=dict(counts=dict(pool=len(pool), test=len(te)), source_fit=SOURCE_FIT))
+    return Ctx(
+        env=env, Vs=Vs, Xs=Xs, X_pool=X_pool, ep_pool=np.arange(len(pool)),
+        X_val=X_val, X_test=X_test, rho_test=rho, ep_test=np.arange(len(te)),
+        represent=lambda Hn: _forward_unit(Hn, S)[0],
+        H_pool=lambda pos: np.asarray(H[pool[np.asarray(pos)]]),
+        H_val=lambda: np.asarray(H[val]),
+        meta=dict(
+            counts=dict(pool=len(pool), val=len(val), test=len(te)),
+            pool_ids=pool, val_ids=val,
+            holdout_episodes=sorted(int(e) for e in hold),
+            source_fit=SOURCE_FIT,
+        ),
+    )
 
 
 def load(env: str) -> Ctx:

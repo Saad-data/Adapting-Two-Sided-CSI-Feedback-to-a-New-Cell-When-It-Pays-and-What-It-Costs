@@ -1,0 +1,8 @@
+k=8 seed=100 a_lw_raw=0.973 a_lw_tr=0.961 shrink_lr_lw_raw=0.5328 shrink_lr_lw_trace=0.5259 completion_qrule=0.5222 completion_qval=0.5198 shrink_lr_val=0.5147 shrink_lr_oracle=0.5146
+
+e4_raymobtime  A = 0.5587
+| k | completion_qrule | completion_qval | shrink_lr_lw_raw | shrink_lr_lw_trace | shrink_lr_val | shrink_lr_oracle | α LW raw | α LW trace | Δ LW-trace − rule [CI] | Δ LW-raw − rule [CI] |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|---|
+| 8 | 0.5222 | 0.5198 | 0.5328 | 0.5259 | 0.5147 | 0.5146 | 0.97 | 0.96 | +0.0038 [+0.0018, +0.0059] | +0.0107 [+0.0075, +0.0140] |
+bits (mean): {'completion_qrule': 524316, 'completion_qval': 3670072, 'shrink_lr_lw_raw': 1064960, 'shrink_lr_lw_trace': 1064960, 'shrink_lr_val': 3948544, 'shrink_lr_oracle': 0}
+wrote /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/review_shrink_lw_latest.json

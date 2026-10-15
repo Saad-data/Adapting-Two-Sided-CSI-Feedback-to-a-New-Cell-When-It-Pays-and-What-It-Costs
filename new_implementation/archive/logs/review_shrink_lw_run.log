@@ -1,0 +1,42 @@
+k=8 seed=100 a_lw_raw=0.973 a_lw_tr=0.961 shrink_lr_lw_raw=0.5328 shrink_lr_lw_trace=0.5259 completion_qrule=0.5222 completion_qval=0.5198 shrink_lr_val=0.5147 shrink_lr_oracle=0.5146
+k=8 seed=101 a_lw_raw=0.973 a_lw_tr=0.942 shrink_lr_lw_raw=0.5270 shrink_lr_lw_trace=0.5195 completion_qrule=0.5550 completion_qval=0.5400 shrink_lr_val=0.5154 shrink_lr_oracle=0.5154
+k=8 seed=102 a_lw_raw=0.932 a_lw_tr=0.900 shrink_lr_lw_raw=0.5237 shrink_lr_lw_trace=0.5238 completion_qrule=0.5391 completion_qval=0.5391 shrink_lr_val=0.5239 shrink_lr_oracle=0.5238
+k=8 seed=103 a_lw_raw=0.961 a_lw_tr=0.934 shrink_lr_lw_raw=0.5339 shrink_lr_lw_trace=0.5292 completion_qrule=0.5544 completion_qval=0.5312 shrink_lr_val=0.5433 shrink_lr_oracle=0.5224
+k=8 seed=104 a_lw_raw=0.975 a_lw_tr=0.948 shrink_lr_lw_raw=0.5405 shrink_lr_lw_trace=0.5376 completion_qrule=0.5431 completion_qval=0.5431 shrink_lr_val=0.5372 shrink_lr_oracle=0.5372
+k=16 seed=100 a_lw_raw=0.922 a_lw_tr=0.862 shrink_lr_lw_raw=0.4925 shrink_lr_lw_trace=0.4840 completion_qrule=0.5325 completion_qval=0.5038 shrink_lr_val=0.4783 shrink_lr_oracle=0.4783
+k=16 seed=101 a_lw_raw=0.740 a_lw_tr=0.705 shrink_lr_lw_raw=0.5042 shrink_lr_lw_trace=0.5040 completion_qrule=0.5369 completion_qval=0.5138 shrink_lr_val=0.5022 shrink_lr_oracle=0.5022
+k=16 seed=102 a_lw_raw=0.832 a_lw_tr=0.789 shrink_lr_lw_raw=0.4896 shrink_lr_lw_trace=0.4890 completion_qrule=0.5257 completion_qval=0.4920 shrink_lr_val=0.4888 shrink_lr_oracle=0.4856
+k=16 seed=103 a_lw_raw=0.634 a_lw_tr=0.613 shrink_lr_lw_raw=0.5066 shrink_lr_lw_trace=0.5064 completion_qrule=0.5284 completion_qval=0.5150 shrink_lr_val=0.5267 shrink_lr_oracle=0.5052
+k=16 seed=104 a_lw_raw=0.585 a_lw_tr=0.565 shrink_lr_lw_raw=0.4814 shrink_lr_lw_trace=0.4813 completion_qrule=0.4968 completion_qval=0.4839 shrink_lr_val=0.4796 shrink_lr_oracle=0.4796
+k=32 seed=100 a_lw_raw=0.642 a_lw_tr=0.596 shrink_lr_lw_raw=0.4670 shrink_lr_lw_trace=0.4660 completion_qrule=0.4964 completion_qval=0.4813 shrink_lr_val=0.4949 shrink_lr_oracle=0.4631
+k=32 seed=101 a_lw_raw=0.762 a_lw_tr=0.698 shrink_lr_lw_raw=0.4553 shrink_lr_lw_trace=0.4523 completion_qrule=0.4947 completion_qval=0.4704 shrink_lr_val=0.4469 shrink_lr_oracle=0.4469
+k=32 seed=102 a_lw_raw=0.715 a_lw_tr=0.655 shrink_lr_lw_raw=0.4448 shrink_lr_lw_trace=0.4419 completion_qrule=0.4951 completion_qval=0.4584 shrink_lr_val=0.4384 shrink_lr_oracle=0.4383
+k=32 seed=103 a_lw_raw=0.634 a_lw_tr=0.589 shrink_lr_lw_raw=0.4330 shrink_lr_lw_trace=0.4319 completion_qrule=0.4771 completion_qval=0.4389 shrink_lr_val=0.4300 shrink_lr_oracle=0.4300
+k=32 seed=104 a_lw_raw=0.786 a_lw_tr=0.727 shrink_lr_lw_raw=0.4618 shrink_lr_lw_trace=0.4579 completion_qrule=0.5019 completion_qval=0.4635 shrink_lr_val=0.4527 shrink_lr_oracle=0.4527
+k=64 seed=100 a_lw_raw=0.431 a_lw_tr=0.392 shrink_lr_lw_raw=0.3945 shrink_lr_lw_trace=0.3927 completion_qrule=0.4422 completion_qval=0.4042 shrink_lr_val=0.4130 shrink_lr_oracle=0.3875
+k=64 seed=101 a_lw_raw=0.662 a_lw_tr=0.561 shrink_lr_lw_raw=0.3958 shrink_lr_lw_trace=0.3881 completion_qrule=0.4677 completion_qval=0.4097 shrink_lr_val=0.3766 shrink_lr_oracle=0.3759
+k=64 seed=102 a_lw_raw=0.567 a_lw_tr=0.506 shrink_lr_lw_raw=0.3705 shrink_lr_lw_trace=0.3679 completion_qrule=0.4119 completion_qval=0.3791 shrink_lr_val=0.3638 shrink_lr_oracle=0.3633
+k=64 seed=103 a_lw_raw=0.360 a_lw_tr=0.334 shrink_lr_lw_raw=0.3901 shrink_lr_lw_trace=0.3904 completion_qrule=0.4166 completion_qval=0.3965 shrink_lr_val=0.4098 shrink_lr_oracle=0.3895
+k=64 seed=104 a_lw_raw=0.542 a_lw_tr=0.499 shrink_lr_lw_raw=0.4099 shrink_lr_lw_trace=0.4090 completion_qrule=0.4376 completion_qval=0.4038 shrink_lr_val=0.4006 shrink_lr_oracle=0.4006
+k=128 seed=100 a_lw_raw=0.254 a_lw_tr=0.228 shrink_lr_lw_raw=0.3302 shrink_lr_lw_trace=0.3285 completion_qrule=0.4079 completion_qval=0.3521 shrink_lr_val=0.3521 shrink_lr_oracle=0.3232
+k=128 seed=101 a_lw_raw=0.393 a_lw_tr=0.329 shrink_lr_lw_raw=0.3151 shrink_lr_lw_trace=0.3108 completion_qrule=0.4055 completion_qval=0.3151 shrink_lr_val=0.3151 shrink_lr_oracle=0.2994
+k=128 seed=102 a_lw_raw=0.385 a_lw_tr=0.327 shrink_lr_lw_raw=0.3324 shrink_lr_lw_trace=0.3270 completion_qrule=0.4227 completion_qval=0.3233 shrink_lr_val=0.3213 shrink_lr_oracle=0.3192
+k=128 seed=103 a_lw_raw=0.360 a_lw_tr=0.308 shrink_lr_lw_raw=0.3226 shrink_lr_lw_trace=0.3186 completion_qrule=0.4060 completion_qval=0.3155 shrink_lr_val=0.3155 shrink_lr_oracle=0.3084
+k=128 seed=104 a_lw_raw=0.389 a_lw_tr=0.337 shrink_lr_lw_raw=0.3221 shrink_lr_lw_trace=0.3185 completion_qrule=0.4093 completion_qval=0.2931 shrink_lr_val=0.2931 shrink_lr_oracle=0.2931
+k=256 seed=100 a_lw_raw=0.202 a_lw_tr=0.172 shrink_lr_lw_raw=0.2514 shrink_lr_lw_trace=0.2483 completion_qrule=0.3704 completion_qval=0.2415 shrink_lr_val=0.2415 shrink_lr_oracle=0.2393
+k=256 seed=101 a_lw_raw=0.219 a_lw_tr=0.182 shrink_lr_lw_raw=0.2551 shrink_lr_lw_trace=0.2510 completion_qrule=0.3711 completion_qval=0.2451 shrink_lr_val=0.2451 shrink_lr_oracle=0.2441
+k=256 seed=102 a_lw_raw=0.248 a_lw_tr=0.206 shrink_lr_lw_raw=0.2539 shrink_lr_lw_trace=0.2504 completion_qrule=0.3664 completion_qval=0.2415 shrink_lr_val=0.2415 shrink_lr_oracle=0.2405
+k=256 seed=103 a_lw_raw=0.189 a_lw_tr=0.163 shrink_lr_lw_raw=0.2596 shrink_lr_lw_trace=0.2575 completion_qrule=0.3758 completion_qval=0.2452 shrink_lr_val=0.2452 shrink_lr_oracle=0.2449
+k=256 seed=104 a_lw_raw=0.248 a_lw_tr=0.205 shrink_lr_lw_raw=0.2590 shrink_lr_lw_trace=0.2545 completion_qrule=0.3737 completion_qval=0.2443 shrink_lr_val=0.2443 shrink_lr_oracle=0.2437
+
+e4_raymobtime  A = 0.5587
+| k | completion_qrule | completion_qval | shrink_lr_lw_raw | shrink_lr_lw_trace | shrink_lr_val | shrink_lr_oracle | α LW raw | α LW trace | Δ LW-trace − rule [CI] | Δ LW-raw − rule [CI] |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|---|
+| 8 | 0.5428 | 0.5347 | 0.5316 | 0.5272 | 0.5269 | 0.5227 | 0.96 | 0.94 | -0.0156 [-0.0173, -0.0139] | -0.0112 [-0.0136, -0.0090] |
+| 16 | 0.5241 | 0.5017 | 0.4949 | 0.4930 | 0.4951 | 0.4902 | 0.74 | 0.71 | -0.0311 [-0.0350, -0.0267] | -0.0292 [-0.0327, -0.0252] |
+| 32 | 0.4930 | 0.4625 | 0.4524 | 0.4500 | 0.4526 | 0.4462 | 0.71 | 0.65 | -0.0430 [-0.0462, -0.0391] | -0.0406 [-0.0438, -0.0368] |
+| 64 | 0.4352 | 0.3987 | 0.3922 | 0.3896 | 0.3928 | 0.3833 | 0.51 | 0.46 | -0.0456 [-0.0492, -0.0412] | -0.0430 [-0.0467, -0.0387] |
+| 128 | 0.4103 | 0.3198 | 0.3245 | 0.3207 | 0.3194 | 0.3087 | 0.36 | 0.31 | -0.0896 [-0.0979, -0.0811] | -0.0858 [-0.0932, -0.0781] |
+| 256 | 0.3715 | 0.2435 | 0.2558 | 0.2523 | 0.2435 | 0.2425 | 0.22 | 0.19 | -0.1191 [-0.1297, -0.1085] | -0.1157 [-0.1261, -0.1053] |
+bits (mean): {'completion_qrule': 524316, 'completion_qval': 3565203, 'shrink_lr_lw_raw': 1064960, 'shrink_lr_lw_trace': 1064960, 'shrink_lr_val': 3948544, 'shrink_lr_oracle': 0}
+wrote /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/review_shrink_lw_latest.json

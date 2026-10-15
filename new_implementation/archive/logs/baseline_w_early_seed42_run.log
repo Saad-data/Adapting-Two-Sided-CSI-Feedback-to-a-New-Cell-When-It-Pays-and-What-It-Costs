@@ -1,0 +1,29 @@
+W baseline: collect=2027 val=88 test=1007 k_grid=[8, 32, 128, 256, 1024, 2027]
+  W k=8 seed=100: ant=0.5561 tr=0.5333 val=0.5099 ep=19
+  W k=8 seed=101: ant=0.5691 tr=0.5480 val=0.5006 ep=36
+  W k=8 seed=102: ant=0.5562 tr=0.5344 val=0.5411 ep=12
+  W k=8 seed=103: ant=0.5565 tr=0.5342 val=0.5326 ep=15
+  W k=8 seed=104: ant=0.5556 tr=0.5336 val=0.5312 ep=13
+  W k=32 seed=100: ant=0.5583 tr=0.5352 val=0.4667 ep=29
+  W k=32 seed=101: ant=0.5303 tr=0.5076 val=0.5030 ep=19
+  W k=32 seed=102: ant=0.5357 tr=0.5127 val=0.4960 ep=21
+  W k=32 seed=103: ant=0.5310 tr=0.5076 val=0.4956 ep=21
+  W k=32 seed=104: ant=0.5372 tr=0.5140 val=0.4906 ep=22
+  W k=128 seed=100: ant=0.4417 tr=0.4141 val=0.2260 ep=80
+  W k=128 seed=101: ant=0.4139 tr=0.3868 val=0.2434 ep=80
+  W k=128 seed=102: ant=0.4550 tr=0.4244 val=0.3809 ep=32
+  W k=128 seed=103: ant=0.4364 tr=0.4062 val=0.2482 ep=80
+  W k=128 seed=104: ant=0.4139 tr=0.3840 val=0.2941 ep=41
+  W k=256 seed=100: ant=0.3007 tr=0.2655 val=0.1411 ep=80
+  W k=256 seed=101: ant=0.2952 tr=0.2600 val=0.1542 ep=80
+  W k=256 seed=102: ant=0.2940 tr=0.2534 val=0.1675 ep=80
+  W k=256 seed=103: ant=0.3084 tr=0.2738 val=0.1734 ep=80
+  W k=256 seed=104: ant=0.2935 tr=0.2559 val=0.1670 ep=80
+  W k=1024 seed=100: ant=0.1867 tr=0.1430 val=0.0891 ep=44
+  W k=1024 seed=101: ant=0.1856 tr=0.1428 val=0.0871 ep=58
+  W k=1024 seed=102: ant=0.1865 tr=0.1416 val=0.0935 ep=53
+  W k=1024 seed=103: ant=0.1887 tr=0.1451 val=0.0961 ep=52
+  W k=1024 seed=104: ant=0.1886 tr=0.1441 val=0.0923 ep=60
+  W k=2027 seed=100: ant=0.1727 tr=0.1281 val=0.0765 ep=28
+
+wrote new_implementation/results/logs/baseline_w_latest.json

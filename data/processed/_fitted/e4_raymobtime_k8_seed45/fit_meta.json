@@ -1,0 +1,19 @@
+{
+  "fit_env": "e4_raymobtime_k8_seed45",
+  "k_shot": 8,
+  "seed": 45,
+  "num_train_users": 8,
+  "train_user_indices": [
+    43,
+    297,
+    352,
+    1120,
+    1145,
+    1907,
+    1991,
+    1998
+  ],
+  "raw_h_sha256": "37eae25949b37e9de944c152032589f607c8314fba11b299592e0bc6db5ad0ed",
+  "subset_user_ids_sha256": "712cc68d9394424ba8551afe0a4860f9bc42671c279393aa5b02df4653bd5544",
+  "source_env": "e4_raymobtime"
+}

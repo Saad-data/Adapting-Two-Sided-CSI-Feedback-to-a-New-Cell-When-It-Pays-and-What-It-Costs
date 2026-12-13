@@ -29,7 +29,10 @@ E4 = EVAL_ENV
 CELL_B_TENSOR_FIT = "e4_beams_e1_scale"
 CELL_F_TENSOR_FIT = "e1_beams_e4_scale"  # scale-only hybrid
 DEFAULT_RANKS = (32, 64, 128, 256)
-CELL_ORDER = ("A", "B", "F", "C", "D", "E")
+# Canonical order for new tables. "D" remains an alias of D_transplant.
+CELL_ORDER = ("A", "B", "F", "C", "D_transplant", "E")
+# Paper / legacy log key order (D = D_transplant).
+CELL_ORDER_LEGACY = ("A", "B", "F", "C", "D", "E")
 
 
 @dataclass(frozen=True)
@@ -41,7 +44,7 @@ class FactorialCell:
     scale_fit: str
     weight_fit: str
     tensor_fit: str | None
-    checkpoint: str  # "e1" | "e4"
+    checkpoint: str  # "e1" | "e4" | "d_scratch"
 
 
 CELLS: dict[str, FactorialCell] = {
@@ -69,9 +72,42 @@ CELLS: dict[str, FactorialCell] = {
         E4,
         "e1",
     ),
-    "D": FactorialCell("D", "weight-only", "weight_only", E1, E1, E4, E1, "e4"),
-    "E": FactorialCell("E", "full-oracle", "full_oracle", E4, E4, E4, E4, "e4"),
+    # θ_{E4|P_E4} trained under E4 prep, scored under P_E1 (weight transplant).
+    "D_transplant": FactorialCell(
+        "D_transplant",
+        "weight-transplant θ_{E4|P_E4}@P_E1",
+        "weight_transplant",
+        E1,
+        E1,
+        E4,
+        E1,
+        "e4",
+    ),
+    # Scratch train under P_E1 from intended 0.602 init (not yet required for Phase 0).
+    "D_scratch": FactorialCell(
+        "D_scratch",
+        "weight-scratch under P_E1",
+        "weight_scratch_P_E1",
+        E1,
+        E1,
+        E4,
+        E1,
+        "d_scratch",
+    ),
+    "E": FactorialCell(
+        "E", "target-matched-reference", "full_oracle", E4, E4, E4, E4, "e4"
+    ),
 }
+# Backward-compatible alias: old "D" means the transplant cell.
+CELLS["D"] = CELLS["D_transplant"]
+
+
+def resolve_cell(key: str) -> FactorialCell:
+    """Lookup by canonical or legacy key (D → D_transplant)."""
+    k = key.strip()
+    if k not in CELLS:
+        raise KeyError(f"unknown factorial cell {key!r}; known={sorted(CELLS)}")
+    return CELLS[k]
 
 
 class _ArraySet(torch.utils.data.Dataset):
@@ -139,6 +175,23 @@ def discover_e4_checkpoints(root: Path, r: int) -> list[Path]:
     if not paths:
         raise FileNotFoundError(f"no E4 oracle r={r} checkpoints")
     return paths
+
+
+def discover_d_scratch_checkpoints(root: Path, r: int) -> list[Path]:
+    """Checkpoints for Cell D_scratch: trained under P_E1 from intended init."""
+    paths = sorted((root / "results/checkpoints").glob(f"nmse_d_scratch_r{r}_seed*.pt"))
+    paths = _dedupe_by_seed(paths)
+    if not paths:
+        raise FileNotFoundError(f"no D_scratch r={r} checkpoints (train under P_E1 first)")
+    return paths
+
+
+def discover_checkpoints_for_cell(root: Path, cell: FactorialCell, r: int) -> list[Path]:
+    if cell.checkpoint == "e4":
+        return discover_e4_checkpoints(root, r)
+    if cell.checkpoint == "d_scratch":
+        return discover_d_scratch_checkpoints(root, r)
+    return discover_e1_checkpoints(root, r)
 
 
 def load_cfg(root: Path) -> dict:
@@ -266,11 +319,7 @@ def eval_cell(
         raise SystemExit(
             f"tensor length {len(x_norm)} != test split {len(test_idx)} for cell {cell.key}"
         )
-    ckpts = (
-        discover_e4_checkpoints(root, r)
-        if cell.checkpoint == "e4"
-        else discover_e1_checkpoints(root, r)
-    )
+    ckpts = discover_checkpoints_for_cell(root, cell, r)
     per_seed: list[dict] = []
     per_user_by_seed: list[np.ndarray] = []
     for ckpt_path in ckpts:

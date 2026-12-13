@@ -1,0 +1,14 @@
+Population: 92/321 included (log10‖H‖²≥-10.0)
+
+=== Phase 3 frontier ===
+  k=1372 seed=100: S0=0.9708 W=0.6997
+  k=1372 seed=101: S0=0.9708 W=0.7003
+  k=1372 seed=102: S0=0.9708 W=0.7062
+  k=1372 seed=103: S0=0.9708 W=0.7058
+  k=1372 seed=104: S0=0.9708 W=0.6982
+
+wrote results/logs/go_experiments_latest.json
+
+Frontier aggregate (primary = antenna NMSE):
+  S0|k=1372: ant=0.9708±0.0000  tr=0.9635  bits~32
+  W|k=1372: ant=0.7021±0.0033  tr=0.4137  bits~33708608

@@ -1,0 +1,24 @@
+=== Fewshot hybrids beams/scale k=8/32 start 2026-07-18T07:42:00Z ===
+beams_only seed=42 k=8 fit=e4_beams_e1_scale_k8_seed42 nmse=0.9931 epochs=100
+scale_only seed=42 k=8 fit=e1_beams_e4_scale_k8_seed42 nmse=1.0434 epochs=100
+beams_only seed=42 k=32 fit=e4_beams_e1_scale_k32_seed42 nmse=0.7017 epochs=166
+scale_only seed=42 k=32 fit=e1_beams_e4_scale_k32_seed42 nmse=0.6547 epochs=162
+beams_only seed=43 k=8 fit=e4_beams_e1_scale_k8_seed43 nmse=1.4701 epochs=100
+scale_only seed=43 k=8 fit=e1_beams_e4_scale_k8_seed43 nmse=1.1950 epochs=100
+beams_only seed=43 k=32 fit=e4_beams_e1_scale_k32_seed43 nmse=0.9270 epochs=281
+scale_only seed=43 k=32 fit=e1_beams_e4_scale_k32_seed43 nmse=0.7109 epochs=191
+beams_only seed=44 k=8 fit=e4_beams_e1_scale_k8_seed44 nmse=1.6278 epochs=100
+scale_only seed=44 k=8 fit=e1_beams_e4_scale_k8_seed44 nmse=1.1613 epochs=100
+beams_only seed=44 k=32 fit=e4_beams_e1_scale_k32_seed44 nmse=0.8997 epochs=100
+scale_only seed=44 k=32 fit=e1_beams_e4_scale_k32_seed44 nmse=0.8187 epochs=98
+beams_only seed=45 k=8 fit=e4_beams_e1_scale_k8_seed45 nmse=1.3383 epochs=100
+scale_only seed=45 k=8 fit=e1_beams_e4_scale_k8_seed45 nmse=1.1085 epochs=100
+beams_only seed=45 k=32 fit=e4_beams_e1_scale_k32_seed45 nmse=0.7788 epochs=105
+scale_only seed=45 k=32 fit=e1_beams_e4_scale_k32_seed45 nmse=0.7006 epochs=93
+beams_only seed=46 k=8 fit=e4_beams_e1_scale_k8_seed46 nmse=1.3560 epochs=100
+scale_only seed=46 k=8 fit=e1_beams_e4_scale_k8_seed46 nmse=1.2699 epochs=100
+beams_only seed=46 k=32 fit=e4_beams_e1_scale_k32_seed46 nmse=0.6158 epochs=228
+scale_only seed=46 k=32 fit=e1_beams_e4_scale_k32_seed46 nmse=0.6475 epochs=175
+wrote results/logs/fewshot_hybrids_e4_20260718T074357Z.json
+updated results/logs/fewshot_hybrids_e4_latest.json
+=== Fewshot hybrids done 2026-07-18T07:43:57Z ===

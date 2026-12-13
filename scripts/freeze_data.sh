@@ -60,12 +60,7 @@ fi
 echo "=== 6. Rebuild manifests ==="
 "$PYTHON" scripts/build_manifest.py --envs e1_umi e2_uma e3_rma e4_raymobtime --force
 
-echo "=== 7. Factorial Cell B tensor (after remanifest) ==="
-"$PYTHON" scripts/preprocess_factorial_cell_b.py
-# Cell B namespace must be hashed into E4 manifest
-"$PYTHON" scripts/build_manifest.py --envs e4_raymobtime --force
-
-echo "=== 8. Verify manifests ==="
+echo "=== 7. Verify manifests ==="
 "$PYTHON" - <<'PY'
 from pathlib import Path
 from csixenv import manifest
@@ -77,7 +72,7 @@ for env in ("e1_umi", "e2_uma", "e3_rma", "e4_raymobtime"):
     print(f"{env}: OK splits={sizes} protocol={m.get('protocol_version', 'v1')}")
 PY
 
-echo "=== 9. Disk-vs-recompute spot check (E1–E4) ==="
+echo "=== 8. Disk-vs-recompute spot check (E1–E4) ==="
 "$PYTHON" - <<'PY'
 from pathlib import Path
 import numpy as np, yaml

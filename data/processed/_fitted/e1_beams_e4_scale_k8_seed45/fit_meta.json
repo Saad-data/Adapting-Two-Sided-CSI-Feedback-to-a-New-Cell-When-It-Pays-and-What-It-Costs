@@ -1,0 +1,19 @@
+{
+  "fit_env": "e1_beams_e4_scale_k8_seed45",
+  "condition": "scale_only",
+  "k_shot": 8,
+  "seed": 45,
+  "train_user_indices": [
+    31,
+    214,
+    249,
+    997,
+    1014,
+    1928,
+    1993,
+    1999
+  ],
+  "raw_h_sha256": "37eae25949b37e9de944c152032589f607c8314fba11b299592e0bc6db5ad0ed",
+  "subset_user_ids_sha256": "8c4e32d9686d4d44b6d6f9bf3ec557fd7e9c5fb7c937470577572e5bb48c6a08",
+  "source_env": "e4_raymobtime"
+}

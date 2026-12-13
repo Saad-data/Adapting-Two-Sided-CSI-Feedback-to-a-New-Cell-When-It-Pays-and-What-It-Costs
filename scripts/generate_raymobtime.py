@@ -1,19 +1,27 @@
 """Extract E4 channels from Raymobtime s007 (2.8 GHz FR1) ray data.
 
-Raymobtime provides per-path ray parameters (gain, delay, AoD, phase) rather
-than channel matrices. This script synthesizes the wideband channel on the
-project's OFDM grid for an 8x8 half-wavelength UPA at the BS:
+Raymobtime provides per-path ray parameters rather than channel matrices.
+HDF5 ray columns (Raymobtime / Wireless InSite convention):
 
-    H[a, k] = sum_p  g_p * exp(j phi_p) * a_UPA(theta_p, psi_p)[a]
-                    * exp(-j 2 pi f_k tau_p)
+    0  received power P_p in **dBm**
+    1  time of arrival τ_p in **seconds** (absolute propagation delay)
+    2–3  AoD elevation / azimuth in **degrees**
+    4–5  AoA elevation / azimuth in **degrees**
+    6  (LOS / unused in older dumps)
+    7  phase in **degrees**
 
-with g_p from the path gain in dB, (theta_p, psi_p) the departure elevation/
-azimuth, and f_k = k * (bandwidth / Nsc) the baseband subcarrier offsets.
+Synthesis on the project's OFDM grid for an 8×8 half-wavelength UPA:
+
+    H[a, k] = Σ_p  α_p e^{j φ_p} a_UPA(θ_p, ψ_p)[a] e^{−j 2π f_k τ̃_p}
+
+where α_p = √(10^{(P_p−30)/10}) = 10^{(P_p−30)/20} (dBm → linear amplitude),
+φ_p from degrees→radians, and **τ̃_p = τ_p − min_q τ_q** is the excess delay
+relative to the first arriving path (UE sync removes the bulk delay). Using
+absolute τ spreads energy across DCT bins and inflates the representation floor.
+
 Steering phases use the carrier wavelength only (beam squint over 50 MHz at
-2.8 GHz is ~1.8%, negligible). UPA convention: elements on the y-z plane,
-a = kron(a_h, a_v), a_h[n] = exp(j pi n sin(theta) sin(psi)),
-a_v[m] = exp(j pi m cos(theta)). Any fixed array orientation is a rotation
-of beamspace and is absorbed by beam selection.
+2.8 GHz is ~1.8%, negligible). UPA: elements on the y–z plane,
+a = kron(a_h, a_v).
 
 Each valid (episode, scene, receiver) triple is one user. Users with no valid
 paths are dropped; the remainder is subsampled to num_users with a fixed seed.
@@ -112,16 +120,28 @@ def upa_steering(theta_deg: np.ndarray, psi_deg: np.ndarray, p: int = 8, q: int 
 
 def synthesize_user(rays: np.ndarray, freqs: np.ndarray, panel=(8, 8)):
     """rays: [max_paths, >=8] for one (episode, scene, receiver). Returns H [Nt, Nsc]
-    or None if no valid paths."""
-    gain_db, toa = rays[:, 0], rays[:, 1]
+    or None if no valid paths.
+
+    Applies (1) dBm→amplitude, (2) degrees→radians phase, (3) excess delay
+    τ̃ = τ − min τ so the bulk propagation delay does not chirp the OFDM band.
+    """
+    power_dbm, toa = rays[:, 0], rays[:, 1]
     aod_el, aod_az = rays[:, 2], rays[:, 3]
     phase_deg = rays[:, 7]
-    valid = np.isfinite(gain_db) & np.isfinite(toa) & (np.abs(gain_db) > 0)
+    valid = np.isfinite(power_dbm) & np.isfinite(toa) & np.isfinite(phase_deg)
+    # drop empty / sentinel paths (Wireless InSite often pads with zeros)
+    valid &= np.abs(power_dbm) > 0
     if not np.any(valid):
         return None
-    g = 10.0 ** (gain_db[valid] / 20.0) * np.exp(1j * np.deg2rad(phase_deg[valid]))
+    p_dbm = power_dbm[valid]
+    tau = toa[valid]
+    # Excess delay: UE synchronizes to the first arriving path.
+    tau = tau - float(np.min(tau))
+    # Received power dBm → linear amplitude (Watts^{1/2}).
+    amp = 10.0 ** ((p_dbm - 30.0) / 20.0)
+    g = amp * np.exp(1j * np.deg2rad(phase_deg[valid]))
     A = upa_steering(aod_el[valid], aod_az[valid], *panel)
-    phase_f = np.exp(-2j * np.pi * np.outer(toa[valid], freqs))
+    phase_f = np.exp(-2j * np.pi * np.outer(tau, freqs))
     return (A * g[None, :]) @ phase_f
 
 
@@ -193,8 +213,16 @@ def main():
                 "gen_seed": gen_seed,
                 "seed_split": env_cfg.get("seed_split"),
                 "split": env_cfg.get("split"),
+                "split_episodes": env_cfg.get("split_episodes"),
                 "valid_users_before_subsample": len(H_list),
+                "subsampled": bool(len(H_list) > int(H.shape[0])),
                 "episodes": int(e_),
+                "synthesis": {
+                    "power_unit": "dBm",
+                    "amplitude": "10**((P_dBm-30)/20)",
+                    "phase_unit": "degrees→radians",
+                    "delay": "excess (tau - min_path_tau); absolute ToA is NOT used",
+                },
             },
             indent=2,
         )

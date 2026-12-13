@@ -1,0 +1,224 @@
+{
+  "rows": [
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 42,
+      "checkpoint": "nmse_aligned_r32_seed42.pt",
+      "val_transform_nmse": 0.7342583775520325,
+      "best_epoch": 30,
+      "early_stop_metric": null,
+      "zf_loss_pct": 92.43913447595158,
+      "mrt_loss_pct": 59.4864190129693
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 43,
+      "checkpoint": "nmse_aligned_r32_seed43.pt",
+      "val_transform_nmse": 0.7345306396484375,
+      "best_epoch": 19,
+      "early_stop_metric": null,
+      "zf_loss_pct": 92.45228184045884,
+      "mrt_loss_pct": 59.38381903155312
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 44,
+      "checkpoint": "nmse_aligned_r32_seed44.pt",
+      "val_transform_nmse": 0.7344656705856323,
+      "best_epoch": 32,
+      "early_stop_metric": null,
+      "zf_loss_pct": 92.44303999810322,
+      "mrt_loss_pct": 59.40170108343237
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 45,
+      "checkpoint": "nmse_aligned_r32_seed45.pt",
+      "val_transform_nmse": 0.7344742059707642,
+      "best_epoch": 28,
+      "early_stop_metric": null,
+      "zf_loss_pct": 92.4617579531996,
+      "mrt_loss_pct": 59.48441189653076
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 46,
+      "checkpoint": "nmse_aligned_r32_seed46.pt",
+      "val_transform_nmse": 0.7344662308692932,
+      "best_epoch": 27,
+      "early_stop_metric": null,
+      "zf_loss_pct": 92.42470204200175,
+      "mrt_loss_pct": 59.39250895075795
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 42,
+      "checkpoint": "precoding_aligned_nmsestop_r32_seed42.pt",
+      "val_transform_nmse": 0.744005310535431,
+      "best_epoch": 1,
+      "early_stop_metric": "nmse",
+      "zf_loss_pct": 92.02924541815314,
+      "mrt_loss_pct": 59.201936192358
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 43,
+      "checkpoint": "precoding_aligned_nmsestop_r32_seed43.pt",
+      "val_transform_nmse": 0.7439462065696716,
+      "best_epoch": 1,
+      "early_stop_metric": "nmse",
+      "zf_loss_pct": 91.97415710910433,
+      "mrt_loss_pct": 59.05760502905032
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 44,
+      "checkpoint": "precoding_aligned_nmsestop_r32_seed44.pt",
+      "val_transform_nmse": 0.7433092832565308,
+      "best_epoch": 1,
+      "early_stop_metric": "nmse",
+      "zf_loss_pct": 91.98898633253226,
+      "mrt_loss_pct": 59.13201879457354
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 45,
+      "checkpoint": "precoding_aligned_nmsestop_r32_seed45.pt",
+      "val_transform_nmse": 0.7438823223114014,
+      "best_epoch": 1,
+      "early_stop_metric": "nmse",
+      "zf_loss_pct": 92.00200961466648,
+      "mrt_loss_pct": 59.10186826252584
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 46,
+      "checkpoint": "precoding_aligned_nmsestop_r32_seed46.pt",
+      "val_transform_nmse": 0.7441957473754883,
+      "best_epoch": 1,
+      "early_stop_metric": "nmse",
+      "zf_loss_pct": 92.03024962113541,
+      "mrt_loss_pct": 59.20046533368712
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 42,
+      "checkpoint": "nmse_aligned_r128_seed42.pt",
+      "val_transform_nmse": 0.4652420341968536,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.44792886052429,
+      "mrt_loss_pct": 45.04913039070571
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 43,
+      "checkpoint": "nmse_aligned_r128_seed43.pt",
+      "val_transform_nmse": 0.4654862880706787,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.46298352157596,
+      "mrt_loss_pct": 45.04270406946185
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 44,
+      "checkpoint": "nmse_aligned_r128_seed44.pt",
+      "val_transform_nmse": 0.4653628349304199,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.45957257519468,
+      "mrt_loss_pct": 45.0725418728061
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 45,
+      "checkpoint": "nmse_aligned_r128_seed45.pt",
+      "val_transform_nmse": 0.46541130542755127,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.46043609622876,
+      "mrt_loss_pct": 45.07412861451399
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 46,
+      "checkpoint": "nmse_aligned_r128_seed46.pt",
+      "val_transform_nmse": 0.4657010018825531,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.47979134737045,
+      "mrt_loss_pct": 45.093931295180795
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 42,
+      "checkpoint": "precoding_aligned_r128_seed42.pt",
+      "val_transform_nmse": 0.4838684320449829,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.02506207430794,
+      "mrt_loss_pct": 44.848442752995055
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 43,
+      "checkpoint": "precoding_aligned_r128_seed43.pt",
+      "val_transform_nmse": 0.48402557373046873,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 86.98990253350445,
+      "mrt_loss_pct": 44.9185262398403
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 44,
+      "checkpoint": "precoding_aligned_r128_seed44.pt",
+      "val_transform_nmse": 0.5087848544120789,
+      "best_epoch": 2,
+      "early_stop_metric": null,
+      "zf_loss_pct": 87.02913737068351,
+      "mrt_loss_pct": 45.07652593333756
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 45,
+      "checkpoint": "precoding_aligned_r128_seed45.pt",
+      "val_transform_nmse": 0.483780837059021,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 86.94778197978422,
+      "mrt_loss_pct": 44.837370139010496
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 46,
+      "checkpoint": "precoding_aligned_r128_seed46.pt",
+      "val_transform_nmse": 0.48380369544029234,
+      "best_epoch": 1,
+      "early_stop_metric": null,
+      "zf_loss_pct": 86.99721203841796,
+      "mrt_loss_pct": 44.795366578713256
+    }
+  ]
+}

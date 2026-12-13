@@ -1,0 +1,16 @@
+quant k 8 100 q 8
+quant k 8 101 q 8
+quant k 8 102 q 4
+quant k 8 103 q 8
+quant k 8 104 q 8
+quant k 32 100 q 32
+quant k 32 101 q 32
+quant k 32 102 q 32
+quant k 32 103 q 32
+quant k 32 104 q 32
+quant k 128 100 q 128
+quant k 128 101 q 128
+quant k 128 102 q 128
+quant k 128 103 q 128
+quant k 128 104 q 128
+wrote /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/review_quant_latest.json

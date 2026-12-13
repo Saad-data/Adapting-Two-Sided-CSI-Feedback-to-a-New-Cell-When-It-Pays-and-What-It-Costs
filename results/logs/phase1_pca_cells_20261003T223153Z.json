@@ -1,0 +1,94 @@
+{
+  "eval_type": "phase1_step1_2_pca_cells",
+  "created_at": "2026-10-03T22:31:53.617110+00:00",
+  "rank": 128,
+  "note": "Uncentered PCA codecs per experimental guide Step 1.2",
+  "reference_ae_log": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "results": {
+    "A_PCA": {
+      "cell": "A_PCA",
+      "paired_ae_cell": "A",
+      "train_env": "e1_umi",
+      "train_fit": "e1_umi",
+      "beam_fit": "e1_umi",
+      "scale_fit": "e1_umi",
+      "rank": 128,
+      "n_train": 1400,
+      "n_test": 321,
+      "eps_tr_mean": 0.9708402010139275,
+      "eps_tr_std": 0.030806469828224506,
+      "eps_tr_max": 0.9967641234397888,
+      "eps_tr_p95": 0.9940659403800964,
+      "eps_ant_mean": 0.9908837066979793,
+      "rho_mean": 0.22486563858445224,
+      "n_users_eps_tr_gt_1": 0,
+      "max_identity_residual": 2.1612365541656686e-07,
+      "trained_ae_eps_tr_mean": 1.1448149166003194,
+      "delta_pca_minus_ae": -0.17397471558639188,
+      "V_shape": [
+        4096,
+        128
+      ],
+      "ns_prep": "e1_umi",
+      "ns_weights": "pca_uncentered_e1_umi|P_e1_umi",
+      "pass_leq_1_per_user": true
+    },
+    "D_PCA": {
+      "cell": "D_PCA",
+      "paired_ae_cell": "D",
+      "train_env": "e4_raymobtime",
+      "train_fit": "e1_umi",
+      "beam_fit": "e1_umi",
+      "scale_fit": "e1_umi",
+      "rank": 128,
+      "n_train": 1372,
+      "n_test": 321,
+      "eps_tr_mean": 0.5855167007358089,
+      "eps_tr_std": 0.2785767888890294,
+      "eps_tr_max": 0.9943002462387085,
+      "eps_tr_p95": 0.9803494811058044,
+      "eps_ant_mean": 0.8556224927352221,
+      "rho_mean": 0.22486563858445224,
+      "n_users_eps_tr_gt_1": 0,
+      "max_identity_residual": 1.1530821009131387e-07,
+      "trained_ae_eps_tr_mean": 0.9231129154516529,
+      "delta_pca_minus_ae": -0.337596214715844,
+      "V_shape": [
+        4096,
+        128
+      ],
+      "ns_prep": "e1_umi",
+      "ns_weights": "pca_uncentered_e4_raymobtime|P_e1_umi"
+    },
+    "E_PCA": {
+      "cell": "E_PCA",
+      "paired_ae_cell": "E",
+      "train_env": "e4_raymobtime",
+      "train_fit": "e4_raymobtime",
+      "beam_fit": "e4_raymobtime",
+      "scale_fit": "e4_raymobtime",
+      "rank": 128,
+      "n_train": 1372,
+      "n_test": 321,
+      "eps_tr_mean": 0.5604003383908595,
+      "eps_tr_std": 0.2696933341557615,
+      "eps_tr_max": 0.9897887706756592,
+      "eps_tr_p95": 0.9460767507553101,
+      "eps_ant_mean": 0.8556636673036466,
+      "rho_mean": 0.21811241932905415,
+      "n_users_eps_tr_gt_1": 0,
+      "max_identity_residual": 5.5663961440188814e-08,
+      "trained_ae_eps_tr_mean": 0.13699990286835617,
+      "delta_pca_minus_ae": 0.4234004355225033,
+      "V_shape": [
+        4096,
+        128
+      ],
+      "ns_prep": "e4_raymobtime",
+      "ns_weights": "pca_uncentered_e4_raymobtime|P_e4_raymobtime"
+    }
+  },
+  "decision_rules": [
+    "A_PCA \u2264 1 per user but trained A > 1 \u2192 training created the zero-shot failure; Phase 2 finds the cause (new headline)."
+  ]
+}

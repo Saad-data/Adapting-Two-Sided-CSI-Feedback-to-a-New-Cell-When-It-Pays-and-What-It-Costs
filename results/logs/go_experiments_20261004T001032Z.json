@@ -1,0 +1,1504 @@
+{
+  "eval_type": "go_experiments",
+  "created_at": "2026-10-04T00:10:23.757356+00:00",
+  "metric_lock": "docs/phase3_metric_lock.md",
+  "primary_metric": "antenna_nmse",
+  "population": {
+    "env": "e4_raymobtime",
+    "subset": "test",
+    "n_full": 321,
+    "n_included": 92,
+    "inclusion_log10_H2": -10.0,
+    "included_user_ids": [
+      304,
+      313,
+      319,
+      321,
+      333,
+      334,
+      335,
+      340,
+      341,
+      353,
+      445,
+      446,
+      455,
+      459,
+      460,
+      461,
+      462,
+      463,
+      473,
+      474,
+      475,
+      477,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      606,
+      607,
+      611,
+      616,
+      617,
+      623,
+      624,
+      630,
+      631,
+      633,
+      634,
+      635,
+      637,
+      638,
+      639,
+      643,
+      644,
+      645,
+      646,
+      856,
+      857,
+      859,
+      885,
+      1172,
+      1186,
+      1187,
+      1188,
+      1189,
+      1190,
+      1191,
+      1192,
+      1193,
+      1194,
+      1196,
+      1197,
+      1198,
+      1199,
+      1207,
+      1213,
+      1214,
+      1215,
+      1821,
+      1822,
+      1823,
+      1824,
+      1825,
+      1830,
+      1853,
+      1854,
+      1855,
+      1856,
+      1857,
+      1858,
+      1859
+    ]
+  },
+  "results": {
+    "frontier": [
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708017238370985,
+        "transform_nmse": 0.9634805405917375,
+        "weighted_transform_nmse": 0.9530282386916075,
+        "sync_bits": 32,
+        "s_fit": 0.699054547822471
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.6997208494482581,
+        "transform_nmse": 0.4109675893711898,
+        "weighted_transform_nmse": 0.5169359350239334,
+        "sync_bits": 33708608
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9708017238370985,
+        "transform_nmse": 0.9634805405917375,
+        "weighted_transform_nmse": 0.9530282386916075,
+        "sync_bits": 32,
+        "s_fit": 0.699054547822471
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.7002907062854271,
+        "transform_nmse": 0.41376360662220774,
+        "weighted_transform_nmse": 0.5178526704457286,
+        "sync_bits": 33708608
+      },
+      {
+        "k": 1372,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708017238370985,
+        "transform_nmse": 0.9634805405917375,
+        "weighted_transform_nmse": 0.9530282386916075,
+        "sync_bits": 32,
+        "s_fit": 0.699054547822471
+      },
+      {
+        "k": 1372,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.7061877358540929,
+        "transform_nmse": 0.41595768032129854,
+        "weighted_transform_nmse": 0.5273393266558396,
+        "sync_bits": 33708608
+      },
+      {
+        "k": 1372,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9708017238370985,
+        "transform_nmse": 0.9634805405917375,
+        "weighted_transform_nmse": 0.9530282386916075,
+        "sync_bits": 32,
+        "s_fit": 0.699054547822471
+      },
+      {
+        "k": 1372,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.7058473858072855,
+        "transform_nmse": 0.41713853086263913,
+        "weighted_transform_nmse": 0.5267917946845574,
+        "sync_bits": 33708608
+      },
+      {
+        "k": 1372,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708017238370985,
+        "transform_nmse": 0.9634805405917375,
+        "weighted_transform_nmse": 0.9530282386916075,
+        "sync_bits": 32,
+        "s_fit": 0.699054547822471
+      },
+      {
+        "k": 1372,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.698224877946105,
+        "transform_nmse": 0.41079273572920455,
+        "weighted_transform_nmse": 0.5145293452246337,
+        "sync_bits": 33708608
+      }
+    ],
+    "frontier_aggregate": {
+      "S0|k=1372": {
+        "arm": "S0",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708017238370985,
+        "antenna_nmse_std": 0.0,
+        "transform_nmse_mean": 0.9634805405917375,
+        "weighted_transform_nmse_mean": 0.9530282386916074,
+        "sync_bits_mean": 32.0
+      },
+      "W|k=1372": {
+        "arm": "W",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.7020543110682337,
+        "antenna_nmse_std": 0.0033073409087991394,
+        "transform_nmse_mean": 0.413724028581308,
+        "weighted_transform_nmse_mean": 0.5206898144069385,
+        "sync_bits_mean": 33708608.0
+      }
+    },
+    "frontier_salvaged": [
+      {
+        "k": 8,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.9763,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 100,
+        "arm": "U",
+        "antenna_nmse": 0.9713,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 100,
+        "arm": "G",
+        "antenna_nmse": 1.0137,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9707,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.9724,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 101,
+        "arm": "U",
+        "antenna_nmse": 0.9712,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 101,
+        "arm": "G",
+        "antenna_nmse": 1.0116,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.9723,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 102,
+        "arm": "U",
+        "antenna_nmse": 0.9712,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 102,
+        "arm": "G",
+        "antenna_nmse": 1.0009,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9707,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.9779,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 103,
+        "arm": "U",
+        "antenna_nmse": 0.9712,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 103,
+        "arm": "G",
+        "antenna_nmse": 0.9985,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.982,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 104,
+        "arm": "U",
+        "antenna_nmse": 0.9713,
+        "source": "terminal"
+      },
+      {
+        "k": 8,
+        "subset_seed": 104,
+        "arm": "G",
+        "antenna_nmse": 0.9974,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.9754,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 100,
+        "arm": "U",
+        "antenna_nmse": 0.9712,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 100,
+        "arm": "G",
+        "antenna_nmse": 1.0083,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.9764,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 101,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 101,
+        "arm": "G",
+        "antenna_nmse": 1.0129,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.9775,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 102,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 102,
+        "arm": "G",
+        "antenna_nmse": 1.0251,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.9675,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 103,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 103,
+        "arm": "G",
+        "antenna_nmse": 1.0095,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.9567,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 104,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 32,
+        "subset_seed": 104,
+        "arm": "G",
+        "antenna_nmse": 0.97,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.9569,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 100,
+        "arm": "U",
+        "antenna_nmse": 0.9713,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 100,
+        "arm": "G",
+        "antenna_nmse": 1.0309,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.9583,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 101,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 101,
+        "arm": "G",
+        "antenna_nmse": 1.0227,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.8558,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 102,
+        "arm": "U",
+        "antenna_nmse": 0.9712,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 102,
+        "arm": "G",
+        "antenna_nmse": 0.9781,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.9097,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 103,
+        "arm": "U",
+        "antenna_nmse": 0.9713,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 103,
+        "arm": "G",
+        "antenna_nmse": 1.0173,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.9233,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 104,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 128,
+        "subset_seed": 104,
+        "arm": "G",
+        "antenna_nmse": 1.0202,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.7796,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 100,
+        "arm": "U",
+        "antenna_nmse": 0.9715,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 100,
+        "arm": "G",
+        "antenna_nmse": 1.0547,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.7704,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 101,
+        "arm": "U",
+        "antenna_nmse": 0.9714,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 101,
+        "arm": "G",
+        "antenna_nmse": 1.0424,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.7454,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 102,
+        "arm": "U",
+        "antenna_nmse": 0.9711,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 102,
+        "arm": "G",
+        "antenna_nmse": 1.0228,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.7558,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 103,
+        "arm": "U",
+        "antenna_nmse": 0.9714,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 103,
+        "arm": "G",
+        "antenna_nmse": 1.0222,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.8032,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 104,
+        "arm": "U",
+        "antenna_nmse": 0.9714,
+        "source": "terminal"
+      },
+      {
+        "k": 512,
+        "subset_seed": 104,
+        "arm": "G",
+        "antenna_nmse": 1.0878,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "W",
+        "antenna_nmse": 0.6997,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "U",
+        "antenna_nmse": 0.9715,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "G",
+        "antenna_nmse": 0.9773,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "W",
+        "antenna_nmse": 0.7003,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "U",
+        "antenna_nmse": 0.9713,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "G",
+        "antenna_nmse": 0.9812,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 102,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 102,
+        "arm": "W",
+        "antenna_nmse": 0.7062,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 103,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 103,
+        "arm": "W",
+        "antenna_nmse": 0.7058,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 104,
+        "arm": "S0",
+        "antenna_nmse": 0.9708,
+        "source": "terminal"
+      },
+      {
+        "k": 1372,
+        "subset_seed": 104,
+        "arm": "W",
+        "antenna_nmse": 0.6982,
+        "source": "terminal"
+      }
+    ],
+    "frontier_salvaged_aggregate": {
+      "G|k=8": {
+        "arm": "G",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 1.00442,
+        "antenna_nmse_std": 0.00684672184333499
+      },
+      "G|k=32": {
+        "arm": "G",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 1.0051599999999998,
+        "antenna_nmse_std": 0.01856034482438296
+      },
+      "G|k=128": {
+        "arm": "G",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 1.0138399999999999,
+        "antenna_nmse_std": 0.01843535733312484
+      },
+      "G|k=512": {
+        "arm": "G",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 1.0459800000000001,
+        "antenna_nmse_std": 0.024251053585360005
+      },
+      "G|k=1372": {
+        "arm": "G",
+        "k": 1372,
+        "n": 2,
+        "antenna_nmse_mean": 0.97925,
+        "antenna_nmse_std": 0.0019500000000000073
+      },
+      "S0|k=8": {
+        "arm": "S0",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.97076,
+        "antenna_nmse_std": 4.898979485565817e-05
+      },
+      "S0|k=32": {
+        "arm": "S0",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=128": {
+        "arm": "S0",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=512": {
+        "arm": "S0",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=1372": {
+        "arm": "S0",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "U|k=8": {
+        "arm": "U",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.9712400000000001,
+        "antenna_nmse_std": 4.8989794855712555e-05
+      },
+      "U|k=32": {
+        "arm": "U",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.97112,
+        "antenna_nmse_std": 3.999999999999559e-05
+      },
+      "U|k=128": {
+        "arm": "U",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9712,
+        "antenna_nmse_std": 8.94427191000314e-05
+      },
+      "U|k=512": {
+        "arm": "U",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.97136,
+        "antenna_nmse_std": 0.000135646599662533
+      },
+      "U|k=1372": {
+        "arm": "U",
+        "k": 1372,
+        "n": 2,
+        "antenna_nmse_mean": 0.9714,
+        "antenna_nmse_std": 9.999999999998899e-05
+      },
+      "W|k=8": {
+        "arm": "W",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.97618,
+        "antenna_nmse_std": 0.003638351274959553
+      },
+      "W|k=32": {
+        "arm": "W",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.9706999999999999,
+        "antenna_nmse_std": 0.007836580887096123
+      },
+      "W|k=128": {
+        "arm": "W",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9208000000000001,
+        "antenna_nmse_std": 0.03758701903583204
+      },
+      "W|k=512": {
+        "arm": "W",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.7708799999999999,
+        "antenna_nmse_std": 0.019987436053681334
+      },
+      "W|k=1372": {
+        "arm": "W",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.70204,
+        "antenna_nmse_std": 0.0033073252032420368
+      }
+    },
+    "frontier_primary_antenna": {
+      "G|k=8": {
+        "arm": "G",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 1.00442,
+        "antenna_nmse_std": 0.00684672184333499
+      },
+      "G|k=32": {
+        "arm": "G",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 1.0051599999999998,
+        "antenna_nmse_std": 0.01856034482438296
+      },
+      "G|k=128": {
+        "arm": "G",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 1.0138399999999999,
+        "antenna_nmse_std": 0.01843535733312484
+      },
+      "G|k=512": {
+        "arm": "G",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 1.0459800000000001,
+        "antenna_nmse_std": 0.024251053585360005
+      },
+      "G|k=1372": {
+        "arm": "G",
+        "k": 1372,
+        "n": 2,
+        "antenna_nmse_mean": 0.97925,
+        "antenna_nmse_std": 0.0019500000000000073
+      },
+      "S0|k=8": {
+        "arm": "S0",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.97076,
+        "antenna_nmse_std": 4.898979485565817e-05
+      },
+      "S0|k=32": {
+        "arm": "S0",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=128": {
+        "arm": "S0",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=512": {
+        "arm": "S0",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "S0|k=1372": {
+        "arm": "S0",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.9708,
+        "antenna_nmse_std": 0.0
+      },
+      "U|k=8": {
+        "arm": "U",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.9712400000000001,
+        "antenna_nmse_std": 4.8989794855712555e-05
+      },
+      "U|k=32": {
+        "arm": "U",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.97112,
+        "antenna_nmse_std": 3.999999999999559e-05
+      },
+      "U|k=128": {
+        "arm": "U",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9712,
+        "antenna_nmse_std": 8.94427191000314e-05
+      },
+      "U|k=512": {
+        "arm": "U",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.97136,
+        "antenna_nmse_std": 0.000135646599662533
+      },
+      "U|k=1372": {
+        "arm": "U",
+        "k": 1372,
+        "n": 2,
+        "antenna_nmse_mean": 0.9714,
+        "antenna_nmse_std": 9.999999999998899e-05
+      },
+      "W|k=8": {
+        "arm": "W",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.97618,
+        "antenna_nmse_std": 0.003638351274959553
+      },
+      "W|k=32": {
+        "arm": "W",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.9706999999999999,
+        "antenna_nmse_std": 0.007836580887096123
+      },
+      "W|k=128": {
+        "arm": "W",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9208000000000001,
+        "antenna_nmse_std": 0.03758701903583204
+      },
+      "W|k=512": {
+        "arm": "W",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.7708799999999999,
+        "antenna_nmse_std": 0.019987436053681334
+      },
+      "W|k=1372": {
+        "arm": "W",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.70204,
+        "antenna_nmse_std": 0.0033073252032420368
+      }
+    },
+    "k0_and_scratch_anchors": {
+      "A_zeroshot|k=0": null,
+      "uncentered_pca|k=0": null,
+      "centered_bias_zero|k=0": null,
+      "normalized_pca|k=0": null,
+      "M|k=0": null,
+      "D_scratch": null
+    },
+    "uncentered_k0": {
+      "uncentered_pca": {
+        "k": 0,
+        "arm": "uncentered_pca",
+        "antenna_nmse": 0.9704777389561458,
+        "transform_nmse": 0.9613959089569424,
+        "weighted_transform_nmse": 0.9525070485253643,
+        "sync_bits": 0
+      },
+      "centered_bias_zero": {
+        "k": 0,
+        "arm": "centered_bias_zero",
+        "antenna_nmse": 0.9705870516780554,
+        "transform_nmse": 0.9615202954281932,
+        "weighted_transform_nmse": 0.9526828869274245,
+        "sync_bits": 0
+      }
+    },
+    "normalized_pca": {
+      "k": 0,
+      "arm": "normalized_pca",
+      "antenna_nmse": 0.9675086406093072,
+      "transform_nmse": 0.9576578120822492,
+      "weighted_transform_nmse": 0.9477305966846457,
+      "sync_bits": 0
+    },
+    "M": [
+      {
+        "k": 0,
+        "subset_seed": null,
+        "arm": "M",
+        "antenna_nmse": 0.9708812891676686,
+        "transform_nmse": 0.9678136991417926,
+        "weighted_transform_nmse": 0.9531562330002726,
+        "sync_bits": 0
+      },
+      {
+        "k": 8,
+        "subset_seed": 100,
+        "arm": "M",
+        "antenna_nmse": 0.9860039422271349,
+        "transform_nmse": 1.2681335670792537,
+        "weighted_transform_nmse": 0.9774843053331067,
+        "sync_bits": 131072
+      },
+      {
+        "k": 8,
+        "subset_seed": 101,
+        "arm": "M",
+        "antenna_nmse": 0.9730361287282274,
+        "transform_nmse": 1.0485879616892857,
+        "weighted_transform_nmse": 0.9566227616513829,
+        "sync_bits": 131072
+      },
+      {
+        "k": 8,
+        "subset_seed": 102,
+        "arm": "M",
+        "antenna_nmse": 1.008542399419899,
+        "transform_nmse": 1.834232135311417,
+        "weighted_transform_nmse": 1.0137423045839835,
+        "sync_bits": 131072
+      },
+      {
+        "k": 8,
+        "subset_seed": 103,
+        "arm": "M",
+        "antenna_nmse": 0.9708385921324926,
+        "transform_nmse": 0.9666116341300632,
+        "weighted_transform_nmse": 0.9530875590984613,
+        "sync_bits": 131072
+      },
+      {
+        "k": 8,
+        "subset_seed": 104,
+        "arm": "M",
+        "antenna_nmse": 0.9860259316623987,
+        "transform_nmse": 1.3303253585877626,
+        "weighted_transform_nmse": 0.9775196781423723,
+        "sync_bits": 131072
+      },
+      {
+        "k": 32,
+        "subset_seed": 100,
+        "arm": "M",
+        "antenna_nmse": 0.9736558793445723,
+        "transform_nmse": 1.0289876422156459,
+        "weighted_transform_nmse": 0.9576197844984969,
+        "sync_bits": 131072
+      },
+      {
+        "k": 32,
+        "subset_seed": 101,
+        "arm": "M",
+        "antenna_nmse": 0.9763255317274464,
+        "transform_nmse": 1.1246471379114233,
+        "weighted_transform_nmse": 0.961914479208171,
+        "sync_bits": 131072
+      },
+      {
+        "k": 32,
+        "subset_seed": 102,
+        "arm": "M",
+        "antenna_nmse": 0.9793127019365022,
+        "transform_nmse": 1.150532272198926,
+        "weighted_transform_nmse": 0.9667199987032309,
+        "sync_bits": 131072
+      },
+      {
+        "k": 32,
+        "subset_seed": 103,
+        "arm": "M",
+        "antenna_nmse": 0.9758947799012312,
+        "transform_nmse": 1.0733575237833934,
+        "weighted_transform_nmse": 0.9612215293104724,
+        "sync_bits": 131072
+      },
+      {
+        "k": 32,
+        "subset_seed": 104,
+        "arm": "M",
+        "antenna_nmse": 0.9756765302003316,
+        "transform_nmse": 1.0869536555331687,
+        "weighted_transform_nmse": 0.9608704402838003,
+        "sync_bits": 131072
+      },
+      {
+        "k": 128,
+        "subset_seed": 100,
+        "arm": "M",
+        "antenna_nmse": 0.9716656970046703,
+        "transform_nmse": 0.9847882428894872,
+        "weighted_transform_nmse": 0.9544181240399815,
+        "sync_bits": 131072
+      },
+      {
+        "k": 128,
+        "subset_seed": 101,
+        "arm": "M",
+        "antenna_nmse": 0.9720848092828859,
+        "transform_nmse": 0.9836023268492325,
+        "weighted_transform_nmse": 0.9550923521926182,
+        "sync_bits": 131072
+      },
+      {
+        "k": 128,
+        "subset_seed": 102,
+        "arm": "M",
+        "antenna_nmse": 0.9732169950846155,
+        "transform_nmse": 1.020237196398818,
+        "weighted_transform_nmse": 0.9569137218767082,
+        "sync_bits": 131072
+      },
+      {
+        "k": 128,
+        "subset_seed": 103,
+        "arm": "M",
+        "antenna_nmse": 0.9721515757991679,
+        "transform_nmse": 0.9952054969642473,
+        "weighted_transform_nmse": 0.9551997725203454,
+        "sync_bits": 131072
+      },
+      {
+        "k": 128,
+        "subset_seed": 104,
+        "arm": "M",
+        "antenna_nmse": 0.9719030422125109,
+        "transform_nmse": 0.998593323904535,
+        "weighted_transform_nmse": 0.9547999473707965,
+        "sync_bits": 131072
+      },
+      {
+        "k": 512,
+        "subset_seed": 100,
+        "arm": "M",
+        "antenna_nmse": 0.9707147193705287,
+        "transform_nmse": 0.9711828439132028,
+        "weighted_transform_nmse": 0.9528882837623898,
+        "sync_bits": 131072
+      },
+      {
+        "k": 512,
+        "subset_seed": 101,
+        "arm": "M",
+        "antenna_nmse": 0.9707497941213667,
+        "transform_nmse": 0.9716062124656595,
+        "weighted_transform_nmse": 0.9529447012417414,
+        "sync_bits": 131072
+      },
+      {
+        "k": 512,
+        "subset_seed": 102,
+        "arm": "M",
+        "antenna_nmse": 0.9709667245359439,
+        "transform_nmse": 0.9727969493554987,
+        "weighted_transform_nmse": 0.9532936802422444,
+        "sync_bits": 131072
+      },
+      {
+        "k": 512,
+        "subset_seed": 103,
+        "arm": "M",
+        "antenna_nmse": 0.9710765750116918,
+        "transform_nmse": 0.9720684976681419,
+        "weighted_transform_nmse": 0.9534704098676314,
+        "sync_bits": 131072
+      },
+      {
+        "k": 512,
+        "subset_seed": 104,
+        "arm": "M",
+        "antenna_nmse": 0.9710567589787745,
+        "transform_nmse": 0.9726096262102542,
+        "weighted_transform_nmse": 0.9534385270333747,
+        "sync_bits": 131072
+      },
+      {
+        "k": 1372,
+        "subset_seed": 100,
+        "arm": "M",
+        "antenna_nmse": 0.97062185053706,
+        "transform_nmse": 0.9655762295360151,
+        "weighted_transform_nmse": 0.9527388670314167,
+        "sync_bits": 131072
+      },
+      {
+        "k": 1372,
+        "subset_seed": 101,
+        "arm": "M",
+        "antenna_nmse": 0.97062185053706,
+        "transform_nmse": 0.9655762295360151,
+        "weighted_transform_nmse": 0.9527388670314167,
+        "sync_bits": 131072
+      },
+      {
+        "k": 1372,
+        "subset_seed": 102,
+        "arm": "M",
+        "antenna_nmse": 0.97062185053706,
+        "transform_nmse": 0.9655762295360151,
+        "weighted_transform_nmse": 0.9527388670314167,
+        "sync_bits": 131072
+      },
+      {
+        "k": 1372,
+        "subset_seed": 103,
+        "arm": "M",
+        "antenna_nmse": 0.97062185053706,
+        "transform_nmse": 0.9655762295360151,
+        "weighted_transform_nmse": 0.9527388670314167,
+        "sync_bits": 131072
+      },
+      {
+        "k": 1372,
+        "subset_seed": 104,
+        "arm": "M",
+        "antenna_nmse": 0.97062185053706,
+        "transform_nmse": 0.9655762295360151,
+        "weighted_transform_nmse": 0.9527388670314167,
+        "sync_bits": 131072
+      }
+    ],
+    "M_aggregate": {
+      "M|k=0": {
+        "arm": "M",
+        "k": 0,
+        "n": 1,
+        "antenna_nmse_mean": 0.9708812891676686,
+        "antenna_nmse_std": 0.0,
+        "transform_nmse_mean": 0.9678136991417926,
+        "weighted_transform_nmse_mean": 0.9531562330002726,
+        "sync_bits_mean": 0.0
+      },
+      "M|k=8": {
+        "arm": "M",
+        "k": 8,
+        "n": 5,
+        "antenna_nmse_mean": 0.9848893988340306,
+        "antenna_nmse_std": 0.01341583789202355,
+        "transform_nmse_mean": 1.2895781313595565,
+        "weighted_transform_nmse_mean": 0.9756913217618614,
+        "sync_bits_mean": 131072.0
+      },
+      "M|k=32": {
+        "arm": "M",
+        "k": 32,
+        "n": 5,
+        "antenna_nmse_mean": 0.9761730846220168,
+        "antenna_nmse_std": 0.0018188336494287484,
+        "transform_nmse_mean": 1.0928956463285113,
+        "weighted_transform_nmse_mean": 0.9616692464008343,
+        "sync_bits_mean": 131072.0
+      },
+      "M|k=128": {
+        "arm": "M",
+        "k": 128,
+        "n": 5,
+        "antenna_nmse_mean": 0.9722044238767701,
+        "antenna_nmse_std": 0.0005335650984852376,
+        "transform_nmse_mean": 0.996485317401264,
+        "weighted_transform_nmse_mean": 0.9552847836000901,
+        "sync_bits_mean": 131072.0
+      },
+      "M|k=512": {
+        "arm": "M",
+        "k": 512,
+        "n": 5,
+        "antenna_nmse_mean": 0.9709129144036611,
+        "antenna_nmse_std": 0.0001524867760830255,
+        "transform_nmse_mean": 0.9720528259225514,
+        "weighted_transform_nmse_mean": 0.9532071204294763,
+        "sync_bits_mean": 131072.0
+      },
+      "M|k=1372": {
+        "arm": "M",
+        "k": 1372,
+        "n": 5,
+        "antenna_nmse_mean": 0.9706218505370601,
+        "antenna_nmse_std": 1.1102230246251565e-16,
+        "transform_nmse_mean": 0.9655762295360152,
+        "weighted_transform_nmse_mean": 0.9527388670314167,
+        "sync_bits_mean": 131072.0
+      }
+    }
+  }
+}

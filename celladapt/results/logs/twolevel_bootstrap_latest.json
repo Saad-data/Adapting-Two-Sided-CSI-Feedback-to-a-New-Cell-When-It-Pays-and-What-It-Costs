@@ -1,0 +1,548 @@
+{
+  "eval_type": "twolevel_bootstrap",
+  "created_at": "2026-10-15T16:14:53",
+  "env": "e4_raymobtime",
+  "b_c": 8,
+  "B": 2000,
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "rows": [
+    {
+      "k": 8,
+      "method": "completion_qfull",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 8,
+          "ant": 0.5197906231071074
+        },
+        {
+          "subset_seed": 101,
+          "q": 8,
+          "ant": 0.5400075460095266
+        },
+        {
+          "subset_seed": 102,
+          "q": 8,
+          "ant": 0.5281036238009335
+        },
+        {
+          "subset_seed": 103,
+          "q": 8,
+          "ant": 0.5312438417629742
+        },
+        {
+          "subset_seed": 104,
+          "q": 8,
+          "ant": 0.5447467909591226
+        }
+      ],
+      "single_level": {
+        "mean": -0.026977267413536964,
+        "lo": -0.03299114275145786,
+        "hi": -0.020828208256893115,
+        "width": 0.012162934494564747,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.026977267413536964,
+        "lo": -0.03867775077411651,
+        "hi": -0.015974140707785862,
+        "width": 0.02270361006633065,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.8666227361888872
+    },
+    {
+      "k": 8,
+      "method": "completion_qval",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 8,
+          "ant": 0.5197906231071074
+        },
+        {
+          "subset_seed": 101,
+          "q": 8,
+          "ant": 0.5400075460095266
+        },
+        {
+          "subset_seed": 102,
+          "q": 4,
+          "ant": 0.5391392617086191
+        },
+        {
+          "subset_seed": 103,
+          "q": 8,
+          "ant": 0.5312438417629742
+        },
+        {
+          "subset_seed": 104,
+          "q": 4,
+          "ant": 0.5430850486855587
+        }
+      ],
+      "single_level": {
+        "mean": -0.02485656696669293,
+        "lo": -0.03067417368543667,
+        "hi": -0.01896360776871334,
+        "width": 0.011710565916723332,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.02485656696669293,
+        "lo": -0.03565449810658626,
+        "hi": -0.01516473039044716,
+        "width": 0.0204897677161391,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.7496821128753977
+    },
+    {
+      "k": 16,
+      "method": "completion_qfull",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 16,
+          "ant": 0.5037535005835785
+        },
+        {
+          "subset_seed": 101,
+          "q": 16,
+          "ant": 0.5137753487773119
+        },
+        {
+          "subset_seed": 102,
+          "q": 16,
+          "ant": 0.4919801720738915
+        },
+        {
+          "subset_seed": 103,
+          "q": 16,
+          "ant": 0.5149963472741332
+        },
+        {
+          "subset_seed": 104,
+          "q": 16,
+          "ant": 0.4838728960858033
+        }
+      ],
+      "single_level": {
+        "mean": -0.05697083655642941,
+        "lo": -0.0703460073265456,
+        "hi": -0.04388004949627882,
+        "width": 0.026465957830266777,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.05697083655642941,
+        "lo": -0.07474540454752078,
+        "hi": -0.0407233003659237,
+        "width": 0.03402210418159708,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2855043599702636
+    },
+    {
+      "k": 16,
+      "method": "completion_qval",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 16,
+          "ant": 0.5037535005835785
+        },
+        {
+          "subset_seed": 101,
+          "q": 16,
+          "ant": 0.5137753487773119
+        },
+        {
+          "subset_seed": 102,
+          "q": 16,
+          "ant": 0.4919801720738915
+        },
+        {
+          "subset_seed": 103,
+          "q": 16,
+          "ant": 0.5149963472741332
+        },
+        {
+          "subset_seed": 104,
+          "q": 16,
+          "ant": 0.4838728960858033
+        }
+      ],
+      "single_level": {
+        "mean": -0.05697083655642941,
+        "lo": -0.0703460073265456,
+        "hi": -0.04388004949627882,
+        "width": 0.026465957830266777,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.05697083655642941,
+        "lo": -0.07474540454752078,
+        "hi": -0.0407233003659237,
+        "width": 0.03402210418159708,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2855043599702636
+    },
+    {
+      "k": 32,
+      "method": "completion_qfull",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 32,
+          "ant": 0.4813329489067307
+        },
+        {
+          "subset_seed": 101,
+          "q": 32,
+          "ant": 0.4703572909271065
+        },
+        {
+          "subset_seed": 102,
+          "q": 32,
+          "ant": 0.45841624943594717
+        },
+        {
+          "subset_seed": 103,
+          "q": 32,
+          "ant": 0.4388869188697895
+        },
+        {
+          "subset_seed": 104,
+          "q": 32,
+          "ant": 0.4634653242681222
+        }
+      ],
+      "single_level": {
+        "mean": -0.09798678409059242,
+        "lo": -0.11678345918499282,
+        "hi": -0.07894210401167628,
+        "width": 0.037841355173316535,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.09798678409059242,
+        "lo": -0.12296231568494591,
+        "hi": -0.07454536719273251,
+        "width": 0.048416948492213396,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2794718442418294
+    },
+    {
+      "k": 32,
+      "method": "completion_qval",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 32,
+          "ant": 0.4813329489067307
+        },
+        {
+          "subset_seed": 101,
+          "q": 32,
+          "ant": 0.4703572909271065
+        },
+        {
+          "subset_seed": 102,
+          "q": 32,
+          "ant": 0.45841624943594717
+        },
+        {
+          "subset_seed": 103,
+          "q": 32,
+          "ant": 0.4388869188697895
+        },
+        {
+          "subset_seed": 104,
+          "q": 32,
+          "ant": 0.4634653242681222
+        }
+      ],
+      "single_level": {
+        "mean": -0.09798678409059242,
+        "lo": -0.11678345918499282,
+        "hi": -0.07894210401167628,
+        "width": 0.037841355173316535,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.09798678409059242,
+        "lo": -0.12296231568494591,
+        "hi": -0.07454536719273251,
+        "width": 0.048416948492213396,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2794718442418294
+    },
+    {
+      "k": 64,
+      "method": "completion_qfull",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 64,
+          "ant": 0.4042065025943961
+        },
+        {
+          "subset_seed": 101,
+          "q": 64,
+          "ant": 0.409739697283367
+        },
+        {
+          "subset_seed": 102,
+          "q": 64,
+          "ant": 0.3791274363049962
+        },
+        {
+          "subset_seed": 103,
+          "q": 64,
+          "ant": 0.39650168998251906
+        },
+        {
+          "subset_seed": 104,
+          "q": 64,
+          "ant": 0.4038406838907032
+        }
+      ],
+      "single_level": {
+        "mean": -0.15874659310337436,
+        "lo": -0.18311101932949964,
+        "hi": -0.13555112045711398,
+        "width": 0.04755989887238565,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.15874659310337436,
+        "lo": -0.18777866096723766,
+        "hi": -0.1305342285365508,
+        "width": 0.05724443243068686,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2036281360540122
+    },
+    {
+      "k": 64,
+      "method": "completion_qval",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 64,
+          "ant": 0.4042065025943961
+        },
+        {
+          "subset_seed": 101,
+          "q": 64,
+          "ant": 0.409739697283367
+        },
+        {
+          "subset_seed": 102,
+          "q": 64,
+          "ant": 0.3791274363049962
+        },
+        {
+          "subset_seed": 103,
+          "q": 64,
+          "ant": 0.39650168998251906
+        },
+        {
+          "subset_seed": 104,
+          "q": 64,
+          "ant": 0.4038406838907032
+        }
+      ],
+      "single_level": {
+        "mean": -0.15874659310337436,
+        "lo": -0.18311101932949964,
+        "hi": -0.13555112045711398,
+        "width": 0.04755989887238565,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.15874659310337436,
+        "lo": -0.18777866096723766,
+        "hi": -0.1305342285365508,
+        "width": 0.05724443243068686,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2036281360540122
+    },
+    {
+      "k": 128,
+      "method": "completion_qfull",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 128,
+          "ant": 0.35214346833071236
+        },
+        {
+          "subset_seed": 101,
+          "q": 128,
+          "ant": 0.3151467517798314
+        },
+        {
+          "subset_seed": 102,
+          "q": 128,
+          "ant": 0.3232314039281027
+        },
+        {
+          "subset_seed": 103,
+          "q": 128,
+          "ant": 0.3154868816574244
+        },
+        {
+          "subset_seed": 104,
+          "q": 128,
+          "ant": 0.29311403024087324
+        }
+      ],
+      "single_level": {
+        "mean": -0.2456178848051661,
+        "lo": -0.2804528634052368,
+        "hi": -0.2097691911516366,
+        "width": 0.07068367225360017,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.24561788480516614,
+        "lo": -0.28866273224887506,
+        "hi": -0.20351360582847475,
+        "width": 0.08514912642040032,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2046505749574064
+    },
+    {
+      "k": 128,
+      "method": "completion_qval",
+      "b_c": 8,
+      "A_ant": 0.5587216606452039,
+      "seed_meta": [
+        {
+          "subset_seed": 100,
+          "q": 128,
+          "ant": 0.35214346833071236
+        },
+        {
+          "subset_seed": 101,
+          "q": 128,
+          "ant": 0.3151467517798314
+        },
+        {
+          "subset_seed": 102,
+          "q": 128,
+          "ant": 0.3232314039281027
+        },
+        {
+          "subset_seed": 103,
+          "q": 128,
+          "ant": 0.3154868816574244
+        },
+        {
+          "subset_seed": 104,
+          "q": 128,
+          "ant": 0.29311403024087324
+        }
+      ],
+      "single_level": {
+        "mean": -0.2456178848051661,
+        "lo": -0.2804528634052368,
+        "hi": -0.2097691911516366,
+        "width": 0.07068367225360017,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "single_episode_on_seed_avg"
+      },
+      "two_level": {
+        "mean": -0.24561788480516614,
+        "lo": -0.28866273224887506,
+        "hi": -0.20351360582847475,
+        "width": 0.08514912642040032,
+        "excludes_zero": true,
+        "weighting": "episode_weighted",
+        "level": "two_level_collection_x_episode",
+        "n_collections": 5
+      },
+      "width_ratio_two_over_single": 1.2046505749574064
+    }
+  ],
+  "secs": 13.1,
+  "note": "\u0394 = method \u2212 A (antenna NMSE); negative means method better. width_ratio = two_level.width / single_level.width."
+}

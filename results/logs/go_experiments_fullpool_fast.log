@@ -1,0 +1,22 @@
+Population: 1007/3982 included (log10‖H‖²≥-13.0); included train=2115; k_grid=[0, 8, 32, 128, 256, 2027] (k_max after 2-ep holdout=2027)
+
+=== Uncentered E1 codec (k=0 zero-cost fix) ===
+  uncentered_pca: ant=0.5587 tr=0.5369 w_tr=0.5342
+  centered_bias_zero: ant=0.5588 tr=0.5370 w_tr=0.5343
+
+=== Normalized PCA (row L2-norm then SVD) ===
+  norm_pca: ant=0.5656 tr=0.5439
+
+=== Arm M: mean-only (refit μ, keep P_E1) ===
+  M k=0: ant=0.5590 tr=0.5372
+  M k=8: ant=0.6266±0.0191
+  M k=32: ant=0.5756±0.0027
+  M k=128: ant=0.5627±0.0005
+  M k=256: ant=0.5607±0.0003
+  M k=2027: ant=0.5589±0.0000
+
+wrote results/logs/go_experiments_latest.json
+
+Frontier aggregate (primary = antenna NMSE):
+  S0|k=1372: ant=0.9708±0.0000  tr=0.9635  bits~32
+  W|k=1372: ant=0.7021±0.0033  tr=0.4137  bits~33708608

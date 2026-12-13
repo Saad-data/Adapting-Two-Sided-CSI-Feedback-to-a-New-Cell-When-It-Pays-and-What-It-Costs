@@ -1,0 +1,7 @@
+export AE source recon: n_test=1007 D=4096 ckpts=5 device=cpu
+  AE_e42 (nmse_aligned_r128_seed42.pt): mean eps_tr=0.53746
+  AE_e43 (nmse_aligned_r128_seed43.pt): mean eps_tr=0.53671
+  AE_e44 (nmse_aligned_r128_seed44.pt): mean eps_tr=0.53661
+  AE_e45 (nmse_aligned_r128_seed45.pt): mean eps_tr=0.53757
+  AE_e46 (nmse_aligned_r128_seed46.pt): mean eps_tr=0.53711
+wrote /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/ae_source_recon.npz at 2026-10-16T14:51:15

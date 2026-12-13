@@ -1,0 +1,7 @@
+{
+  "fit_env": "e2_uma",
+  "num_train_users": 350,
+  "num_users_total": 500,
+  "seed_split": 42,
+  "raw_h_sha256": "6962795b6405d25caa122fd342754b52ba4a63564fbf0fa446ced41b0e442e9c"
+}

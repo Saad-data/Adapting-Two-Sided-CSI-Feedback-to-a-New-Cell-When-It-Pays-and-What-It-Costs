@@ -1,0 +1,4 @@
+=== CsiNet seed 42 ===
+  test=0.5133  PCA=0.5016  gain=-0.10 dB  gate=FAIL
+wrote results/logs/phase5_csinet_gate_latest.json  passed=False
+CsiNet gate FAILED — increase capacity/train longer before Phase 5 transfer use

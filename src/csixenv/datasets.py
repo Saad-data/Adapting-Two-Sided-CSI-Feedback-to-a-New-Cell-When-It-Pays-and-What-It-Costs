@@ -67,7 +67,12 @@ class CSIDataset:
 
 
 class FewShotDataset(CSIDataset):
-    """Deterministic *k*-shot subset of the frozen adaptation pool."""
+    """Legacy IID *k*-shot from the frozen adaptation pool.
+
+    Seeds only reshuffle optimizer noise when the same k users are reused
+    across seeds — do **not** use this for Phase 3 paper numbers. Prefer
+    ``EpisodeBlockedSubsetDataset`` (guide ``draw_subset``).
+    """
 
     def __init__(
         self,
@@ -87,6 +92,46 @@ class FewShotDataset(CSIDataset):
         self.indices = sorted(int(i) for i in chosen)
         self.k = k
         self.seed = seed
+        self.mode = "iid_adaptation"
+
+
+class EpisodeBlockedSubsetDataset(CSIDataset):
+    """Phase 3 episode-blocked k-user subset (independent subset seeds).
+
+    Draws from the frozen ``train`` split (34 E4 episodes), holding out
+    ``n_holdout_episodes`` train episodes for adaptation validation.
+    """
+
+    def __init__(
+        self,
+        root: str | Path,
+        env_id: str,
+        k: int,
+        subset_seed: int,
+        *,
+        fit_id: str = DEFAULT_FIT_ID,
+        pool_subset: SubsetName | str = "train",
+        n_holdout_episodes: int = 2,
+        holdout_seed: int = 0,
+    ):
+        from csixenv.splits import draw_episode_blocked_subset
+
+        super().__init__(root, env_id, subset=pool_subset, fit_id=fit_id)
+        pos = np.load(self.root / "data/raw" / env_id / "positions.npy", mmap_mode="r")
+        # Full-env episode vector so indices into H align.
+        episode_ids = np.asarray(pos[:, 0], dtype=np.int64)
+        pool = self.indices
+        pool_eps = sorted({int(episode_ids[u]) for u in pool})
+        rng = np.random.default_rng(holdout_seed)
+        holdout = set(int(e) for e in rng.choice(pool_eps, size=min(n_holdout_episodes, len(pool_eps)), replace=False))
+        self.indices = draw_episode_blocked_subset(
+            pool, episode_ids, k, subset_seed, holdout_episodes=holdout
+        )
+        self.k = k
+        self.seed = subset_seed
+        self.subset_seed = subset_seed
+        self.holdout_episodes = sorted(holdout)
+        self.mode = "episode_blocked_train"
 
 
 def loader(
@@ -97,11 +142,16 @@ def loader(
     fit_id: str = DEFAULT_FIT_ID,
     few_shot_k: int | None = None,
     few_shot_seed: int | None = None,
+    episode_blocked: bool = False,
 ):
-    """Factory: standard subset or few-shot adaptation subset."""
+    """Factory: standard subset or few-shot / episode-blocked adaptation subset."""
     if few_shot_k is not None:
         if few_shot_seed is None:
             raise ValueError("few_shot_seed required when few_shot_k is set")
+        if episode_blocked:
+            return EpisodeBlockedSubsetDataset(
+                root, env_id, k=few_shot_k, subset_seed=few_shot_seed, fit_id=fit_id
+            )
         return FewShotDataset(root, env_id, k=few_shot_k, seed=few_shot_seed, fit_id=fit_id)
     return CSIDataset(root, env_id, subset=subset, fit_id=fit_id)
 

@@ -1,0 +1,18 @@
+{
+  "env_id": "e4_raymobtime",
+  "simulator": "raymobtime",
+  "scenario": "s007 Rosslyn V2I, 2.8 GHz FR1",
+  "carrier_hz": "2.8e9",
+  "num_users": 2000,
+  "nt": 64,
+  "nsc": 256,
+  "gen_seed": 1000,
+  "seed_split": 42,
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "valid_users_before_subsample": 12728,
+  "episodes": 50
+}

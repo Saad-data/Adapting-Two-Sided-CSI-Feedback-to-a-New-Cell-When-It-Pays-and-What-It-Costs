@@ -69,7 +69,7 @@ def main() -> None:
     print("\nPaper sentences (fill-in):")
     s = blk_sum["splits"]
     print(
-        f"  Among the 2000 subsampled users spanning {len(uniq)} episodes, "
+        f"  Among the {n} users spanning {len(uniq)} episodes, "
         f"episode-blocked assignment places "
         f"{s['train']['n_episodes']} episodes ({s['train']['n_users']} users) in train, "
         f"{s['val']['n_episodes']} ({s['val']['n_users']}) in val, and "

@@ -1,0 +1,254 @@
+{
+  "train_env": "e1_umi",
+  "manifest_commit_note": "fit on E1 train only; zero-shot elsewhere",
+  "by_r": {
+    "32": {
+      "r": 32,
+      "envs": {
+        "e1_umi": {
+          "val": {
+            "env_id": "e1_umi",
+            "subset": "val",
+            "num_users": 300,
+            "r": 32,
+            "nmse_mean": 0.7366051077842712
+          },
+          "test": {
+            "env_id": "e1_umi",
+            "subset": "test",
+            "num_users": 300,
+            "r": 32,
+            "nmse_mean": 0.7569153308868408
+          }
+        },
+        "e2_uma": {
+          "test": {
+            "env_id": "e2_uma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 32,
+            "nmse_mean": 0.8094931244850159
+          }
+        },
+        "e3_rma": {
+          "test": {
+            "env_id": "e3_rma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 32,
+            "nmse_mean": 0.6043519377708435
+          }
+        },
+        "e4_deepmimo": {
+          "test": {
+            "env_id": "e4_deepmimo",
+            "subset": "test",
+            "num_users": 64,
+            "r": 32,
+            "nmse_mean": 0.8291581869125366
+          }
+        },
+        "e4_raymobtime": {
+          "test": {
+            "env_id": "e4_raymobtime",
+            "subset": "test",
+            "num_users": 400,
+            "r": 32,
+            "nmse_mean": 1.1789599657058716
+          }
+        }
+      }
+    },
+    "64": {
+      "r": 64,
+      "envs": {
+        "e1_umi": {
+          "val": {
+            "env_id": "e1_umi",
+            "subset": "val",
+            "num_users": 300,
+            "r": 64,
+            "nmse_mean": 0.6210089921951294
+          },
+          "test": {
+            "env_id": "e1_umi",
+            "subset": "test",
+            "num_users": 300,
+            "r": 64,
+            "nmse_mean": 0.6480057239532471
+          }
+        },
+        "e2_uma": {
+          "test": {
+            "env_id": "e2_uma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 64,
+            "nmse_mean": 0.7227963209152222
+          }
+        },
+        "e3_rma": {
+          "test": {
+            "env_id": "e3_rma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 64,
+            "nmse_mean": 0.48768576979637146
+          }
+        },
+        "e4_deepmimo": {
+          "test": {
+            "env_id": "e4_deepmimo",
+            "subset": "test",
+            "num_users": 64,
+            "r": 64,
+            "nmse_mean": 0.765770673751831
+          }
+        },
+        "e4_raymobtime": {
+          "test": {
+            "env_id": "e4_raymobtime",
+            "subset": "test",
+            "num_users": 400,
+            "r": 64,
+            "nmse_mean": 1.1385254859924316
+          }
+        }
+      }
+    },
+    "128": {
+      "r": 128,
+      "envs": {
+        "e1_umi": {
+          "val": {
+            "env_id": "e1_umi",
+            "subset": "val",
+            "num_users": 300,
+            "r": 128,
+            "nmse_mean": 0.46919235587120056
+          },
+          "test": {
+            "env_id": "e1_umi",
+            "subset": "test",
+            "num_users": 300,
+            "r": 128,
+            "nmse_mean": 0.5015542507171631
+          }
+        },
+        "e2_uma": {
+          "test": {
+            "env_id": "e2_uma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 128,
+            "nmse_mean": 0.6089885234832764
+          }
+        },
+        "e3_rma": {
+          "test": {
+            "env_id": "e3_rma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 128,
+            "nmse_mean": 0.382050484418869
+          }
+        },
+        "e4_deepmimo": {
+          "test": {
+            "env_id": "e4_deepmimo",
+            "subset": "test",
+            "num_users": 64,
+            "r": 128,
+            "nmse_mean": 0.7250461578369141
+          }
+        },
+        "e4_raymobtime": {
+          "test": {
+            "env_id": "e4_raymobtime",
+            "subset": "test",
+            "num_users": 400,
+            "r": 128,
+            "nmse_mean": 1.0985124111175537
+          }
+        }
+      }
+    },
+    "256": {
+      "r": 256,
+      "envs": {
+        "e1_umi": {
+          "val": {
+            "env_id": "e1_umi",
+            "subset": "val",
+            "num_users": 300,
+            "r": 256,
+            "nmse_mean": 0.30516210198402405
+          },
+          "test": {
+            "env_id": "e1_umi",
+            "subset": "test",
+            "num_users": 300,
+            "r": 256,
+            "nmse_mean": 0.3326396048069
+          }
+        },
+        "e2_uma": {
+          "test": {
+            "env_id": "e2_uma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 256,
+            "nmse_mean": 0.4610176086425781
+          }
+        },
+        "e3_rma": {
+          "test": {
+            "env_id": "e3_rma",
+            "subset": "test",
+            "num_users": 400,
+            "r": 256,
+            "nmse_mean": 0.2739414870738983
+          }
+        },
+        "e4_deepmimo": {
+          "test": {
+            "env_id": "e4_deepmimo",
+            "subset": "test",
+            "num_users": 64,
+            "r": 256,
+            "nmse_mean": 0.6407782435417175
+          }
+        },
+        "e4_raymobtime": {
+          "test": {
+            "env_id": "e4_raymobtime",
+            "subset": "test",
+            "num_users": 400,
+            "r": 256,
+            "nmse_mean": 0.986106276512146
+          }
+        }
+      }
+    }
+  },
+  "pca_artifacts": {
+    "32": {
+      "path": "data/processed/_fitted/pca_r32.npz",
+      "sha256": "0a987114d9348380a5be1f75105bf4acf151a35420de2c31ccec0bb4ceb9193d"
+    },
+    "64": {
+      "path": "data/processed/_fitted/pca_r64.npz",
+      "sha256": "62a83c4ccf6269ecc91183525e41a3e2bb63de97bba48f1801219d7f7b302287"
+    },
+    "128": {
+      "path": "data/processed/_fitted/pca_r128.npz",
+      "sha256": "2c645f007ff13e1f718724582545bee7d2edeb391f91b9212fccc27429dca2db"
+    },
+    "256": {
+      "path": "data/processed/_fitted/pca_r256.npz",
+      "sha256": "b3d4e2aa4b102dccbac094349922c739e24f88511e30e0b4663cd889d6b01d74"
+    }
+  },
+  "manifest_sha256": "e524da6b8398705d52d516844f0b543e0597346c7665923a3856b46002ced628",
+  "timestamp": "2026-07-05T22:25:59.777287+00:00"
+}

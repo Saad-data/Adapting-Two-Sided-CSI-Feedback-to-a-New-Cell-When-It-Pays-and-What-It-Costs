@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-07-05T15:52:34.150615+00:00",
+  "mode": "few-shot",
+  "environments": [
+    "e2_uma"
+  ],
+  "train_manifest_sha256": "2026-07-05T15:41:44.354407+00:00",
+  "manifest_file_sha256": "15222742f92a5180a0ccc4b88640189e322d734774c27f7d1c14d62adbc77587",
+  "shots": [
+    3
+  ],
+  "checkpoints": [
+    {
+      "checkpoint": "nmse_seed42.pt",
+      "loss": "nmse",
+      "seed": 42,
+      "checkpoint_manifest_sha256": "15222742f92a5180a0ccc4b88640189e322d734774c27f7d1c14d62adbc77587",
+      "environments": {
+        "e2_uma": {
+          "few_shot_3": {
+            "nmse_mean": 0.9997328941235661,
+            "nmse_std": 0.001701808960398043,
+            "num_users": 64,
+            "zf_se_rec": 0.02378815976302945,
+            "zf_se_loss_pct": 95.53753180628344,
+            "mrt_se_rec": 0.022751130716104875,
+            "mrt_se_loss_pct": 94.45356781790743
+          }
+        }
+      }
+    }
+  ],
+  "by_loss_env": {
+    "nmse": {
+      "e2_uma/few_shot_3": {
+        "nmse_mean": {
+          "mean": 0.9997328941235661,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_rec": {
+          "mean": 0.02378815976302945,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_loss_pct": {
+          "mean": 95.53753180628344,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_rec": {
+          "mean": 0.022751130716104875,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_loss_pct": {
+          "mean": 94.45356781790743,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    }
+  },
+  "latex_table": "\\begin{tabular}{llrrrr}\n\\toprule\nLoss & Env/mode & NMSE $\\downarrow$ & ZF SE & ZF loss (\\%) & MRT loss (\\%) \\\\\n\\midrule\nnmse & e2_uma/few_shot_3 & 0.9997$\\pm$0.0000 & 0.024 & 95.54 & 94.45 \\\\\n\\bottomrule\n\\end{tabular}"
+}

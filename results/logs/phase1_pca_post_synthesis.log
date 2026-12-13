@@ -1,0 +1,14 @@
+=== A_PCA: fit V on e1_umi/train under e1_umi ===
+  train tensor (1400, 2, 32, 64)
+  eps_tr=0.481054  max=0.983626  n>1=0  ae(A)=1.1448149166003194  Δ(PCA-AE)=-0.6637610085030026
+=== D_PCA: fit V on e4_raymobtime/train under e1_umi ===
+  train tensor (1372, 2, 32, 64)
+  eps_tr=0.247617  max=0.949856  n>1=0  ae(D)=0.9231129154516529  Δ(PCA-AE)=-0.675496128359824
+=== E_PCA: fit V on e4_raymobtime/train under e4_raymobtime ===
+  train tensor (1372, 2, 32, 64)
+  eps_tr=0.228236  max=0.966584  n>1=0  ae(E)=0.13699990286835617  Δ(PCA-AE)=0.0912362163194464
+
+wrote results/logs/phase1_pca_cells_latest.json
+Decision rules:
+  • A_PCA ≤ 1 per user but trained A > 1 → training created the zero-shot failure; Phase 2 finds the cause (new headline).
+  • D_PCA near E but trained D high → scratch training diverged; drop 'initialization-sensitive' claim unless 1.5/2.1 support it.

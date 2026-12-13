@@ -1,0 +1,92 @@
+=== Identity floors ===
+=== e4_raymobtime beams=e1_umi ===
+  floor=0.2256 [0.1867,0.2644]  n=321
+=== e4_raymobtime beams=e4_raymobtime ===
+  floor=0.2323 [0.1918,0.2690]  n=321
+=== e2_uma beams=e1_umi ===
+  floor=0.2131 [0.1720,0.2586]  n=75
+=== e2_uma beams=e2_uma ===
+  floor=0.2133 [0.1731,0.2562]  n=75
+=== e3_rma beams=e1_umi ===
+  floor=0.0177 [0.0104,0.0268]  n=75
+=== e3_rma beams=e3_rma ===
+  floor=0.0181 [0.0110,0.0271]  n=75
+wrote results/logs/identity_antenna_floors_latest.json
+=== Paired F-A, F-C ===
+{
+  "eval_type": "paired_bootstrap",
+  "created_at": "2026-07-18T07:57:40.927463+00:00",
+  "env": "e4_raymobtime",
+  "cell_a": "F",
+  "cell_b": "A",
+  "log_a": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "log_b": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "num_test_users": 321,
+  "point_estimate_mean_a_minus_b": -0.12584799056483947,
+  "bootstrap_95ci": {
+    "lo": -0.17938454444608032,
+    "hi": -0.08113014365229082,
+    "n_boot": 2000,
+    "unit": "episode",
+    "n_units": 8,
+    "block_ids": [
+      7,
+      8,
+      11,
+      14,
+      15,
+      20,
+      28,
+      45
+    ]
+  }
+}
+wrote results/logs/paired_bootstrap_F_minus_A_r128.json
+{
+  "eval_type": "paired_bootstrap",
+  "created_at": "2026-07-18T07:57:42.172131+00:00",
+  "env": "e4_raymobtime",
+  "cell_a": "F",
+  "cell_b": "C",
+  "log_a": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "log_b": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "num_test_users": 321,
+  "point_estimate_mean_a_minus_b": -0.02774254655540917,
+  "bootstrap_95ci": {
+    "lo": -0.033817895289623374,
+    "hi": -0.02186777420021202,
+    "n_boot": 2000,
+    "unit": "episode",
+    "n_units": 8,
+    "block_ids": [
+      7,
+      8,
+      11,
+      14,
+      15,
+      20,
+      28,
+      45
+    ]
+  }
+}
+wrote results/logs/paired_bootstrap_F_minus_C_r128.json
+=== E2/E3 matched regret ===
+
+=== r=32 ===
+  e2_uma: zs=0.8303±0.0002  matched=0.8716±0.0007  regret=-0.0413
+  e3_rma: zs=0.6315±0.0002  matched=0.4946±0.0001  regret=+0.1369
+
+=== r=64 ===
+  e2_uma: zs=0.7407±0.0002  matched=0.8042±0.0004  regret=-0.0634
+  e3_rma: zs=0.5061±0.0004  matched=0.3164±0.0004  regret=+0.1897
+
+=== r=128 ===
+  e2_uma: zs=0.6270±0.0002  matched=0.7138±0.0007  regret=-0.0867
+  e3_rma: zs=0.3960±0.0002  matched=0.1949±0.0001  regret=+0.2010
+
+=== r=256 ===
+  e2_uma: zs=0.4868±0.0002  matched=0.5905±0.0005  regret=-0.1037
+  e3_rma: zs=0.2903±0.0002  matched=0.0977±0.0000  regret=+0.1927
+
+wrote results/logs/e2e3_matched_regret_latest.json

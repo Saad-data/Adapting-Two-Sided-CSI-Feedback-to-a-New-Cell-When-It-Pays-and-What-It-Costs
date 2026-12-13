@@ -1,0 +1,60 @@
+{
+  "eval_type": "phase4_e2_learning_curves",
+  "created_at": "2026-10-03T23:16:20.771696+00:00",
+  "available_train_sizes": {
+    "e1": 1400,
+    "e2": 350
+  },
+  "n_grid_run": [
+    175,
+    350
+  ],
+  "n_grid_blocked": [
+    700,
+    1350
+  ],
+  "blocker": "E2 train pool has only 350 users (E1 train 1400). Guide n=700/1350 requires regenerating ~1000 E2 users with Sionna and re-freezing the E2 manifest before those points can be run.",
+  "curve": {
+    "E1_fit": {
+      "175": {
+        "mean": 0.8428235054016113,
+        "std": 0.008727853245070742,
+        "per_subset_seed": [
+          0.8317746520042419,
+          0.8531129360198975,
+          0.8435829281806946
+        ]
+      },
+      "350": {
+        "mean": 0.7209070324897766,
+        "std": 0.006522900151898715,
+        "per_subset_seed": [
+          0.7300642728805542,
+          0.7172933220863342,
+          0.7153635025024414
+        ]
+      }
+    },
+    "E2_fit": {
+      "175": {
+        "mean": 0.8131518761316935,
+        "std": 0.010671861252115781,
+        "per_subset_seed": [
+          0.826954185962677,
+          0.8115379810333252,
+          0.8009634613990784
+        ]
+      },
+      "350": {
+        "mean": 0.7159527738889059,
+        "std": 0.0013181557056573942,
+        "per_subset_seed": [
+          0.7173338532447815,
+          0.7163465619087219,
+          0.7141779065132141
+        ]
+      }
+    }
+  },
+  "interpretation": "If the E2-fit line falls below E1-fit as n grows, negative regret was a sample-size effect. If E1-fit stays below at every n, transfer advantage is real."
+}

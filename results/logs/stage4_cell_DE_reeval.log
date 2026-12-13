@@ -1,0 +1,194 @@
+=== Full factorial A-E post-retrain 2026-07-18T00:55:24Z ===
+
+============================================================
+E4 v2 factorial  r=32  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell A: zero-shot  beams=e1_umi  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.2349  std=0.0018  n=5
+
+=== Cell B: beam-only-clean  beams=e4_raymobtime  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.2731  std=0.0021  n=5
+
+=== Cell C: target-preproc+source-weights  beams=e4_raymobtime  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0745  std=0.0006  n=5
+
+=== Cell D: weight-only  beams=e1_umi  scale=e1_umi  weights=e4_raymobtime ===
+  NMSE mean=0.9901  std=0.0019  n=5
+
+=== Cell E: full-oracle  beams=e4_raymobtime  scale=e4_raymobtime  weights=e4_raymobtime ===
+  NMSE mean=0.3436  std=0.0004  n=5
+
+wrote results/logs/e4_v2_factorial_transfer_r32_20260718T005536Z.json
+updated results/logs/e4_v2_factorial_transfer_r32_latest.json
+
+--- Factorial summary (r=32, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.2349  +0.0000     0.0%
+B    beam-only-clean                    1.2731  +0.0382    -4.3%
+C    target-preproc+source-weights      1.0745  -0.1604    18.0%
+D    weight-only                        0.9901  -0.2448    27.5%
+E    full-oracle                        0.3436  -0.8913   100.0%
+
+Total gap A→E: 0.8913
+
+============================================================
+E4 v2 factorial  r=64  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell A: zero-shot  beams=e1_umi  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.1929  std=0.0011  n=5
+
+=== Cell B: beam-only-clean  beams=e4_raymobtime  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.2295  std=0.0013  n=5
+
+=== Cell C: target-preproc+source-weights  beams=e4_raymobtime  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0608  std=0.0004  n=5
+
+=== Cell D: weight-only  beams=e1_umi  scale=e1_umi  weights=e4_raymobtime ===
+  NMSE mean=0.9756  std=0.0049  n=5
+
+=== Cell E: full-oracle  beams=e4_raymobtime  scale=e4_raymobtime  weights=e4_raymobtime ===
+  NMSE mean=0.2369  std=0.0004  n=5
+
+wrote results/logs/e4_v2_factorial_transfer_r64_20260718T005548Z.json
+updated results/logs/e4_v2_factorial_transfer_r64_latest.json
+
+--- Factorial summary (r=64, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.1929  +0.0000     0.0%
+B    beam-only-clean                    1.2295  +0.0365    -3.8%
+C    target-preproc+source-weights      1.0608  -0.1321    13.8%
+D    weight-only                        0.9756  -0.2173    22.7%
+E    full-oracle                        0.2369  -0.9560   100.0%
+
+Total gap A→E: 0.9560
+
+============================================================
+E4 v2 factorial  r=128  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell A: zero-shot  beams=e1_umi  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.1448  std=0.0002  n=5
+
+=== Cell B: beam-only-clean  beams=e4_raymobtime  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.1915  std=0.0002  n=5
+
+=== Cell C: target-preproc+source-weights  beams=e4_raymobtime  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0467  std=0.0001  n=5
+
+=== Cell D: weight-only  beams=e1_umi  scale=e1_umi  weights=e4_raymobtime ===
+  NMSE mean=0.9231  std=0.0067  n=5
+
+=== Cell E: full-oracle  beams=e4_raymobtime  scale=e4_raymobtime  weights=e4_raymobtime ===
+  NMSE mean=0.1370  std=0.0007  n=5
+
+wrote results/logs/e4_v2_factorial_transfer_r128_20260718T005558Z.json
+updated results/logs/e4_v2_factorial_transfer_r128_latest.json
+
+--- Factorial summary (r=128, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.1448  +0.0000     0.0%
+B    beam-only-clean                    1.1915  +0.0467    -4.6%
+C    target-preproc+source-weights      1.0467  -0.0981     9.7%
+D    weight-only                        0.9231  -0.2217    22.0%
+E    full-oracle                        0.1370  -1.0078   100.0%
+
+Total gap A→E: 1.0078
+
+============================================================
+E4 v2 factorial  r=256  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell A: zero-shot  beams=e1_umi  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.0139  std=0.0006  n=5
+
+=== Cell B: beam-only-clean  beams=e4_raymobtime  scale=e1_umi  weights=e1_umi ===
+  NMSE mean=1.1038  std=0.0007  n=5
+
+=== Cell C: target-preproc+source-weights  beams=e4_raymobtime  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0110  std=0.0003  n=5
+
+=== Cell D: weight-only  beams=e1_umi  scale=e1_umi  weights=e4_raymobtime ===
+  NMSE mean=0.8337  std=0.0010  n=5
+
+=== Cell E: full-oracle  beams=e4_raymobtime  scale=e4_raymobtime  weights=e4_raymobtime ===
+  NMSE mean=0.0568  std=0.0001  n=5
+
+wrote results/logs/e4_v2_factorial_transfer_r256_20260718T005609Z.json
+updated results/logs/e4_v2_factorial_transfer_r256_latest.json
+
+--- Factorial summary (r=256, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.0139  +0.0000     0.0%
+B    beam-only-clean                    1.1038  +0.0899    -9.4%
+C    target-preproc+source-weights      1.0110  -0.0029     0.3%
+D    weight-only                        0.8337  -0.1802    18.8%
+E    full-oracle                        0.0568  -0.9571   100.0%
+
+Total gap A→E: 0.9571
+updated results/logs/e4_v2_factorial_transfer_multi_rank_latest.json
+=== Full oracle + linear ===
+[1/20] nmse_e4_raymobtime_r128_seed42.pt  test=0.1150  MSE-PCA ref=0.5806  linear=0.1172  rho_NMSE=0.9811
+[2/20] nmse_e4_raymobtime_r128_seed43.pt  test=0.1151  MSE-PCA ref=0.5806  linear=0.1172  rho_NMSE=0.9818
+[3/20] nmse_e4_raymobtime_r128_seed44.pt  test=0.1162  MSE-PCA ref=0.5806  linear=0.1172  rho_NMSE=0.9917
+[4/20] nmse_e4_raymobtime_r128_seed45.pt  test=0.1163  MSE-PCA ref=0.5806  linear=0.1172  rho_NMSE=0.9919
+[5/20] nmse_e4_raymobtime_r128_seed46.pt  test=0.1153  MSE-PCA ref=0.5806  linear=0.1172  rho_NMSE=0.9838
+[6/20] nmse_e4_raymobtime_r256_seed42.pt  test=0.0478  MSE-PCA ref=0.1614  linear=0.0505  rho_NMSE=0.9482
+[7/20] nmse_e4_raymobtime_r256_seed43.pt  test=0.0479  MSE-PCA ref=0.1614  linear=0.0505  rho_NMSE=0.9496
+[8/20] nmse_e4_raymobtime_r256_seed44.pt  test=0.0477  MSE-PCA ref=0.1614  linear=0.0505  rho_NMSE=0.9464
+[9/20] nmse_e4_raymobtime_r256_seed45.pt  test=0.0479  MSE-PCA ref=0.1614  linear=0.0505  rho_NMSE=0.9498
+[10/20] nmse_e4_raymobtime_r256_seed46.pt  test=0.0481  MSE-PCA ref=0.1614  linear=0.0505  rho_NMSE=0.9534
+[11/20] nmse_e4_raymobtime_r32_seed42.pt  test=0.2900  MSE-PCA ref=0.9412  linear=0.2920  rho_NMSE=0.9933
+[12/20] nmse_e4_raymobtime_r32_seed43.pt  test=0.2912  MSE-PCA ref=0.9412  linear=0.2920  rho_NMSE=0.9972
+[13/20] nmse_e4_raymobtime_r32_seed44.pt  test=0.2900  MSE-PCA ref=0.9412  linear=0.2920  rho_NMSE=0.9934
+[14/20] nmse_e4_raymobtime_r32_seed45.pt  test=0.2909  MSE-PCA ref=0.9412  linear=0.2920  rho_NMSE=0.9965
+[15/20] nmse_e4_raymobtime_r32_seed46.pt  test=0.2900  MSE-PCA ref=0.9412  linear=0.2920  rho_NMSE=0.9932
+[16/20] nmse_e4_raymobtime_r64_seed42.pt  test=0.1996  MSE-PCA ref=0.7813  linear=0.2013  rho_NMSE=0.9919
+[17/20] nmse_e4_raymobtime_r64_seed43.pt  test=0.1996  MSE-PCA ref=0.7813  linear=0.2013  rho_NMSE=0.9919
+[18/20] nmse_e4_raymobtime_r64_seed44.pt  test=0.1995  MSE-PCA ref=0.7813  linear=0.2013  rho_NMSE=0.9910
+[19/20] nmse_e4_raymobtime_r64_seed45.pt  test=0.2005  MSE-PCA ref=0.7813  linear=0.2013  rho_NMSE=0.9960
+[20/20] nmse_e4_raymobtime_r64_seed46.pt  test=0.1991  MSE-PCA ref=0.7813  linear=0.2013  rho_NMSE=0.9893
+
+wrote results/logs/e4_v2_full_oracle_20260718T005644Z.json
+
+user-power CV (E4 oracle transform): 1.650
+
+E4 oracle — ρ_NMSE = conv AE / linear-NMSE-AE  (does deep help?)
+MSE-PCA column is Frobenius-optimal PCA scored with NMSE (reference only)
+
+  r=32: conv=0.2904  linear=0.2920  rho_NMSE=0.9947  MSE-PCA ref=0.9412  rho_MSE_ref=0.3086
+  r=64: conv=0.1997  linear=0.2013  rho_NMSE=0.9920  MSE-PCA ref=0.7813  rho_MSE_ref=0.2556
+  r=128: conv=0.1156  linear=0.1172  rho_NMSE=0.9861  MSE-PCA ref=0.5806  rho_MSE_ref=0.1990
+  r=256: conv=0.0479  linear=0.0505  rho_NMSE=0.9495  MSE-PCA ref=0.1614  rho_MSE_ref=0.2967
+=== Paired A-E r128 ===
+{
+  "eval_type": "paired_bootstrap",
+  "created_at": "2026-07-18T00:56:46.341775+00:00",
+  "env": "e4_raymobtime",
+  "cell_a": "A",
+  "cell_b": "E",
+  "log_a": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "log_b": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "num_test_users": 321,
+  "point_estimate_mean_a_minus_b": 1.0078150137319632,
+  "bootstrap_95ci": {
+    "lo": 0.9133491482244821,
+    "hi": 1.1115622824445526,
+    "n_boot": 2000,
+    "unit": "episode",
+    "n_units": 8,
+    "block_ids": [
+      7,
+      8,
+      11,
+      14,
+      15,
+      20,
+      28,
+      45
+    ]
+  }
+}
+wrote results/logs/paired_bootstrap_A_minus_E_r128.json
+=== DE reeval done 2026-07-18T00:56:46Z ===

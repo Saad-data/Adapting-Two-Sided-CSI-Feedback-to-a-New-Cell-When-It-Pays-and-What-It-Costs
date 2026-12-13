@@ -1,0 +1,13 @@
+s_E1=1.335881  s_E4=1.399274
+‖(I−P)μ‖² = 1.319155e+00
+analytic uncentered (s→0): 0.481250
+analytic A (s=s_E1):       0.481625
+analytic F (s=s_E4):       0.481661
+centered-PCA A/F:          0.481625 / 0.481661
+measured A (gφ=0):         0.481381
+measured F (gφ=0):         0.481417
+measured A (trained):      0.481406
+measured F (trained):      0.481442
+|Δ|analytic↔PCA A/F=0.00e+00/5.55e-17  |Δ|A_g0=2.43e-04  |Δ|F_g0=2.44e-04  |Δ|A_tr=2.18e-04  |Δ|F_tr=2.19e-04  tol=0.001
+wrote results/figures/mean_offset_nmse_vs_s.png
+wrote results/logs/mean_offset_decomposition_latest.json  PASS

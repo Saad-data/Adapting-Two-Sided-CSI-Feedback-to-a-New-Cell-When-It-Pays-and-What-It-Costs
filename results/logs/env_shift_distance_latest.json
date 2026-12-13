@@ -1,0 +1,41 @@
+{
+  "experiment": "env_shift_distance",
+  "fit_id": "e1_umi",
+  "subset": "test",
+  "subsample_n": 200,
+  "seed": 0,
+  "results": [
+    {
+      "env": "e1_umi",
+      "fit_id": "e1_umi",
+      "subset": "test",
+      "beam_profile_l2_to_e1": 0.0,
+      "linear_mmd2_to_e1": 0.0,
+      "num_users_subsampled": 200
+    },
+    {
+      "env": "e2_uma",
+      "fit_id": "e1_umi",
+      "subset": "test",
+      "beam_profile_l2_to_e1": 490.04223740397714,
+      "linear_mmd2_to_e1": 76.38381141890954,
+      "num_users_subsampled": 200
+    },
+    {
+      "env": "e3_rma",
+      "fit_id": "e1_umi",
+      "subset": "test",
+      "beam_profile_l2_to_e1": 1371.7760067578495,
+      "linear_mmd2_to_e1": 76.73023260002205,
+      "num_users_subsampled": 200
+    },
+    {
+      "env": "e4_raymobtime",
+      "fit_id": "e1_umi",
+      "subset": "test",
+      "beam_profile_l2_to_e1": 1393.4858808694773,
+      "linear_mmd2_to_e1": 52.525751667305514,
+      "num_users_subsampled": 200
+    }
+  ]
+}

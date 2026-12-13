@@ -1,0 +1,423 @@
+{
+  "experiment": "aligned_sigma2_fullband",
+  "env": "e1_umi",
+  "sigma2": 0.015,
+  "group_size": 8,
+  "group_seed": 42,
+  "se_subset": "test",
+  "nmse_subset": "val",
+  "rs": [
+    32,
+    128
+  ],
+  "seeds_expected": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "missing_checkpoints": [],
+  "rows": [
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 42,
+      "val_transform_nmse": 0.7342583775520325,
+      "best_val_metric": 0.7342583775520325,
+      "best_epoch": 30,
+      "final_epoch": 60,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 92.43913447595158,
+      "mrt_loss_pct": 59.4864190129693,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 43,
+      "val_transform_nmse": 0.7345306396484375,
+      "best_val_metric": 0.7345306396484375,
+      "best_epoch": 19,
+      "final_epoch": 49,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 92.45228184045884,
+      "mrt_loss_pct": 59.38381903155312,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 44,
+      "val_transform_nmse": 0.7344656705856323,
+      "best_val_metric": 0.7344656705856323,
+      "best_epoch": 32,
+      "final_epoch": 62,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 92.44303999810322,
+      "mrt_loss_pct": 59.40170108343237,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 45,
+      "val_transform_nmse": 0.7344742059707642,
+      "best_val_metric": 0.7344742059707642,
+      "best_epoch": 28,
+      "final_epoch": 58,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 92.4617579531996,
+      "mrt_loss_pct": 59.48441189653076,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 32,
+      "seed": 46,
+      "val_transform_nmse": 0.7344662308692932,
+      "best_val_metric": 0.7344662308692932,
+      "best_epoch": 27,
+      "final_epoch": 57,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 92.42470204200175,
+      "mrt_loss_pct": 59.39250895075795,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 42,
+      "val_transform_nmse": 0.4652420341968536,
+      "best_val_metric": 0.4652420341968536,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.44792886052429,
+      "mrt_loss_pct": 45.04913039070571,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 43,
+      "val_transform_nmse": 0.4654862880706787,
+      "best_val_metric": 0.4654862880706787,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.46298352157596,
+      "mrt_loss_pct": 45.04270406946185,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 44,
+      "val_transform_nmse": 0.4653628349304199,
+      "best_val_metric": 0.4653628349304199,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.45957257519468,
+      "mrt_loss_pct": 45.0725418728061,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 45,
+      "val_transform_nmse": 0.46541130542755127,
+      "best_val_metric": 0.46541130542755127,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.46043609622876,
+      "mrt_loss_pct": 45.07412861451399,
+      "num_groups": 37
+    },
+    {
+      "loss": "nmse",
+      "r": 128,
+      "seed": 46,
+      "val_transform_nmse": 0.4657010018825531,
+      "best_val_metric": 0.4657010018825531,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.001,
+        "subcarrier_subsample": 16,
+        "fixed_full_band": false,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.47979134737045,
+      "mrt_loss_pct": 45.093931295180795,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 42,
+      "val_transform_nmse": 0.7593045949935913,
+      "best_val_metric": -0.31208052224404104,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 91.85888662095195,
+      "mrt_loss_pct": 59.20841101757206,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 43,
+      "val_transform_nmse": 0.75881929397583,
+      "best_val_metric": -0.3062618109020027,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 91.7380425260205,
+      "mrt_loss_pct": 58.914295657903395,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 44,
+      "val_transform_nmse": 0.7583943486213685,
+      "best_val_metric": -0.3045090364443289,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 91.74440754541818,
+      "mrt_loss_pct": 58.88678544620037,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 45,
+      "val_transform_nmse": 0.7585950255393982,
+      "best_val_metric": -0.301436545075597,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 91.7404897695319,
+      "mrt_loss_pct": 58.89671345714153,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 32,
+      "seed": 46,
+      "val_transform_nmse": 0.7590701699256897,
+      "best_val_metric": -0.2847274058573955,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 91.81889764320104,
+      "mrt_loss_pct": 59.18648819401573,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 42,
+      "val_transform_nmse": 0.4838684320449829,
+      "best_val_metric": -0.7297512244533848,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.02506207430794,
+      "mrt_loss_pct": 44.848442752995055,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 43,
+      "val_transform_nmse": 0.48402557373046873,
+      "best_val_metric": -0.738221563197471,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 86.98990253350445,
+      "mrt_loss_pct": 44.9185262398403,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 44,
+      "val_transform_nmse": 0.5087848544120789,
+      "best_val_metric": -0.7170629855748769,
+      "best_epoch": 2,
+      "final_epoch": 32,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 87.02913737068351,
+      "mrt_loss_pct": 45.07652593333756,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 45,
+      "val_transform_nmse": 0.483780837059021,
+      "best_val_metric": -0.7267709857708698,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 86.94778197978422,
+      "mrt_loss_pct": 44.837370139010496,
+      "num_groups": 37
+    },
+    {
+      "loss": "precoding",
+      "r": 128,
+      "seed": 46,
+      "val_transform_nmse": 0.48380369544029234,
+      "best_val_metric": -0.7141573058592307,
+      "best_epoch": 1,
+      "final_epoch": 31,
+      "aligned_training": {
+        "sigma2": 0.015,
+        "subcarrier_subsample": 256,
+        "fixed_full_band": true,
+        "alpha_nmse": 0.3,
+        "precoder": "zf",
+        "group_size": 8
+      },
+      "zf_loss_pct": 86.99721203841796,
+      "mrt_loss_pct": 44.795366578713256,
+      "num_groups": 37
+    }
+  ]
+}

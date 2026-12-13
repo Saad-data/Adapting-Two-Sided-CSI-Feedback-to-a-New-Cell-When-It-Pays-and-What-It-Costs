@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "csixenv"
 version = "0.1.0"
-description = "Cross-environment CSI compression with leakage-controlled evaluation"
+description = "Source-anchored subspace completion for two-sided CSI feedback (ICCII 2026)"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
@@ -24,4 +24,4 @@ sionna = ["sionna"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ["src", "."]

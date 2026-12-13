@@ -1,0 +1,59 @@
+frozen seed=42 k=8 fit=e1_umi nmse=1.1411 epochs=100
+refit seed=42 k=8 fit=e4_raymobtime_k8_seed42 nmse=1.0107 epochs=100
+frozen seed=42 k=32 fit=e1_umi nmse=0.8000 epochs=58
+refit seed=42 k=32 fit=e4_raymobtime_k32_seed42 nmse=0.7170 epochs=98
+frozen seed=42 k=128 fit=e1_umi nmse=0.3379 epochs=300
+refit seed=42 k=128 fit=e4_raymobtime_k128_seed42 nmse=0.3191 epochs=300
+frozen seed=42 k=512 fit=e1_umi nmse=0.1831 epochs=260
+refit seed=42 k=512 fit=e4_raymobtime_k512_seed42 nmse=0.1731 epochs=266
+frozen seed=42 k=1400 fit=e1_umi nmse=0.1453 epochs=239
+refit seed=42 k=1400 fit=e4_raymobtime_k1400_seed42 nmse=0.1390 epochs=282
+frozen seed=43 k=8 fit=e1_umi nmse=1.2820 epochs=100
+refit seed=43 k=8 fit=e4_raymobtime_k8_seed43 nmse=1.0891 epochs=100
+frozen seed=43 k=32 fit=e1_umi nmse=0.6440 epochs=160
+refit seed=43 k=32 fit=e4_raymobtime_k32_seed43 nmse=0.5864 epochs=209
+frozen seed=43 k=128 fit=e1_umi nmse=0.3182 epochs=300
+refit seed=43 k=128 fit=e4_raymobtime_k128_seed43 nmse=0.3029 epochs=300
+frozen seed=43 k=512 fit=e1_umi nmse=0.1893 epochs=192
+refit seed=43 k=512 fit=e4_raymobtime_k512_seed43 nmse=0.1830 epochs=208
+frozen seed=43 k=1400 fit=e1_umi nmse=0.1493 epochs=243
+refit seed=43 k=1400 fit=e4_raymobtime_k1400_seed43 nmse=0.1437 epochs=214
+frozen seed=44 k=8 fit=e1_umi nmse=1.2101 epochs=100
+refit seed=44 k=8 fit=e4_raymobtime_k8_seed44 nmse=1.0255 epochs=100
+frozen seed=44 k=32 fit=e1_umi nmse=0.6925 epochs=177
+refit seed=44 k=32 fit=e4_raymobtime_k32_seed44 nmse=0.6701 epochs=266
+frozen seed=44 k=128 fit=e1_umi nmse=0.2883 epochs=300
+refit seed=44 k=128 fit=e4_raymobtime_k128_seed44 nmse=0.2686 epochs=300
+frozen seed=44 k=512 fit=e1_umi nmse=0.1810 epochs=208
+refit seed=44 k=512 fit=e4_raymobtime_k512_seed44 nmse=0.1731 epochs=300
+frozen seed=44 k=1400 fit=e1_umi nmse=0.1444 epochs=191
+refit seed=44 k=1400 fit=e4_raymobtime_k1400_seed44 nmse=0.1396 epochs=244
+frozen seed=45 k=8 fit=e1_umi nmse=1.1647 epochs=100
+refit seed=45 k=8 fit=e4_raymobtime_k8_seed45 nmse=1.2385 epochs=100
+frozen seed=45 k=32 fit=e1_umi nmse=0.6695 epochs=181
+refit seed=45 k=32 fit=e4_raymobtime_k32_seed45 nmse=0.6580 epochs=154
+frozen seed=45 k=128 fit=e1_umi nmse=0.3032 epochs=300
+refit seed=45 k=128 fit=e4_raymobtime_k128_seed45 nmse=0.2942 epochs=300
+frozen seed=45 k=512 fit=e1_umi nmse=0.1926 epochs=196
+refit seed=45 k=512 fit=e4_raymobtime_k512_seed45 nmse=0.1745 epochs=167
+frozen seed=45 k=1400 fit=e1_umi nmse=0.1488 epochs=234
+refit seed=45 k=1400 fit=e4_raymobtime_k1400_seed45 nmse=0.1432 epochs=259
+frozen seed=46 k=8 fit=e1_umi nmse=1.1385 epochs=100
+refit seed=46 k=8 fit=e4_raymobtime_k8_seed46 nmse=0.9712 epochs=100
+frozen seed=46 k=32 fit=e1_umi nmse=0.8291 epochs=56
+refit seed=46 k=32 fit=e4_raymobtime_k32_seed46 nmse=0.7771 epochs=61
+frozen seed=46 k=128 fit=e1_umi nmse=0.3182 epochs=300
+refit seed=46 k=128 fit=e4_raymobtime_k128_seed46 nmse=0.3070 epochs=300
+frozen seed=46 k=512 fit=e1_umi nmse=0.1796 epochs=212
+refit seed=46 k=512 fit=e4_raymobtime_k512_seed46 nmse=0.1721 epochs=201
+frozen seed=46 k=1400 fit=e1_umi nmse=0.1496 epochs=240
+refit seed=46 k=1400 fit=e4_raymobtime_k1400_seed46 nmse=0.1434 epochs=300
+Traceback (most recent call last):
+  File "/Users/saad/Desktop/EIEAI-conference-paper/scripts/run_e4_fewshot_adaptation.py", line 319, in <module>
+    main()
+  File "/Users/saad/Desktop/EIEAI-conference-paper/scripts/run_e4_fewshot_adaptation.py", line 314, in main
+    print(f"wrote {out.relative_to(root)}")
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saad/miniforge3/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'results/logs/fewshot_adaptation_e4_latest.json' is not in the subpath of '/Users/saad/Desktop/EIEAI-conference-paper'

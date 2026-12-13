@@ -1,0 +1,14 @@
+loaded synthesis operator (4096, 32768) from /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/cache/synthesis_e4.npy
+G1  max|A A^T - I| = 3.40e-08
+G2  max per-user |eps_ant(recon) - eps_ant(identity)| = 1.71e-07  (mean A = 0.55872, logged 0.55872)
+rate: Nt=64 Nf=256 stride=4 Ku=1 groups/draw=1007
+W recon: 130 arrays
+k=8 completion NMSE 0.5328 SE 10dB=8.012 20dB=11.322 | A 7.831 11.138
+k=32 completion NMSE 0.4625 SE 10dB=8.221 20dB=11.533 | A 7.831 11.138
+k=128 completion NMSE 0.3198 SE 10dB=8.609 20dB=11.924 | A 7.831 11.138
+k=256 completion NMSE 0.2435 SE 10dB=8.812 20dB=12.130 | A 7.831 11.138
+k=1024 completion NMSE 0.1826 SE 10dB=8.934 20dB=12.252 | A 7.831 11.138
+k=2027 completion NMSE 0.1685 SE 10dB=8.953 20dB=12.272 | A 7.831 11.138
+ablation k=8: weakest 0.5328 random 0.5294 [0.5160,0.5560]
+ablation k=32: weakest 0.4625 random 0.4649 [0.4418,0.4910]
+wrote /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/review_rate_ku1_latest.json /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/tables/rate_ku1.md

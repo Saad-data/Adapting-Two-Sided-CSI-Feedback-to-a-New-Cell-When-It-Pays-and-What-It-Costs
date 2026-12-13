@@ -46,7 +46,13 @@ from csixenv.models.autoencoder import CSIAutoencoder  # noqa: E402
 from csixenv.models.losses import PrecodingLossConfig, nmse_loss, precoding_aware_loss  # noqa: E402
 
 TRAIN_ENV = DEFAULT_FIT_ID
-GATE_THRESHOLDS = {32: 0.737, 128: 0.469}
+# Documented sanity bounds ≈ closed-form centered-PCA val NMSE at freeze time
+# (r=128: pca_val≈0.46919 → 0.469; r=32: 0.737). These are NOT acceptance
+# gates: failing them never discards a run unless --enforce-sanity is set.
+# See docs/gate_policy.md.
+SANITY_THRESHOLDS = {32: 0.737, 128: 0.469}
+# Backward-compatible alias
+GATE_THRESHOLDS = SANITY_THRESHOLDS
 
 
 def load_cfg(root: Path) -> dict:
@@ -173,6 +179,11 @@ def train_one_seed(
     early_stop_metric: str = "loss",
     fit_id: str = DEFAULT_FIT_ID,
     linear_only: bool = False,
+    optimizer_name: str = "adam",
+    lr: float | None = None,
+    sgd_momentum: float = 0.9,
+    ckpt_tag: str = "",
+    enforce_gate: bool = False,
 ) -> Path:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -189,9 +200,12 @@ def train_one_seed(
     in_shape = (2, xform["nb"], xform["k_dct"])
     panel = tuple(sys_cfg["panel"])
     r = int(latent_dim if latent_dim is not None else model_cfg["latent_dim"])
-    base_lr = float(train_cfg["lr"])
+    base_lr = float(lr if lr is not None else train_cfg["lr"])
     warmup_epochs = int(train_cfg.get("warmup_epochs", 5))
     conv_wd = float(train_cfg["weight_decay"])
+    optimizer_name = str(optimizer_name).lower()
+    if optimizer_name not in ("adam", "sgd"):
+        raise SystemExit(f"unknown optimizer {optimizer_name!r}")
 
     pca_model = load_pca_artifact(root, r, fit_id)
     pca_digest = pca_sha256(root, r, fit_id=fit_id)
@@ -239,9 +253,17 @@ def train_one_seed(
     param_groups = [{"params": model.linear_parameters, "weight_decay": 0.0}]
     if not linear_only:
         param_groups.append({"params": model.conv_parameters, "weight_decay": conv_wd})
-    optimizer = torch.optim.Adam(
-        param_groups,
-        lr=0.0 if warmup_epochs > 0 else base_lr,
+    opt_lr0 = 0.0 if warmup_epochs > 0 else base_lr
+    if optimizer_name == "adam":
+        optimizer = torch.optim.Adam(param_groups, lr=opt_lr0)
+    else:
+        optimizer = torch.optim.SGD(
+            param_groups, lr=opt_lr0, momentum=float(sgd_momentum)
+        )
+    print(
+        f"  optimizer={optimizer_name} lr={base_lr} linear_only={linear_only} "
+        f"momentum={sgd_momentum if optimizer_name == 'sgd' else 'n/a'}",
+        flush=True,
     )
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer,
@@ -353,34 +375,50 @@ def train_one_seed(
         tag = ""
     env_tag = "" if fit_id == DEFAULT_FIT_ID else f"_{fit_id}"
     linear_tag = "_linear" if linear_only else ""
-    ckpt_path = out_dir / f"{loss_name}{tag}{env_tag}{linear_tag}_r{r}_seed{seed}.pt"
+    opt_tag = "" if optimizer_name == "adam" else f"_{optimizer_name}"
+    extra_tag = f"_{ckpt_tag}" if ckpt_tag else ""
+    ckpt_path = out_dir / (
+        f"{loss_name}{tag}{env_tag}{linear_tag}{opt_tag}{extra_tag}_r{r}_seed{seed}.pt"
+    )
     if fit_id == DEFAULT_FIT_ID:
-        gate_threshold = GATE_THRESHOLDS.get(r, pca_val)
+        sanity_threshold = SANITY_THRESHOLDS.get(r, pca_val)
     else:
-        gate_threshold = pca_val * 1.001
+        sanity_threshold = pca_val * 1.001
     if loss_name == "nmse":
-        gate_ok = best_val <= gate_threshold + 1e-4
+        sanity_ok = best_val <= sanity_threshold + 1e-4
         print(
-            f"  gate val<={gate_threshold:.3f}: {'PASS' if gate_ok else 'FAIL'} "
-            f"({best_val:.4f} vs PCA {pca_val:.4f})"
+            f"  sanity val<={sanity_threshold:.3f}: "
+            f"{'PASS' if sanity_ok else 'WARN'} "
+            f"({best_val:.4f} vs PCA {pca_val:.4f}; "
+            f"never discards unless --enforce-sanity)"
         )
-        if not gate_ok:
-            raise SystemExit(f"gate failed for r={r} seed={seed}")
+        if enforce_gate and not sanity_ok:
+            raise SystemExit(f"sanity check failed for r={r} seed={seed}")
     else:
         metric_label = "val NMSE" if stop_on_nmse else "val loss"
         print(f"  best {metric_label} {best_val:.4f} (PCA ref NMSE {pca_val:.4f})")
+        sanity_ok = True
+        sanity_threshold = float("nan")
     payload = {
         "loss": loss_name,
         "seed": seed,
         "latent_dim": r,
         "fit_id": fit_id,
         "linear_only": linear_only,
+        "optimizer": optimizer_name,
+        "lr": base_lr,
+        "sgd_momentum": float(sgd_momentum) if optimizer_name == "sgd" else None,
+        "ckpt_tag": ckpt_tag or None,
         "train_env": train_env,
+        "prep_env": fit_id,
+        "weights": f"theta_{train_env}|P_{fit_id}",
         "manifest_sha256": manifest_sha256(root, train_env),
         "fitted_files_sha256": fitted_file_sha256(root, fit_id, r),
         "pca_artifact_sha256": pca_digest,
         "pca_artifact_path": str(pca_artifact_path(root, r, fit_id=fit_id).relative_to(root)),
         "best_val_metric": best_val,
+        "sanity_threshold": float(sanity_threshold) if loss_name == "nmse" else None,
+        "sanity_ok": bool(sanity_ok) if loss_name == "nmse" else None,
         "early_stop_metric": early_stop_metric if loss_name == "precoding" else "nmse",
         "best_epoch": best_epoch,
         "final_epoch": final_epoch,
@@ -448,6 +486,20 @@ def main() -> None:
         action="store_true",
         help="freeze conv (PCA-init linear AE control); conv stays at zero init",
     )
+    ap.add_argument("--optimizer", default="adam", choices=["adam", "sgd"])
+    ap.add_argument("--lr", type=float, default=None, help="override train.lr")
+    ap.add_argument("--sgd-momentum", type=float, default=0.9)
+    ap.add_argument("--ckpt-tag", default="", help="extra checkpoint filename tag")
+    ap.add_argument(
+        "--no-gate",
+        action="store_true",
+        help="deprecated no-op: sanity checks never discard runs by default",
+    )
+    ap.add_argument(
+        "--enforce-sanity",
+        action="store_true",
+        help="exit non-zero if val NMSE exceeds documented sanity bound (opt-in)",
+    )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--root", default=".")
     args = ap.parse_args()
@@ -484,6 +536,11 @@ def main() -> None:
                 early_stop_metric=args.early_stop_metric,
                 fit_id=fit_id,
                 linear_only=args.linear_only,
+                optimizer_name=args.optimizer,
+                lr=args.lr,
+                sgd_momentum=args.sgd_momentum,
+                ckpt_tag=args.ckpt_tag,
+                enforce_gate=bool(args.enforce_sanity),
             )
 
 

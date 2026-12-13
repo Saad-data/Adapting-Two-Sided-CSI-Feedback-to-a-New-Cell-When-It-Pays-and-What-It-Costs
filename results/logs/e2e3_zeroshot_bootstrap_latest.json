@@ -1,0 +1,222 @@
+{
+  "eval_type": "e2e3_zeroshot_bootstrap",
+  "created_at": "2026-07-18T08:01:59.178143+00:00",
+  "by_rank": {
+    "32": {
+      "e2_uma": {
+        "zero_shot_mean": 0.8302879805564881,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.7961985968073209,
+          "hi": 0.8630145633280277,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.871619376818339,
+        "matched_bootstrap_95ci": {
+          "lo": 0.848119033606847,
+          "hi": 0.8940254688620567,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": -0.04133139626185099,
+        "regret_bootstrap_95ci": {
+          "lo": -0.05886063675284385,
+          "hi": -0.025775423836708063,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      },
+      "e3_rma": {
+        "zero_shot_mean": 0.6314579593340557,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.585640509901444,
+          "hi": 0.6761758817861477,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.49460467324654256,
+        "matched_bootstrap_95ci": {
+          "lo": 0.44010617939631147,
+          "hi": 0.5501038945709666,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": 0.13685328608751293,
+        "regret_bootstrap_95ci": {
+          "lo": 0.11027992925792927,
+          "hi": 0.1661861013750235,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      }
+    },
+    "64": {
+      "e2_uma": {
+        "zero_shot_mean": 0.7407236526807149,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.7003048035045465,
+          "hi": 0.7817172230700651,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.8041558527151743,
+        "matched_bootstrap_95ci": {
+          "lo": 0.7785667278170585,
+          "hi": 0.8298234538674355,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": -0.06343220003445944,
+        "regret_bootstrap_95ci": {
+          "lo": -0.08454664016962052,
+          "hi": -0.04284940543969474,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      },
+      "e3_rma": {
+        "zero_shot_mean": 0.506054024219513,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.46236270335416013,
+          "hi": 0.5459732728948196,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.31636755698919294,
+        "matched_bootstrap_95ci": {
+          "lo": 0.265784913414965,
+          "hi": 0.36517199487710983,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": 0.18968646723031998,
+        "regret_bootstrap_95ci": {
+          "lo": 0.1642266357851525,
+          "hi": 0.2158441041598717,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      }
+    },
+    "128": {
+      "e2_uma": {
+        "zero_shot_mean": 0.6270274624427159,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.5809476120988528,
+          "hi": 0.6751767154822748,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.7137698103586833,
+        "matched_bootstrap_95ci": {
+          "lo": 0.686621790232261,
+          "hi": 0.7409477669556935,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": -0.08674234791596729,
+        "regret_bootstrap_95ci": {
+          "lo": -0.11437730236649517,
+          "hi": -0.058382628197471344,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      },
+      "e3_rma": {
+        "zero_shot_mean": 0.3959574034611384,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.3562899084498484,
+          "hi": 0.4324092397694786,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.19492155918478965,
+        "matched_bootstrap_95ci": {
+          "lo": 0.1548752170237402,
+          "hi": 0.23530301542195178,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": 0.20103584427634874,
+        "regret_bootstrap_95ci": {
+          "lo": 0.17402401573645573,
+          "hi": 0.2279929088736573,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      }
+    },
+    "256": {
+      "e2_uma": {
+        "zero_shot_mean": 0.48679750370979313,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.4423872346421084,
+          "hi": 0.5336318229605754,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.590532860994339,
+        "matched_bootstrap_95ci": {
+          "lo": 0.5608880536397298,
+          "hi": 0.6206467381556827,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": -0.10373535728454589,
+        "regret_bootstrap_95ci": {
+          "lo": -0.13033241235017776,
+          "hi": -0.07846906301081183,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      },
+      "e3_rma": {
+        "zero_shot_mean": 0.2903287347952525,
+        "zero_shot_bootstrap_95ci": {
+          "lo": 0.25675077288175624,
+          "hi": 0.3219813273243606,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "matched_mean": 0.09765251364062229,
+        "matched_bootstrap_95ci": {
+          "lo": 0.07171114148856139,
+          "hi": 0.12610347537120492,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        },
+        "regret_mean": 0.19267622115463015,
+        "regret_bootstrap_95ci": {
+          "lo": 0.16648089681970887,
+          "hi": 0.22022037995968327,
+          "n_boot": 2000,
+          "unit": "user",
+          "n_units": 75
+        }
+      }
+    }
+  }
+}

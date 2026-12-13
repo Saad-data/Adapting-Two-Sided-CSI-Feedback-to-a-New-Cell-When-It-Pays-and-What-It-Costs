@@ -1,0 +1,44 @@
+E4 test 321  included 92  (log10‖H‖²≥-13.0)
+
+=== AE cells A / F / E ===
+  A seed=42: tr_incl=0.5176  F: 0.5176
+  A seed=43: tr_incl=0.5168  F: 0.5168
+  A seed=44: tr_incl=0.5165  F: 0.5165
+  A seed=45: tr_incl=0.5175  F: 0.5175
+  A seed=46: tr_incl=0.5173  F: 0.5173
+  E seed=42: tr_incl=0.2637
+  E seed=43: tr_incl=0.2644
+  E seed=44: tr_incl=0.2642
+  E seed=45: tr_incl=0.2638
+  E seed=46: tr_incl=0.2649
+
+=== PCA cells A_PCA / D_PCA / E_PCA ===
+  A_PCA: tr_full=0.4811  tr_incl=0.5168
+  D_PCA: tr_full=0.2476  tr_incl=0.2624
+  E_PCA: tr_full=0.2483  tr_incl=0.2638
+
+=== Closed-form U / G bounds ===
+  U_bound tr_incl=0.5168  G_bound tr_incl=0.4035
+
+=== Subspace-increment arm ===
+  SI m=+0 rank=128: tr_incl=0.5168
+  SI m=+8 rank=136: tr_incl=0.4460
+  SI m=+16 rank=144: tr_incl=0.3863
+  SI m=+32 rank=160: tr_incl=0.3306
+  SI m=+64 rank=192: tr_incl=0.2555
+  SI m=+128 rank=256: tr_incl=0.1533
+
+=== Verdict ===
+{
+  "A_mean_incl_tr": 0.517120756144109,
+  "A_PCA_incl_tr": 0.5167658895902012,
+  "D_PCA_incl_tr": 0.2623859954815682,
+  "E_PCA_incl_tr": 0.26379365672397875,
+  "U_bound_incl_tr": 0.5167658895902012,
+  "G_bound_incl_tr": 0.4034513793885708,
+  "SI_best_incl_tr": 0.15328561863861978,
+  "neither_side_alone_holds": true,
+  "rule": "holds if min(U,G) > E_PCA + 0.05 and best SI \u2264 D_PCA + 0.02 (included transform NMSE)"
+}
+
+wrote results/logs/step4_thesis_check_latest.json

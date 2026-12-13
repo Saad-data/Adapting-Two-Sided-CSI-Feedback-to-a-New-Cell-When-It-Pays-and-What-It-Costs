@@ -1,0 +1,150 @@
+
+=== spectral e2_uma ===
+  pool spectrum n=280 effr=185.60
+  e2_uma k=8 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=8 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=8 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=8 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=8 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=16 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=16 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=16 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=16 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=16 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=32 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=32 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=32 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=32 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=32 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=64 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=64 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=64 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=64 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=64 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=128 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=128 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=128 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=128 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=128 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=200 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=4 ok=False
+  e2_uma k=200 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=200 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=200 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=0 ok=True
+  e2_uma k=200 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=256 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=256 seed=101: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=256 seed=102: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=256 seed=103: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=256 seed=104: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+  e2_uma k=280 seed=100: spikes=0 capped=0 effr=185.60 q_rule=0 q_rule_grid=0 q_val=2 ok=True
+
+=== spectral e3_rma ===
+  pool spectrum n=280 effr=73.70
+  e3_rma k=8 seed=100: spikes=8 capped=8 effr=73.70 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e3_rma k=8 seed=101: spikes=8 capped=8 effr=73.70 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e3_rma k=8 seed=102: spikes=8 capped=8 effr=73.70 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e3_rma k=8 seed=103: spikes=8 capped=8 effr=73.70 q_rule=8 q_rule_grid=8 q_val=0 ok=False
+  e3_rma k=8 seed=104: spikes=8 capped=8 effr=73.70 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e3_rma k=16 seed=100: spikes=17 capped=16 effr=73.70 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e3_rma k=16 seed=101: spikes=17 capped=16 effr=73.70 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e3_rma k=16 seed=102: spikes=17 capped=16 effr=73.70 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e3_rma k=16 seed=103: spikes=17 capped=16 effr=73.70 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e3_rma k=16 seed=104: spikes=17 capped=16 effr=73.70 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e3_rma k=32 seed=100: spikes=27 capped=27 effr=73.70 q_rule=27 q_rule_grid=32 q_val=32 ok=True
+  e3_rma k=32 seed=101: spikes=27 capped=27 effr=73.70 q_rule=27 q_rule_grid=32 q_val=32 ok=True
+  e3_rma k=32 seed=102: spikes=27 capped=27 effr=73.70 q_rule=27 q_rule_grid=32 q_val=32 ok=True
+  e3_rma k=32 seed=103: spikes=27 capped=27 effr=73.70 q_rule=27 q_rule_grid=32 q_val=32 ok=True
+  e3_rma k=32 seed=104: spikes=27 capped=27 effr=73.70 q_rule=27 q_rule_grid=32 q_val=32 ok=True
+  e3_rma k=64 seed=100: spikes=43 capped=43 effr=73.70 q_rule=43 q_rule_grid=32 q_val=64 ok=True
+  e3_rma k=64 seed=101: spikes=43 capped=43 effr=73.70 q_rule=43 q_rule_grid=32 q_val=64 ok=True
+  e3_rma k=64 seed=102: spikes=43 capped=43 effr=73.70 q_rule=43 q_rule_grid=32 q_val=64 ok=True
+  e3_rma k=64 seed=103: spikes=43 capped=43 effr=73.70 q_rule=43 q_rule_grid=32 q_val=64 ok=True
+  e3_rma k=64 seed=104: spikes=43 capped=43 effr=73.70 q_rule=43 q_rule_grid=32 q_val=64 ok=True
+  e3_rma k=128 seed=100: spikes=57 capped=57 effr=73.70 q_rule=57 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=128 seed=101: spikes=57 capped=57 effr=73.70 q_rule=57 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=128 seed=102: spikes=57 capped=57 effr=73.70 q_rule=57 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=128 seed=103: spikes=57 capped=57 effr=73.70 q_rule=57 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=128 seed=104: spikes=57 capped=57 effr=73.70 q_rule=57 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=200 seed=100: spikes=66 capped=66 effr=73.70 q_rule=66 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=200 seed=101: spikes=66 capped=66 effr=73.70 q_rule=66 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=200 seed=102: spikes=66 capped=66 effr=73.70 q_rule=66 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=200 seed=103: spikes=66 capped=66 effr=73.70 q_rule=66 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=200 seed=104: spikes=66 capped=66 effr=73.70 q_rule=66 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=256 seed=100: spikes=71 capped=71 effr=73.70 q_rule=71 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=256 seed=101: spikes=71 capped=71 effr=73.70 q_rule=71 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=256 seed=102: spikes=71 capped=71 effr=73.70 q_rule=71 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=256 seed=103: spikes=71 capped=71 effr=73.70 q_rule=71 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=256 seed=104: spikes=71 capped=71 effr=73.70 q_rule=71 q_rule_grid=64 q_val=128 ok=True
+  e3_rma k=280 seed=100: spikes=72 capped=72 effr=73.70 q_rule=72 q_rule_grid=64 q_val=128 ok=True
+
+=== spectral e4_raymobtime ===
+  pool spectrum n=2027 effr=71.76
+  e4_raymobtime k=8 seed=100: spikes=728 capped=8 effr=71.76 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e4_raymobtime k=8 seed=101: spikes=728 capped=8 effr=71.76 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e4_raymobtime k=8 seed=102: spikes=728 capped=8 effr=71.76 q_rule=8 q_rule_grid=8 q_val=4 ok=True
+  e4_raymobtime k=8 seed=103: spikes=728 capped=8 effr=71.76 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e4_raymobtime k=8 seed=104: spikes=728 capped=8 effr=71.76 q_rule=8 q_rule_grid=8 q_val=8 ok=True
+  e4_raymobtime k=16 seed=100: spikes=756 capped=16 effr=71.76 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e4_raymobtime k=16 seed=101: spikes=756 capped=16 effr=71.76 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e4_raymobtime k=16 seed=102: spikes=756 capped=16 effr=71.76 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e4_raymobtime k=16 seed=103: spikes=756 capped=16 effr=71.76 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e4_raymobtime k=16 seed=104: spikes=756 capped=16 effr=71.76 q_rule=16 q_rule_grid=16 q_val=16 ok=True
+  e4_raymobtime k=32 seed=100: spikes=784 capped=32 effr=71.76 q_rule=32 q_rule_grid=32 q_val=32 ok=True
+  e4_raymobtime k=32 seed=101: spikes=784 capped=32 effr=71.76 q_rule=32 q_rule_grid=32 q_val=32 ok=True
+  e4_raymobtime k=32 seed=102: spikes=784 capped=32 effr=71.76 q_rule=32 q_rule_grid=32 q_val=32 ok=True
+  e4_raymobtime k=32 seed=103: spikes=784 capped=32 effr=71.76 q_rule=32 q_rule_grid=32 q_val=32 ok=True
+  e4_raymobtime k=32 seed=104: spikes=784 capped=32 effr=71.76 q_rule=32 q_rule_grid=32 q_val=32 ok=True
+  e4_raymobtime k=64 seed=100: spikes=811 capped=64 effr=71.76 q_rule=64 q_rule_grid=64 q_val=64 ok=True
+  e4_raymobtime k=64 seed=101: spikes=811 capped=64 effr=71.76 q_rule=64 q_rule_grid=64 q_val=64 ok=True
+  e4_raymobtime k=64 seed=102: spikes=811 capped=64 effr=71.76 q_rule=64 q_rule_grid=64 q_val=64 ok=True
+  e4_raymobtime k=64 seed=103: spikes=811 capped=64 effr=71.76 q_rule=64 q_rule_grid=64 q_val=64 ok=True
+  e4_raymobtime k=64 seed=104: spikes=811 capped=64 effr=71.76 q_rule=64 q_rule_grid=64 q_val=64 ok=True
+  e4_raymobtime k=128 seed=100: spikes=836 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=128 seed=101: spikes=836 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=128 seed=102: spikes=836 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=128 seed=103: spikes=836 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=128 seed=104: spikes=836 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=256 seed=100: spikes=864 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=256 seed=101: spikes=864 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=256 seed=102: spikes=864 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=256 seed=103: spikes=864 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=256 seed=104: spikes=864 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=512 seed=100: spikes=887 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=512 seed=101: spikes=887 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=512 seed=102: spikes=887 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=512 seed=103: spikes=887 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=512 seed=104: spikes=887 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=1024 seed=100: spikes=911 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=1024 seed=101: spikes=911 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=1024 seed=102: spikes=911 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=1024 seed=103: spikes=911 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+  e4_raymobtime k=1024 seed=104: spikes=911 capped=128 effr=71.76 q_rule=128 q_rule_grid=128 q_val=128 ok=True
+
+=== Fig.5 points (q* vs spikes) ===
+  e2_uma: spikes=0.00 effr=185.60 q*=0 q_rule_grid=0 (k=128)
+  e3_rma: spikes=57.00 effr=73.70 q*=128 q_rule_grid=64 (k=128)
+  e4_raymobtime: spikes=128.00 effr=71.76 q*=128 q_rule_grid=128 (k=128)
+
+=== pass notes ===
+{
+  "e2_uma": {
+    "no_spikes": true,
+    "q_star_zero": true,
+    "rule_frac_ok": 0.975,
+    "pass": true
+  },
+  "e3_rma": {
+    "many_spikes": true,
+    "q_star_near_r": true,
+    "rule_frac_ok": 0.975,
+    "pass": true
+  },
+  "e4_raymobtime": {
+    "many_spikes": true,
+    "q_star_near_r": true,
+    "rule_frac_ok": 1.0,
+    "pass": true
+  }
+}
+
+wrote new_implementation/results/logs/spectral_rule_latest.json

@@ -1,0 +1,5 @@
+gate log=cell_swap_bc16_latest.json b_c=16
+[1] no-adapt {"tr": 0.5369225487191578, "tr_logged": 0.536922553696604, "ant": 0.5587216606452039, "ant_logged": 0.5587216264841157, "rho": 0.9474014822849804, "rho_logged": 0.9474015598535711, "pass": true}
+[2] identity vs deployment.evaluate: max gap 1.6546226808134001e-07
+[3] completion rows {"rows_checked": 115, "worst_val_gap": 8.815499111883285e-05, "worst_ant_gap": 6.751330400084354e-05, "q_val_mismatches": [], "pass": true}
+GATE PASS -> /Users/saad/Desktop/EIEAI-conference-paper/new_implementation/results/logs/review_gate_latest.json

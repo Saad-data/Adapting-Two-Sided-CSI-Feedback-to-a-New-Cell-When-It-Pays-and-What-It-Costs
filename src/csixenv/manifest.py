@@ -350,3 +350,107 @@ def assert_disjoint(
             f"shared file content between {train_id} and {eval_id}: "
             f"{len(overlap)} identical hash(es) — possible data leakage"
         )
+
+
+def _subset_ids_sha256(user_ids: list[int] | list) -> str:
+    return hashlib.sha256(
+        json.dumps([int(i) for i in user_ids], separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def assert_fitted_source_isolation(root: str | Path, fit_id: str) -> None:
+    """Require ``_fitted/<fit_id>/fit_meta.json`` to record its source env/split.
+
+    An E1 namespace must never list ``source_env=e4_*``. Few-shot / hybrid
+    namespaces that store ``train_user_indices`` must hash them into the meta
+    (field ``subset_user_ids_sha256``); if missing, this helper writes it only
+    when ``repair=False`` raises — call ``hash_fewshot_fitted_namespaces`` to
+    backfill.
+    """
+    root = Path(root).resolve()
+    fitted = resolve_fitted_dir(root, fit_id)
+    meta_path = fitted / "fit_meta.json"
+    if not meta_path.exists():
+        raise ManifestError(f"missing fit_meta.json for fit_id={fit_id!r} at {meta_path}")
+    meta = json.loads(meta_path.read_text())
+    source_env = meta.get("source_env") or meta.get("fit_env")
+    if not source_env:
+        raise ManifestError(
+            f"fit_id={fit_id!r}: fit_meta.json must record fit_env / source_env"
+        )
+    has_split = any(
+        k in meta for k in ("seed_split", "source_split", "seed", "k_shot")
+    )
+    if not has_split:
+        raise ManifestError(
+            f"fit_id={fit_id!r}: fit_meta.json must record seed_split, seed, or k_shot"
+        )
+
+    # Bare E1 fit id must not claim an E4 source_env field.
+    if fit_id == DEFAULT_FIT_ID and str(meta.get("source_env", "")).startswith("e4"):
+        raise ManifestError(
+            f"fit_id={fit_id!r} claims E1 but source_env={meta.get('source_env')!r}"
+        )
+
+    subset_ids = (
+        meta.get("subset_user_ids")
+        or meta.get("fewshot_user_ids")
+        or meta.get("train_user_indices")
+    )
+    if subset_ids is not None:
+        expected = meta.get("subset_user_ids_sha256")
+        actual = _subset_ids_sha256(list(subset_ids))
+        if expected is None:
+            raise ManifestError(
+                f"fit_id={fit_id!r}: few-shot namespace missing subset_user_ids_sha256 "
+                f"(run archive/diagnostics/hash_fewshot_fitted_namespaces.py)"
+            )
+        if expected != actual:
+            raise ManifestError(
+                f"fit_id={fit_id!r}: subset_user_ids_sha256 mismatch"
+            )
+
+
+def hash_fewshot_fitted_namespaces(root: str | Path) -> list[str]:
+    """Backfill ``subset_user_ids_sha256`` into few-shot / hybrid fit_meta files."""
+    root = Path(root).resolve()
+    base = root / "data/processed/_fitted"
+    updated: list[str] = []
+    if not base.is_dir():
+        return updated
+    for d in sorted(p for p in base.iterdir() if p.is_dir()):
+        meta_path = d / "fit_meta.json"
+        if not meta_path.exists():
+            continue
+        meta = json.loads(meta_path.read_text())
+        subset_ids = (
+            meta.get("subset_user_ids")
+            or meta.get("fewshot_user_ids")
+            or meta.get("train_user_indices")
+        )
+        if subset_ids is None:
+            continue
+        digest = _subset_ids_sha256(list(subset_ids))
+        if meta.get("subset_user_ids_sha256") == digest:
+            continue
+        meta["subset_user_ids_sha256"] = digest
+        if "source_env" not in meta:
+            # Hybrid namespaces are fitted from E4 raw H under a named condition.
+            meta["source_env"] = "e4_raymobtime" if "e4" in d.name else meta.get("fit_env")
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n")
+        updated.append(d.name)
+    return updated
+
+
+def assert_all_fitted_sources(root: str | Path) -> list[str]:
+    """Run ``assert_fitted_source_isolation`` on every ``_fitted/<fit_id>``."""
+    root = Path(root).resolve()
+    base = root / "data/processed/_fitted"
+    checked: list[str] = []
+    if not base.is_dir():
+        return checked
+    for d in sorted(p for p in base.iterdir() if p.is_dir()):
+        if (d / "fit_meta.json").exists():
+            assert_fitted_source_isolation(root, d.name)
+            checked.append(d.name)
+    return checked

@@ -1,0 +1,53 @@
+{
+  "eval_type": "phase5_bits_per_report",
+  "created_at": "2026-10-03T22:55:27.567872+00:00",
+  "rank": 128,
+  "uncompressed": {
+    "beam_dct_real_dims": 4096,
+    "antenna_complex_dims": 16384,
+    "antenna_real_dims": 32768,
+    "reduction_4096_to_r": "4096 \u2192 128",
+    "reduction_32768_to_r": "32768 \u2192 128"
+  },
+  "fp32_latent_bits": 4104,
+  "bits_table": [
+    {
+      "b": 2,
+      "latent_bits": 256,
+      "s_u_bits": 8,
+      "bits_per_report": 264,
+      "e1_test_nmse": 1.2435250282287598,
+      "e4_A_test_nmse": 543.413818359375,
+      "note": "Uniform scalar quant; range fitted on E1 train; no STE fine-tune yet"
+    },
+    {
+      "b": 4,
+      "latent_bits": 512,
+      "s_u_bits": 8,
+      "bits_per_report": 520,
+      "e1_test_nmse": 0.522783637046814,
+      "e4_A_test_nmse": 12.823814392089844,
+      "note": "Uniform scalar quant; range fitted on E1 train; no STE fine-tune yet"
+    },
+    {
+      "b": 6,
+      "latent_bits": 768,
+      "s_u_bits": 8,
+      "bits_per_report": 776,
+      "e1_test_nmse": 0.5027769804000854,
+      "e4_A_test_nmse": 1.7670586109161377,
+      "note": "Uniform scalar quant; range fitted on E1 train; no STE fine-tune yet"
+    }
+  ],
+  "fp32_nmse": {
+    "e1_test": 0.5012602210044861,
+    "e4_A_test": 1.1449012756347656
+  },
+  "fitted_state": [
+    "S (beam indices)",
+    "s_fit",
+    "z_lo",
+    "z_hi",
+    "optional BN stats for CsiNet"
+  ]
+}

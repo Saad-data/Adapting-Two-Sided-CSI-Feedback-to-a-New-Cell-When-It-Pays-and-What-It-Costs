@@ -1,0 +1,313 @@
+=== Tune SGD lr on E1 validation (seed 42, linear-only first) ===
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.1 --ckpt-tag sgdtune1em01 --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.1 linear_only=True momentum=0.9
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.391409  val NMSE 0.465617
+  epoch 2: train NMSE 0.392179  val NMSE 0.465691
+  epoch 3: train NMSE 0.392759  val NMSE 0.465742
+  epoch 4: train NMSE 0.392836  val NMSE 0.465966
+  epoch 5: train NMSE 0.393526  val NMSE 0.466094
+  epoch 6: train NMSE 0.393436  val NMSE 0.466195
+  epoch 7: train NMSE 0.393301  val NMSE 0.466169
+  epoch 8: train NMSE 0.393233  val NMSE 0.466331
+  epoch 9: train NMSE 0.392653  val NMSE 0.466475
+  epoch 10: train NMSE 0.393369  val NMSE 0.466519
+  epoch 11: train NMSE 0.392826  val NMSE 0.466649
+  epoch 12: train NMSE 0.392880  val NMSE 0.466683
+  epoch 13: train NMSE 0.392708  val NMSE 0.466796
+  epoch 14: train NMSE 0.393016  val NMSE 0.466637
+  epoch 15: train NMSE 0.392874  val NMSE 0.466676
+  epoch 16: train NMSE 0.392734  val NMSE 0.466712
+  epoch 17: train NMSE 0.392504  val NMSE 0.466879
+  epoch 18: train NMSE 0.392583  val NMSE 0.466887
+  epoch 19: train NMSE 0.392907  val NMSE 0.466859
+  epoch 20: train NMSE 0.392686  val NMSE 0.466854
+  epoch 21: train NMSE 0.392822  val NMSE 0.467017
+  epoch 22: train NMSE 0.392754  val NMSE 0.466986
+  epoch 23: train NMSE 0.392606  val NMSE 0.467071
+  epoch 24: train NMSE 0.392355  val NMSE 0.467086
+  epoch 25: train NMSE 0.392405  val NMSE 0.467141
+  epoch 26: train NMSE 0.392618  val NMSE 0.467096
+  epoch 27: train NMSE 0.392631  val NMSE 0.467081
+  epoch 28: train NMSE 0.392363  val NMSE 0.467159
+  epoch 29: train NMSE 0.392594  val NMSE 0.467130
+  epoch 30: train NMSE 0.392861  val NMSE 0.467174
+  epoch 31: train NMSE 0.392347  val NMSE 0.467142
+  early stop at epoch 31 (best val 0.465617)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_sgd_sgdtune1em01_r128_seed42.pt (best val 0.465617 @ epoch 1, stopped 31)
+  lr=0.1 best_val=0.465617
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.03 --ckpt-tag sgdtune3em02 --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.03 linear_only=True momentum=0.9
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.391013  val NMSE 0.465629
+  epoch 2: train NMSE 0.391449  val NMSE 0.465646
+  epoch 3: train NMSE 0.391720  val NMSE 0.465650
+  epoch 4: train NMSE 0.391506  val NMSE 0.465699
+  epoch 5: train NMSE 0.391816  val NMSE 0.465727
+  epoch 6: train NMSE 0.391763  val NMSE 0.465761
+  epoch 7: train NMSE 0.391641  val NMSE 0.465756
+  epoch 8: train NMSE 0.391618  val NMSE 0.465807
+  epoch 9: train NMSE 0.391031  val NMSE 0.465863
+  epoch 10: train NMSE 0.391691  val NMSE 0.465895
+  epoch 11: train NMSE 0.391179  val NMSE 0.465956
+  epoch 12: train NMSE 0.391262  val NMSE 0.465991
+  epoch 13: train NMSE 0.391083  val NMSE 0.466046
+  epoch 14: train NMSE 0.391368  val NMSE 0.466024
+  epoch 15: train NMSE 0.391234  val NMSE 0.466047
+  epoch 16: train NMSE 0.391092  val NMSE 0.466073
+  epoch 17: train NMSE 0.390858  val NMSE 0.466134
+  epoch 18: train NMSE 0.390928  val NMSE 0.466161
+  epoch 19: train NMSE 0.391258  val NMSE 0.466173
+  epoch 20: train NMSE 0.391002  val NMSE 0.466185
+  epoch 21: train NMSE 0.391127  val NMSE 0.466252
+  epoch 22: train NMSE 0.391106  val NMSE 0.466261
+  epoch 23: train NMSE 0.390968  val NMSE 0.466305
+  epoch 24: train NMSE 0.390699  val NMSE 0.466330
+  epoch 25: train NMSE 0.390759  val NMSE 0.466366
+  epoch 26: train NMSE 0.390971  val NMSE 0.466372
+  epoch 27: train NMSE 0.390984  val NMSE 0.466382
+  epoch 28: train NMSE 0.390707  val NMSE 0.466421
+  epoch 29: train NMSE 0.390942  val NMSE 0.466428
+  epoch 30: train NMSE 0.391274  val NMSE 0.466456
+  epoch 31: train NMSE 0.390773  val NMSE 0.466461
+  early stop at epoch 31 (best val 0.465629)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_sgd_sgdtune3em02_r128_seed42.pt (best val 0.465629 @ epoch 1, stopped 31)
+  lr=0.03 best_val=0.465629
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.01 --ckpt-tag sgdtune1em02 --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.01 linear_only=True momentum=0.9
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.390900  val NMSE 0.465633
+  epoch 2: train NMSE 0.391244  val NMSE 0.465638
+  epoch 3: train NMSE 0.391437  val NMSE 0.465638
+  epoch 4: train NMSE 0.391163  val NMSE 0.465651
+  epoch 5: train NMSE 0.391403  val NMSE 0.465656
+  epoch 6: train NMSE 0.391398  val NMSE 0.465664
+  epoch 7: train NMSE 0.391312  val NMSE 0.465658
+  epoch 8: train NMSE 0.391328  val NMSE 0.465671
+  epoch 9: train NMSE 0.390761  val NMSE 0.465685
+  epoch 10: train NMSE 0.391425  val NMSE 0.465692
+  epoch 11: train NMSE 0.390936  val NMSE 0.465711
+  epoch 12: train NMSE 0.391039  val NMSE 0.465722
+  epoch 13: train NMSE 0.390868  val NMSE 0.465740
+  epoch 14: train NMSE 0.391158  val NMSE 0.465734
+  epoch 15: train NMSE 0.391027  val NMSE 0.465740
+  epoch 16: train NMSE 0.390893  val NMSE 0.465750
+  epoch 17: train NMSE 0.390656  val NMSE 0.465770
+  epoch 18: train NMSE 0.390730  val NMSE 0.465782
+  epoch 19: train NMSE 0.391061  val NMSE 0.465788
+  epoch 20: train NMSE 0.390799  val NMSE 0.465794
+  epoch 21: train NMSE 0.390921  val NMSE 0.465818
+  epoch 22: train NMSE 0.390913  val NMSE 0.465825
+  epoch 23: train NMSE 0.390777  val NMSE 0.465843
+  epoch 24: train NMSE 0.390501  val NMSE 0.465856
+  epoch 25: train NMSE 0.390561  val NMSE 0.465872
+  epoch 26: train NMSE 0.390772  val NMSE 0.465879
+  epoch 27: train NMSE 0.390787  val NMSE 0.465887
+  epoch 28: train NMSE 0.390506  val NMSE 0.465905
+  epoch 29: train NMSE 0.390741  val NMSE 0.465912
+  epoch 30: train NMSE 0.391092  val NMSE 0.465927
+  epoch 31: train NMSE 0.390592  val NMSE 0.465934
+  early stop at epoch 31 (best val 0.465633)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_sgd_sgdtune1em02_r128_seed42.pt (best val 0.465633 @ epoch 1, stopped 31)
+  lr=0.01 best_val=0.465633
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.003 --ckpt-tag sgdtune3em03 --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.003 linear_only=True momentum=0.9
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.390860  val NMSE 0.465635
+  epoch 2: train NMSE 0.391172  val NMSE 0.465636
+  epoch 3: train NMSE 0.391340  val NMSE 0.465636
+  epoch 4: train NMSE 0.391049  val NMSE 0.465639
+  epoch 5: train NMSE 0.391270  val NMSE 0.465640
+  epoch 6: train NMSE 0.391293  val NMSE 0.465642
+  epoch 7: train NMSE 0.391230  val NMSE 0.465639
+  epoch 8: train NMSE 0.391272  val NMSE 0.465642
+  epoch 9: train NMSE 0.390724  val NMSE 0.465645
+  epoch 10: train NMSE 0.391403  val NMSE 0.465646
+  epoch 11: train NMSE 0.390934  val NMSE 0.465650
+  epoch 12: train NMSE 0.391057  val NMSE 0.465652
+  epoch 13: train NMSE 0.390900  val NMSE 0.465656
+  epoch 14: train NMSE 0.391205  val NMSE 0.465653
+  epoch 15: train NMSE 0.391084  val NMSE 0.465654
+  epoch 16: train NMSE 0.390964  val NMSE 0.465655
+  epoch 17: train NMSE 0.390735  val NMSE 0.465660
+  epoch 18: train NMSE 0.390821  val NMSE 0.465662
+  epoch 19: train NMSE 0.391161  val NMSE 0.465662
+  epoch 20: train NMSE 0.390905  val NMSE 0.465663
+  epoch 21: train NMSE 0.391036  val NMSE 0.465669
+  epoch 22: train NMSE 0.391040  val NMSE 0.465670
+  epoch 23: train NMSE 0.390910  val NMSE 0.465674
+  epoch 24: train NMSE 0.390639  val NMSE 0.465677
+  epoch 25: train NMSE 0.390704  val NMSE 0.465681
+  epoch 26: train NMSE 0.390921  val NMSE 0.465682
+  epoch 27: train NMSE 0.390943  val NMSE 0.465684
+  epoch 28: train NMSE 0.390667  val NMSE 0.465688
+  epoch 29: train NMSE 0.390906  val NMSE 0.465689
+  epoch 30: train NMSE 0.391269  val NMSE 0.465693
+  epoch 31: train NMSE 0.390773  val NMSE 0.465695
+  early stop at epoch 31 (best val 0.465635)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_sgd_sgdtune3em03_r128_seed42.pt (best val 0.465635 @ epoch 1, stopped 31)
+  lr=0.003 best_val=0.465635
+Selected SGD lr=0.1 (val=0.465617)
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer adam --lr 0.001 --ckpt-tag phase2c --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=adam lr=0.001 linear_only=True momentum=n/a
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.397441  val NMSE 0.465238
+  epoch 2: train NMSE 0.397601  val NMSE 0.466019
+  epoch 3: train NMSE 0.400853  val NMSE 0.467137
+  epoch 4: train NMSE 0.404154  val NMSE 0.469223
+  epoch 5: train NMSE 0.409489  val NMSE 0.471154
+  epoch 6: train NMSE 0.410764  val NMSE 0.471404
+  epoch 7: train NMSE 0.410278  val NMSE 0.470857
+  epoch 8: train NMSE 0.408912  val NMSE 0.470304
+  epoch 9: train NMSE 0.407345  val NMSE 0.470340
+  epoch 10: train NMSE 0.407790  val NMSE 0.469927
+  epoch 11: train NMSE 0.406803  val NMSE 0.470051
+  epoch 12: train NMSE 0.406349  val NMSE 0.469865
+  epoch 13: train NMSE 0.405897  val NMSE 0.470143
+  epoch 14: train NMSE 0.406240  val NMSE 0.469427
+  epoch 15: train NMSE 0.405974  val NMSE 0.469994
+  epoch 16: train NMSE 0.405978  val NMSE 0.470011
+  epoch 17: train NMSE 0.405515  val NMSE 0.470815
+  epoch 18: train NMSE 0.405758  val NMSE 0.470478
+  epoch 19: train NMSE 0.405901  val NMSE 0.470288
+  epoch 20: train NMSE 0.406108  val NMSE 0.470464
+  epoch 21: train NMSE 0.406266  val NMSE 0.470877
+  epoch 22: train NMSE 0.405957  val NMSE 0.470773
+  epoch 23: train NMSE 0.405552  val NMSE 0.470679
+  epoch 24: train NMSE 0.405278  val NMSE 0.470955
+  epoch 25: train NMSE 0.405394  val NMSE 0.470833
+  epoch 26: train NMSE 0.405639  val NMSE 0.470733
+  epoch 27: train NMSE 0.405416  val NMSE 0.470650
+  epoch 28: train NMSE 0.405155  val NMSE 0.470620
+  epoch 29: train NMSE 0.405323  val NMSE 0.470722
+  epoch 30: train NMSE 0.405262  val NMSE 0.470792
+  epoch 31: train NMSE 0.404734  val NMSE 0.470710
+  early stop at epoch 31 (best val 0.465238)
+  gate val<=0.469: PASS (0.4652 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_phase2c_r128_seed42.pt (best val 0.465238 @ epoch 1, stopped 31)
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.1 --ckpt-tag phase2d --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42 --linear-only
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=True  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.1 linear_only=True momentum=0.9
+  encoder feature std (epoch 1): 0.9981
+  epoch 1: train NMSE 0.391409  val NMSE 0.465617
+  epoch 2: train NMSE 0.392179  val NMSE 0.465691
+  epoch 3: train NMSE 0.392759  val NMSE 0.465742
+  epoch 4: train NMSE 0.392836  val NMSE 0.465966
+  epoch 5: train NMSE 0.393526  val NMSE 0.466094
+  epoch 6: train NMSE 0.393436  val NMSE 0.466195
+  epoch 7: train NMSE 0.393301  val NMSE 0.466169
+  epoch 8: train NMSE 0.393233  val NMSE 0.466331
+  epoch 9: train NMSE 0.392653  val NMSE 0.466475
+  epoch 10: train NMSE 0.393369  val NMSE 0.466519
+  epoch 11: train NMSE 0.392826  val NMSE 0.466649
+  epoch 12: train NMSE 0.392880  val NMSE 0.466683
+  epoch 13: train NMSE 0.392708  val NMSE 0.466796
+  epoch 14: train NMSE 0.393016  val NMSE 0.466637
+  epoch 15: train NMSE 0.392874  val NMSE 0.466676
+  epoch 16: train NMSE 0.392734  val NMSE 0.466712
+  epoch 17: train NMSE 0.392504  val NMSE 0.466879
+  epoch 18: train NMSE 0.392583  val NMSE 0.466887
+  epoch 19: train NMSE 0.392907  val NMSE 0.466859
+  epoch 20: train NMSE 0.392686  val NMSE 0.466854
+  epoch 21: train NMSE 0.392822  val NMSE 0.467017
+  epoch 22: train NMSE 0.392754  val NMSE 0.466986
+  epoch 23: train NMSE 0.392606  val NMSE 0.467071
+  epoch 24: train NMSE 0.392355  val NMSE 0.467086
+  epoch 25: train NMSE 0.392405  val NMSE 0.467141
+  epoch 26: train NMSE 0.392618  val NMSE 0.467096
+  epoch 27: train NMSE 0.392631  val NMSE 0.467081
+  epoch 28: train NMSE 0.392363  val NMSE 0.467159
+  epoch 29: train NMSE 0.392594  val NMSE 0.467130
+  epoch 30: train NMSE 0.392861  val NMSE 0.467174
+  epoch 31: train NMSE 0.392347  val NMSE 0.467142
+  early stop at epoch 31 (best val 0.465617)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_linear_sgd_phase2d_r128_seed42.pt (best val 0.465617 @ epoch 1, stopped 31)
+RUN: /Users/saad/Desktop/EIEAI-conference-paper/.venv/bin/python /Users/saad/Desktop/EIEAI-conference-paper/scripts/train.py --loss nmse --latent-dim 128 --optimizer sgd --lr 0.1 --ckpt-tag phase2b --no-gate --device cpu --root /Users/saad/Desktop/EIEAI-conference-paper --seeds 42
+loss=nmse  fit_env=e1_umi  aligned=False  linear_only=False  early_stop=loss  device=cpu  manifest=1be3b90a8cdd...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=f38e03124856...
+  t=0 val NMSE (post PCA-init): 0.4692
+  optimizer=sgd lr=0.1 linear_only=False momentum=0.9
+  encoder feature std (epoch 1): 0.9976
+  epoch 1: train NMSE 0.391409  val NMSE 0.465617
+  epoch 2: train NMSE 0.392178  val NMSE 0.465692
+  epoch 3: train NMSE 0.392756  val NMSE 0.465744
+  epoch 4: train NMSE 0.392832  val NMSE 0.465972
+  epoch 5: train NMSE 0.393518  val NMSE 0.466110
+  epoch 6: train NMSE 0.393430  val NMSE 0.466212
+  epoch 7: train NMSE 0.393293  val NMSE 0.466184
+  epoch 8: train NMSE 0.393225  val NMSE 0.466348
+  epoch 9: train NMSE 0.392644  val NMSE 0.466490
+  epoch 10: train NMSE 0.393358  val NMSE 0.466537
+  epoch 11: train NMSE 0.392816  val NMSE 0.466666
+  epoch 12: train NMSE 0.392868  val NMSE 0.466699
+  epoch 13: train NMSE 0.392693  val NMSE 0.466809
+  epoch 14: train NMSE 0.393001  val NMSE 0.466657
+  epoch 15: train NMSE 0.392858  val NMSE 0.466695
+  epoch 16: train NMSE 0.392716  val NMSE 0.466726
+  epoch 17: train NMSE 0.392485  val NMSE 0.466896
+  epoch 18: train NMSE 0.392561  val NMSE 0.466901
+  epoch 19: train NMSE 0.392884  val NMSE 0.466876
+  epoch 20: train NMSE 0.392660  val NMSE 0.466871
+  epoch 21: train NMSE 0.392796  val NMSE 0.467035
+  epoch 22: train NMSE 0.392728  val NMSE 0.467002
+  epoch 23: train NMSE 0.392577  val NMSE 0.467085
+  epoch 24: train NMSE 0.392324  val NMSE 0.467097
+  epoch 25: train NMSE 0.392373  val NMSE 0.467154
+  epoch 26: train NMSE 0.392585  val NMSE 0.467110
+  epoch 27: train NMSE 0.392598  val NMSE 0.467096
+  epoch 28: train NMSE 0.392329  val NMSE 0.467176
+  epoch 29: train NMSE 0.392559  val NMSE 0.467146
+  epoch 30: train NMSE 0.392825  val NMSE 0.467188
+  epoch 31: train NMSE 0.392311  val NMSE 0.467159
+  early stop at epoch 31 (best val 0.465617)
+  gate val<=0.469: PASS (0.4656 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_sgd_phase2b_r128_seed42.pt (best val 0.465617 @ epoch 1, stopped 31)
+=== Eval 2.1a: 5 checkpoints ===
+  E1=0.5014  A=1.1448  F=1.0190  offWe=0.0215
+=== Eval 2.1b: 1 checkpoints ===
+  E1=0.5015  A=1.1465  F=1.0194  offWe=0.0001
+=== Eval 2.1c: 1 checkpoints ===
+  E1=0.5013  A=1.1449  F=1.0190  offWe=0.0221
+=== Eval 2.1d: 1 checkpoints ===
+  E1=0.5015  A=1.1465  F=1.0194  offWe=0.0001
+
+wrote results/logs/phase2_mechanism_latest.json
+
+MECHANISM:
+Zero-shot NMSE stays above one with g_φ removed (Adam 1.145; full model 1.145), so the residual path is not required for the failure; the linear encoder/decoder alone amplify E4 energy. Replacing s_fit with the E4 value (Cell F) reduces zero-shot NMSE by 0.126 under the Adam baseline, a scale mismatch that is secondary to—but distinct from—the linear-weight failure mode.

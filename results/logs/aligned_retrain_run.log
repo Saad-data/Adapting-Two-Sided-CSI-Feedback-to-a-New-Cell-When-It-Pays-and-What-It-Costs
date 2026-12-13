@@ -1,0 +1,952 @@
+=== aligned retrain: E1, sigma2=eval.se_sigma2, full 256 SC, alpha=0.3, ZF, G=8 ===
+loss=nmse  aligned=True  device=cpu  manifest=e524da6b8398...
+latent_dim=32
+seed 42
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7351
+  encoder feature std (epoch 1): 0.9925
+  epoch 1: train NMSE 0.710451  val NMSE 0.735001
+  epoch 2: train NMSE 0.710335  val NMSE 0.734963
+  epoch 3: train NMSE 0.711641  val NMSE 0.735036
+  epoch 4: train NMSE 0.712993  val NMSE 0.735536
+  epoch 5: train NMSE 0.714620  val NMSE 0.735572
+  epoch 6: train NMSE 0.714710  val NMSE 0.735591
+  epoch 7: train NMSE 0.714532  val NMSE 0.735652
+  epoch 8: train NMSE 0.714088  val NMSE 0.735431
+  epoch 9: train NMSE 0.714012  val NMSE 0.735166
+  epoch 10: train NMSE 0.714072  val NMSE 0.734871
+  epoch 11: train NMSE 0.713770  val NMSE 0.735137
+  epoch 12: train NMSE 0.713737  val NMSE 0.734961
+  epoch 13: train NMSE 0.713428  val NMSE 0.735011
+  epoch 14: train NMSE 0.713550  val NMSE 0.734758
+  epoch 15: train NMSE 0.713548  val NMSE 0.734643
+  epoch 16: train NMSE 0.713103  val NMSE 0.734807
+  epoch 17: train NMSE 0.713585  val NMSE 0.734904
+  epoch 18: train NMSE 0.713527  val NMSE 0.734931
+  epoch 19: train NMSE 0.713258  val NMSE 0.734864
+  epoch 20: train NMSE 0.713169  val NMSE 0.734741
+  epoch 21: train NMSE 0.712945  val NMSE 0.734825
+  epoch 22: train NMSE 0.713033  val NMSE 0.734676
+  epoch 23: train NMSE 0.713135  val NMSE 0.734864
+  epoch 24: train NMSE 0.712987  val NMSE 0.735065
+  epoch 25: train NMSE 0.712867  val NMSE 0.734695
+  epoch 26: train NMSE 0.712819  val NMSE 0.734663
+  epoch 27: train NMSE 0.712812  val NMSE 0.734803
+  epoch 28: train NMSE 0.712621  val NMSE 0.734737
+  epoch 29: train NMSE 0.712319  val NMSE 0.734698
+  epoch 30: train NMSE 0.712726  val NMSE 0.734258
+  epoch 31: train NMSE 0.712312  val NMSE 0.734602
+  epoch 32: train NMSE 0.712823  val NMSE 0.734894
+  epoch 33: train NMSE 0.712548  val NMSE 0.734614
+  epoch 34: train NMSE 0.712665  val NMSE 0.734734
+  epoch 35: train NMSE 0.712489  val NMSE 0.734777
+  epoch 36: train NMSE 0.712420  val NMSE 0.734949
+  epoch 37: train NMSE 0.712469  val NMSE 0.734525
+  epoch 38: train NMSE 0.712437  val NMSE 0.734607
+  epoch 39: train NMSE 0.712435  val NMSE 0.734642
+  epoch 40: train NMSE 0.712612  val NMSE 0.734745
+  epoch 41: train NMSE 0.712087  val NMSE 0.734828
+  epoch 42: train NMSE 0.712438  val NMSE 0.734668
+  epoch 43: train NMSE 0.712277  val NMSE 0.734967
+  epoch 44: train NMSE 0.712267  val NMSE 0.734784
+  epoch 45: train NMSE 0.712310  val NMSE 0.734700
+  epoch 46: train NMSE 0.711893  val NMSE 0.734907
+  epoch 47: train NMSE 0.712146  val NMSE 0.734847
+  epoch 48: train NMSE 0.711961  val NMSE 0.734985
+  epoch 49: train NMSE 0.712024  val NMSE 0.734840
+  epoch 50: train NMSE 0.712045  val NMSE 0.734754
+  epoch 51: train NMSE 0.712144  val NMSE 0.734601
+  epoch 52: train NMSE 0.712080  val NMSE 0.734866
+  epoch 53: train NMSE 0.712006  val NMSE 0.734759
+  epoch 54: train NMSE 0.712075  val NMSE 0.734793
+  epoch 55: train NMSE 0.712060  val NMSE 0.734892
+  epoch 56: train NMSE 0.711905  val NMSE 0.734774
+  epoch 57: train NMSE 0.711711  val NMSE 0.734800
+  epoch 58: train NMSE 0.711951  val NMSE 0.734808
+  epoch 59: train NMSE 0.711720  val NMSE 0.734977
+  epoch 60: train NMSE 0.712064  val NMSE 0.734959
+  early stop at epoch 60 (best val 0.734258)
+  gate val<=0.737: PASS (0.7343 vs PCA 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r32_seed42.pt (best val 0.734258 @ epoch 30, stopped 60)
+seed 43
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7351
+  encoder feature std (epoch 1): 0.9927
+  epoch 1: train NMSE 0.710594  val NMSE 0.734919
+  epoch 2: train NMSE 0.710421  val NMSE 0.735036
+  epoch 3: train NMSE 0.711631  val NMSE 0.735044
+  epoch 4: train NMSE 0.712971  val NMSE 0.735488
+  epoch 5: train NMSE 0.714647  val NMSE 0.735770
+  epoch 6: train NMSE 0.714836  val NMSE 0.735623
+  epoch 7: train NMSE 0.714569  val NMSE 0.735307
+  epoch 8: train NMSE 0.714368  val NMSE 0.735170
+  epoch 9: train NMSE 0.714021  val NMSE 0.735155
+  epoch 10: train NMSE 0.713816  val NMSE 0.735207
+  epoch 11: train NMSE 0.713595  val NMSE 0.735115
+  epoch 12: train NMSE 0.713539  val NMSE 0.734940
+  epoch 13: train NMSE 0.713793  val NMSE 0.734702
+  epoch 14: train NMSE 0.713646  val NMSE 0.734767
+  epoch 15: train NMSE 0.713366  val NMSE 0.734872
+  epoch 16: train NMSE 0.713176  val NMSE 0.734701
+  epoch 17: train NMSE 0.713226  val NMSE 0.734910
+  epoch 18: train NMSE 0.713082  val NMSE 0.734962
+  epoch 19: train NMSE 0.713305  val NMSE 0.734531
+  epoch 20: train NMSE 0.713321  val NMSE 0.734752
+  epoch 21: train NMSE 0.713373  val NMSE 0.734855
+  epoch 22: train NMSE 0.713098  val NMSE 0.734848
+  epoch 23: train NMSE 0.712893  val NMSE 0.734703
+  epoch 24: train NMSE 0.713042  val NMSE 0.734725
+  epoch 25: train NMSE 0.712873  val NMSE 0.734751
+  epoch 26: train NMSE 0.712819  val NMSE 0.734570
+  epoch 27: train NMSE 0.712809  val NMSE 0.734919
+  epoch 28: train NMSE 0.712660  val NMSE 0.734665
+  epoch 29: train NMSE 0.713059  val NMSE 0.734661
+  epoch 30: train NMSE 0.712751  val NMSE 0.734800
+  epoch 31: train NMSE 0.712705  val NMSE 0.734655
+  epoch 32: train NMSE 0.712596  val NMSE 0.734534
+  epoch 33: train NMSE 0.712388  val NMSE 0.734721
+  epoch 34: train NMSE 0.712462  val NMSE 0.734763
+  epoch 35: train NMSE 0.712196  val NMSE 0.734838
+  epoch 36: train NMSE 0.712433  val NMSE 0.734649
+  epoch 37: train NMSE 0.712328  val NMSE 0.734634
+  epoch 38: train NMSE 0.712324  val NMSE 0.734677
+  epoch 39: train NMSE 0.712365  val NMSE 0.734952
+  epoch 40: train NMSE 0.712550  val NMSE 0.734974
+  epoch 41: train NMSE 0.712356  val NMSE 0.734651
+  epoch 42: train NMSE 0.712508  val NMSE 0.734649
+  epoch 43: train NMSE 0.712290  val NMSE 0.734764
+  epoch 44: train NMSE 0.712395  val NMSE 0.734749
+  epoch 45: train NMSE 0.712449  val NMSE 0.734925
+  epoch 46: train NMSE 0.712288  val NMSE 0.734634
+  epoch 47: train NMSE 0.712086  val NMSE 0.735028
+  epoch 48: train NMSE 0.712492  val NMSE 0.734715
+  epoch 49: train NMSE 0.712164  val NMSE 0.734885
+  early stop at epoch 49 (best val 0.734531)
+  gate val<=0.737: PASS (0.7345 vs PCA 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r32_seed43.pt (best val 0.734531 @ epoch 19, stopped 49)
+seed 44
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7351
+  encoder feature std (epoch 1): 0.9932
+  epoch 1: train NMSE 0.710347  val NMSE 0.735173
+  epoch 2: train NMSE 0.710176  val NMSE 0.735000
+  epoch 3: train NMSE 0.711728  val NMSE 0.735016
+  epoch 4: train NMSE 0.713220  val NMSE 0.735469
+  epoch 5: train NMSE 0.714854  val NMSE 0.735885
+  epoch 6: train NMSE 0.715112  val NMSE 0.735696
+  epoch 7: train NMSE 0.714524  val NMSE 0.735551
+  epoch 8: train NMSE 0.714130  val NMSE 0.735189
+  epoch 9: train NMSE 0.713836  val NMSE 0.735119
+  epoch 10: train NMSE 0.713844  val NMSE 0.735186
+  epoch 11: train NMSE 0.713678  val NMSE 0.734954
+  epoch 12: train NMSE 0.713750  val NMSE 0.734875
+  epoch 13: train NMSE 0.713817  val NMSE 0.734675
+  epoch 14: train NMSE 0.713407  val NMSE 0.734903
+  epoch 15: train NMSE 0.713259  val NMSE 0.735080
+  epoch 16: train NMSE 0.713581  val NMSE 0.734681
+  epoch 17: train NMSE 0.713471  val NMSE 0.734701
+  epoch 18: train NMSE 0.713324  val NMSE 0.734820
+  epoch 19: train NMSE 0.713309  val NMSE 0.734587
+  epoch 20: train NMSE 0.713391  val NMSE 0.734809
+  epoch 21: train NMSE 0.713325  val NMSE 0.734997
+  epoch 22: train NMSE 0.712964  val NMSE 0.734806
+  epoch 23: train NMSE 0.712897  val NMSE 0.734622
+  epoch 24: train NMSE 0.712863  val NMSE 0.734819
+  epoch 25: train NMSE 0.713120  val NMSE 0.734730
+  epoch 26: train NMSE 0.712926  val NMSE 0.734699
+  epoch 27: train NMSE 0.712710  val NMSE 0.734642
+  epoch 28: train NMSE 0.713058  val NMSE 0.734526
+  epoch 29: train NMSE 0.712860  val NMSE 0.734570
+  epoch 30: train NMSE 0.712295  val NMSE 0.734809
+  epoch 31: train NMSE 0.712219  val NMSE 0.735012
+  epoch 32: train NMSE 0.712822  val NMSE 0.734466
+  epoch 33: train NMSE 0.712719  val NMSE 0.734825
+  epoch 34: train NMSE 0.712662  val NMSE 0.735096
+  epoch 35: train NMSE 0.712513  val NMSE 0.734782
+  epoch 36: train NMSE 0.712402  val NMSE 0.734591
+  epoch 37: train NMSE 0.712293  val NMSE 0.734957
+  epoch 38: train NMSE 0.712517  val NMSE 0.734734
+  epoch 39: train NMSE 0.712097  val NMSE 0.734797
+  epoch 40: train NMSE 0.712560  val NMSE 0.734739
+  epoch 41: train NMSE 0.712228  val NMSE 0.734516
+  epoch 42: train NMSE 0.712290  val NMSE 0.734797
+  epoch 43: train NMSE 0.712445  val NMSE 0.735027
+  epoch 44: train NMSE 0.712306  val NMSE 0.734650
+  epoch 45: train NMSE 0.711964  val NMSE 0.734799
+  epoch 46: train NMSE 0.712130  val NMSE 0.735059
+  epoch 47: train NMSE 0.712216  val NMSE 0.734689
+  epoch 48: train NMSE 0.712061  val NMSE 0.734905
+  epoch 49: train NMSE 0.712100  val NMSE 0.734772
+  epoch 50: train NMSE 0.712081  val NMSE 0.734747
+  epoch 51: train NMSE 0.712001  val NMSE 0.734773
+  epoch 52: train NMSE 0.712170  val NMSE 0.734653
+  epoch 53: train NMSE 0.712095  val NMSE 0.734826
+  epoch 54: train NMSE 0.711875  val NMSE 0.734755
+  epoch 55: train NMSE 0.711845  val NMSE 0.734729
+  epoch 56: train NMSE 0.711822  val NMSE 0.734977
+  epoch 57: train NMSE 0.712042  val NMSE 0.734791
+  epoch 58: train NMSE 0.711832  val NMSE 0.734687
+  epoch 59: train NMSE 0.711919  val NMSE 0.734872
+  epoch 60: train NMSE 0.711755  val NMSE 0.735012
+  epoch 61: train NMSE 0.711915  val NMSE 0.734730
+  epoch 62: train NMSE 0.711372  val NMSE 0.734955
+  early stop at epoch 62 (best val 0.734466)
+  gate val<=0.737: PASS (0.7345 vs PCA 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r32_seed44.pt (best val 0.734466 @ epoch 32, stopped 62)
+seed 45
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7351
+  encoder feature std (epoch 1): 0.9931
+  epoch 1: train NMSE 0.710416  val NMSE 0.734887
+  epoch 2: train NMSE 0.710643  val NMSE 0.734915
+  epoch 3: train NMSE 0.711315  val NMSE 0.734950
+  epoch 4: train NMSE 0.713064  val NMSE 0.735425
+  epoch 5: train NMSE 0.714748  val NMSE 0.735919
+  epoch 6: train NMSE 0.714776  val NMSE 0.735731
+  epoch 7: train NMSE 0.714336  val NMSE 0.735445
+  epoch 8: train NMSE 0.714446  val NMSE 0.735203
+  epoch 9: train NMSE 0.714024  val NMSE 0.735105
+  epoch 10: train NMSE 0.714148  val NMSE 0.735157
+  epoch 11: train NMSE 0.713843  val NMSE 0.734904
+  epoch 12: train NMSE 0.713777  val NMSE 0.734909
+  epoch 13: train NMSE 0.713856  val NMSE 0.735032
+  epoch 14: train NMSE 0.713441  val NMSE 0.734847
+  epoch 15: train NMSE 0.713237  val NMSE 0.734841
+  epoch 16: train NMSE 0.713321  val NMSE 0.734871
+  epoch 17: train NMSE 0.713297  val NMSE 0.734849
+  epoch 18: train NMSE 0.713610  val NMSE 0.734755
+  epoch 19: train NMSE 0.713239  val NMSE 0.734716
+  epoch 20: train NMSE 0.712885  val NMSE 0.734653
+  epoch 21: train NMSE 0.713086  val NMSE 0.734805
+  epoch 22: train NMSE 0.713194  val NMSE 0.734665
+  epoch 23: train NMSE 0.712910  val NMSE 0.734748
+  epoch 24: train NMSE 0.712851  val NMSE 0.734511
+  epoch 25: train NMSE 0.712717  val NMSE 0.734776
+  epoch 26: train NMSE 0.712805  val NMSE 0.734853
+  epoch 27: train NMSE 0.712651  val NMSE 0.734856
+  epoch 28: train NMSE 0.712963  val NMSE 0.734474
+  epoch 29: train NMSE 0.712435  val NMSE 0.734943
+  epoch 30: train NMSE 0.712601  val NMSE 0.734629
+  epoch 31: train NMSE 0.712666  val NMSE 0.734697
+  epoch 32: train NMSE 0.712269  val NMSE 0.734659
+  epoch 33: train NMSE 0.712539  val NMSE 0.734588
+  epoch 34: train NMSE 0.712398  val NMSE 0.734821
+  epoch 35: train NMSE 0.712499  val NMSE 0.734997
+  epoch 36: train NMSE 0.712500  val NMSE 0.734740
+  epoch 37: train NMSE 0.712659  val NMSE 0.734735
+  epoch 38: train NMSE 0.712643  val NMSE 0.734841
+  epoch 39: train NMSE 0.712524  val NMSE 0.734865
+  epoch 40: train NMSE 0.712694  val NMSE 0.734802
+  epoch 41: train NMSE 0.712436  val NMSE 0.734702
+  epoch 42: train NMSE 0.712515  val NMSE 0.734701
+  epoch 43: train NMSE 0.712301  val NMSE 0.734804
+  epoch 44: train NMSE 0.712267  val NMSE 0.734743
+  epoch 45: train NMSE 0.712097  val NMSE 0.735021
+  epoch 46: train NMSE 0.711959  val NMSE 0.734781
+  epoch 47: train NMSE 0.711998  val NMSE 0.734785
+  epoch 48: train NMSE 0.712359  val NMSE 0.734597
+  epoch 49: train NMSE 0.712239  val NMSE 0.734857
+  epoch 50: train NMSE 0.711946  val NMSE 0.734997
+  epoch 51: train NMSE 0.712025  val NMSE 0.734928
+  epoch 52: train NMSE 0.711955  val NMSE 0.734882
+  epoch 53: train NMSE 0.711936  val NMSE 0.734663
+  epoch 54: train NMSE 0.711871  val NMSE 0.734909
+  epoch 55: train NMSE 0.711815  val NMSE 0.734775
+  epoch 56: train NMSE 0.712027  val NMSE 0.734828
+  epoch 57: train NMSE 0.712205  val NMSE 0.734722
+  epoch 58: train NMSE 0.711800  val NMSE 0.735028
+  early stop at epoch 58 (best val 0.734474)
+  gate val<=0.737: PASS (0.7345 vs PCA 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r32_seed45.pt (best val 0.734474 @ epoch 28, stopped 58)
+seed 46
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7351
+  encoder feature std (epoch 1): 0.9931
+  epoch 1: train NMSE 0.710159  val NMSE 0.735058
+  epoch 2: train NMSE 0.710422  val NMSE 0.734923
+  epoch 3: train NMSE 0.711532  val NMSE 0.735211
+  epoch 4: train NMSE 0.712999  val NMSE 0.735309
+  epoch 5: train NMSE 0.714551  val NMSE 0.735562
+  epoch 6: train NMSE 0.714578  val NMSE 0.735890
+  epoch 7: train NMSE 0.714717  val NMSE 0.735633
+  epoch 8: train NMSE 0.714338  val NMSE 0.735359
+  epoch 9: train NMSE 0.713924  val NMSE 0.735092
+  epoch 10: train NMSE 0.713673  val NMSE 0.735155
+  epoch 11: train NMSE 0.713858  val NMSE 0.734897
+  epoch 12: train NMSE 0.713585  val NMSE 0.734828
+  epoch 13: train NMSE 0.713596  val NMSE 0.734717
+  epoch 14: train NMSE 0.713436  val NMSE 0.734912
+  epoch 15: train NMSE 0.713276  val NMSE 0.734614
+  epoch 16: train NMSE 0.713328  val NMSE 0.735033
+  epoch 17: train NMSE 0.713395  val NMSE 0.734699
+  epoch 18: train NMSE 0.713568  val NMSE 0.734659
+  epoch 19: train NMSE 0.713227  val NMSE 0.734986
+  epoch 20: train NMSE 0.713215  val NMSE 0.734604
+  epoch 21: train NMSE 0.712999  val NMSE 0.734658
+  epoch 22: train NMSE 0.713356  val NMSE 0.734815
+  epoch 23: train NMSE 0.712882  val NMSE 0.734891
+  epoch 24: train NMSE 0.712990  val NMSE 0.734565
+  epoch 25: train NMSE 0.712736  val NMSE 0.734932
+  epoch 26: train NMSE 0.712858  val NMSE 0.734611
+  epoch 27: train NMSE 0.712849  val NMSE 0.734466
+  epoch 28: train NMSE 0.712999  val NMSE 0.734592
+  epoch 29: train NMSE 0.712792  val NMSE 0.734801
+  epoch 30: train NMSE 0.712668  val NMSE 0.734707
+  epoch 31: train NMSE 0.712513  val NMSE 0.735036
+  epoch 32: train NMSE 0.712754  val NMSE 0.734742
+  epoch 33: train NMSE 0.712868  val NMSE 0.734721
+  epoch 34: train NMSE 0.712227  val NMSE 0.734961
+  epoch 35: train NMSE 0.712127  val NMSE 0.734731
+  epoch 36: train NMSE 0.712653  val NMSE 0.734736
+  epoch 37: train NMSE 0.712463  val NMSE 0.734712
+  epoch 38: train NMSE 0.712201  val NMSE 0.734758
+  epoch 39: train NMSE 0.712220  val NMSE 0.734718
+  epoch 40: train NMSE 0.712382  val NMSE 0.734995
+  epoch 41: train NMSE 0.712246  val NMSE 0.734785
+  epoch 42: train NMSE 0.712318  val NMSE 0.734738
+  epoch 43: train NMSE 0.712241  val NMSE 0.734855
+  epoch 44: train NMSE 0.712017  val NMSE 0.734816
+  epoch 45: train NMSE 0.711988  val NMSE 0.734716
+  epoch 46: train NMSE 0.712328  val NMSE 0.734796
+  epoch 47: train NMSE 0.712219  val NMSE 0.734701
+  epoch 48: train NMSE 0.712167  val NMSE 0.734745
+  epoch 49: train NMSE 0.712160  val NMSE 0.734645
+  epoch 50: train NMSE 0.712013  val NMSE 0.734713
+  epoch 51: train NMSE 0.712016  val NMSE 0.734575
+  epoch 52: train NMSE 0.711855  val NMSE 0.734921
+  epoch 53: train NMSE 0.711808  val NMSE 0.734954
+  epoch 54: train NMSE 0.711934  val NMSE 0.734758
+  epoch 55: train NMSE 0.711998  val NMSE 0.734789
+  epoch 56: train NMSE 0.711944  val NMSE 0.734689
+  epoch 57: train NMSE 0.711809  val NMSE 0.734701
+  early stop at epoch 57 (best val 0.734466)
+  gate val<=0.737: PASS (0.7345 vs PCA 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r32_seed46.pt (best val 0.734466 @ epoch 27, stopped 57)
+loss=nmse  aligned=True  device=cpu  manifest=e524da6b8398...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4656
+  encoder feature std (epoch 1): 0.9905
+  epoch 1: train NMSE 0.397436  val NMSE 0.465242
+  epoch 2: train NMSE 0.397609  val NMSE 0.466045
+  epoch 3: train NMSE 0.400824  val NMSE 0.467143
+  epoch 4: train NMSE 0.403983  val NMSE 0.469144
+  epoch 5: train NMSE 0.408858  val NMSE 0.470879
+  epoch 6: train NMSE 0.409442  val NMSE 0.470929
+  epoch 7: train NMSE 0.408484  val NMSE 0.470295
+  epoch 8: train NMSE 0.407114  val NMSE 0.469958
+  epoch 9: train NMSE 0.405682  val NMSE 0.470023
+  epoch 10: train NMSE 0.406189  val NMSE 0.469633
+  epoch 11: train NMSE 0.405155  val NMSE 0.469679
+  epoch 12: train NMSE 0.404630  val NMSE 0.469522
+  epoch 13: train NMSE 0.404218  val NMSE 0.469793
+  epoch 14: train NMSE 0.404484  val NMSE 0.469015
+  epoch 15: train NMSE 0.404091  val NMSE 0.469452
+  epoch 16: train NMSE 0.403873  val NMSE 0.469456
+  epoch 17: train NMSE 0.403310  val NMSE 0.470095
+  epoch 18: train NMSE 0.403404  val NMSE 0.469742
+  epoch 19: train NMSE 0.403445  val NMSE 0.469504
+  epoch 20: train NMSE 0.403369  val NMSE 0.469598
+  epoch 21: train NMSE 0.403505  val NMSE 0.469959
+  epoch 22: train NMSE 0.403097  val NMSE 0.469866
+  epoch 23: train NMSE 0.402642  val NMSE 0.469784
+  epoch 24: train NMSE 0.402388  val NMSE 0.469997
+  epoch 25: train NMSE 0.402324  val NMSE 0.470015
+  epoch 26: train NMSE 0.402530  val NMSE 0.469855
+  epoch 27: train NMSE 0.402312  val NMSE 0.469803
+  epoch 28: train NMSE 0.402041  val NMSE 0.469705
+  epoch 29: train NMSE 0.402142  val NMSE 0.469800
+  epoch 30: train NMSE 0.402025  val NMSE 0.469801
+  epoch 31: train NMSE 0.401409  val NMSE 0.469762
+  early stop at epoch 31 (best val 0.465242)
+  gate val<=0.469: PASS (0.4652 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r128_seed42.pt (best val 0.465242 @ epoch 1, stopped 31)
+seed 43
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4656
+  encoder feature std (epoch 1): 0.9911
+  epoch 1: train NMSE 0.397529  val NMSE 0.465486
+  epoch 2: train NMSE 0.397478  val NMSE 0.466012
+  epoch 3: train NMSE 0.400342  val NMSE 0.467488
+  epoch 4: train NMSE 0.404524  val NMSE 0.468629
+  epoch 5: train NMSE 0.408371  val NMSE 0.470954
+  epoch 6: train NMSE 0.409164  val NMSE 0.470468
+  epoch 7: train NMSE 0.408248  val NMSE 0.470365
+  epoch 8: train NMSE 0.406895  val NMSE 0.469967
+  epoch 9: train NMSE 0.406094  val NMSE 0.469835
+  epoch 10: train NMSE 0.405804  val NMSE 0.469868
+  epoch 11: train NMSE 0.404698  val NMSE 0.469804
+  epoch 12: train NMSE 0.404720  val NMSE 0.469384
+  epoch 13: train NMSE 0.404767  val NMSE 0.469841
+  epoch 14: train NMSE 0.404226  val NMSE 0.469830
+  epoch 15: train NMSE 0.404104  val NMSE 0.469523
+  epoch 16: train NMSE 0.403752  val NMSE 0.469549
+  epoch 17: train NMSE 0.403748  val NMSE 0.469655
+  epoch 18: train NMSE 0.403454  val NMSE 0.469787
+  epoch 19: train NMSE 0.402823  val NMSE 0.469335
+  epoch 20: train NMSE 0.403116  val NMSE 0.469312
+  epoch 21: train NMSE 0.402956  val NMSE 0.469792
+  epoch 22: train NMSE 0.402634  val NMSE 0.470164
+  epoch 23: train NMSE 0.402554  val NMSE 0.469763
+  epoch 24: train NMSE 0.402742  val NMSE 0.469940
+  epoch 25: train NMSE 0.402152  val NMSE 0.469993
+  epoch 26: train NMSE 0.402658  val NMSE 0.469526
+  epoch 27: train NMSE 0.402094  val NMSE 0.469876
+  epoch 28: train NMSE 0.402062  val NMSE 0.470003
+  epoch 29: train NMSE 0.401980  val NMSE 0.469851
+  epoch 30: train NMSE 0.401831  val NMSE 0.469771
+  epoch 31: train NMSE 0.402234  val NMSE 0.469536
+  early stop at epoch 31 (best val 0.465486)
+  gate val<=0.469: PASS (0.4655 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r128_seed43.pt (best val 0.465486 @ epoch 1, stopped 31)
+seed 44
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4656
+  encoder feature std (epoch 1): 0.9904
+  epoch 1: train NMSE 0.397511  val NMSE 0.465363
+  epoch 2: train NMSE 0.397631  val NMSE 0.465911
+  epoch 3: train NMSE 0.400273  val NMSE 0.467401
+  epoch 4: train NMSE 0.404264  val NMSE 0.469135
+  epoch 5: train NMSE 0.408718  val NMSE 0.470237
+  epoch 6: train NMSE 0.409021  val NMSE 0.470747
+  epoch 7: train NMSE 0.408772  val NMSE 0.470725
+  epoch 8: train NMSE 0.407384  val NMSE 0.470035
+  epoch 9: train NMSE 0.406821  val NMSE 0.469731
+  epoch 10: train NMSE 0.405588  val NMSE 0.469913
+  epoch 11: train NMSE 0.404965  val NMSE 0.469840
+  epoch 12: train NMSE 0.404790  val NMSE 0.469544
+  epoch 13: train NMSE 0.404480  val NMSE 0.469307
+  epoch 14: train NMSE 0.404382  val NMSE 0.469844
+  epoch 15: train NMSE 0.404071  val NMSE 0.469509
+  epoch 16: train NMSE 0.403678  val NMSE 0.469676
+  epoch 17: train NMSE 0.403503  val NMSE 0.469646
+  epoch 18: train NMSE 0.403419  val NMSE 0.469868
+  epoch 19: train NMSE 0.403282  val NMSE 0.469805
+  epoch 20: train NMSE 0.403386  val NMSE 0.469375
+  epoch 21: train NMSE 0.403211  val NMSE 0.469642
+  epoch 22: train NMSE 0.402996  val NMSE 0.470030
+  epoch 23: train NMSE 0.402730  val NMSE 0.469693
+  epoch 24: train NMSE 0.402262  val NMSE 0.470084
+  epoch 25: train NMSE 0.402542  val NMSE 0.469886
+  epoch 26: train NMSE 0.402226  val NMSE 0.469807
+  epoch 27: train NMSE 0.402249  val NMSE 0.470141
+  epoch 28: train NMSE 0.402198  val NMSE 0.469539
+  epoch 29: train NMSE 0.402292  val NMSE 0.469991
+  epoch 30: train NMSE 0.402082  val NMSE 0.470354
+  epoch 31: train NMSE 0.402067  val NMSE 0.470328
+  early stop at epoch 31 (best val 0.465363)
+  gate val<=0.469: PASS (0.4654 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r128_seed44.pt (best val 0.465363 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4656
+  encoder feature std (epoch 1): 0.9908
+  epoch 1: train NMSE 0.397400  val NMSE 0.465411
+  epoch 2: train NMSE 0.397338  val NMSE 0.466113
+  epoch 3: train NMSE 0.400461  val NMSE 0.467240
+  epoch 4: train NMSE 0.404369  val NMSE 0.468830
+  epoch 5: train NMSE 0.408532  val NMSE 0.471012
+  epoch 6: train NMSE 0.409257  val NMSE 0.470853
+  epoch 7: train NMSE 0.407788  val NMSE 0.470533
+  epoch 8: train NMSE 0.406799  val NMSE 0.470036
+  epoch 9: train NMSE 0.406257  val NMSE 0.469631
+  epoch 10: train NMSE 0.405575  val NMSE 0.469285
+  epoch 11: train NMSE 0.405052  val NMSE 0.469711
+  epoch 12: train NMSE 0.405046  val NMSE 0.469148
+  epoch 13: train NMSE 0.404130  val NMSE 0.469995
+  epoch 14: train NMSE 0.404495  val NMSE 0.469783
+  epoch 15: train NMSE 0.404049  val NMSE 0.469686
+  epoch 16: train NMSE 0.403647  val NMSE 0.469389
+  epoch 17: train NMSE 0.403839  val NMSE 0.469634
+  epoch 18: train NMSE 0.403581  val NMSE 0.469921
+  epoch 19: train NMSE 0.403391  val NMSE 0.469643
+  epoch 20: train NMSE 0.403338  val NMSE 0.469459
+  epoch 21: train NMSE 0.403174  val NMSE 0.469566
+  epoch 22: train NMSE 0.402730  val NMSE 0.470029
+  epoch 23: train NMSE 0.402571  val NMSE 0.469951
+  epoch 24: train NMSE 0.402757  val NMSE 0.469913
+  epoch 25: train NMSE 0.402388  val NMSE 0.469598
+  epoch 26: train NMSE 0.401996  val NMSE 0.469899
+  epoch 27: train NMSE 0.402254  val NMSE 0.469718
+  epoch 28: train NMSE 0.401959  val NMSE 0.469907
+  epoch 29: train NMSE 0.402015  val NMSE 0.470129
+  epoch 30: train NMSE 0.402121  val NMSE 0.469992
+  epoch 31: train NMSE 0.401814  val NMSE 0.469662
+  early stop at epoch 31 (best val 0.465411)
+  gate val<=0.469: PASS (0.4654 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r128_seed45.pt (best val 0.465411 @ epoch 1, stopped 31)
+seed 46
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4656
+  encoder feature std (epoch 1): 0.9908
+  epoch 1: train NMSE 0.397635  val NMSE 0.465701
+  epoch 2: train NMSE 0.397619  val NMSE 0.466096
+  epoch 3: train NMSE 0.400916  val NMSE 0.467387
+  epoch 4: train NMSE 0.404042  val NMSE 0.468908
+  epoch 5: train NMSE 0.408710  val NMSE 0.470875
+  epoch 6: train NMSE 0.409069  val NMSE 0.470849
+  epoch 7: train NMSE 0.408306  val NMSE 0.470500
+  epoch 8: train NMSE 0.407005  val NMSE 0.470120
+  epoch 9: train NMSE 0.406491  val NMSE 0.469680
+  epoch 10: train NMSE 0.405592  val NMSE 0.470017
+  epoch 11: train NMSE 0.405465  val NMSE 0.469513
+  epoch 12: train NMSE 0.404611  val NMSE 0.469461
+  epoch 13: train NMSE 0.404166  val NMSE 0.469850
+  epoch 14: train NMSE 0.404162  val NMSE 0.469908
+  epoch 15: train NMSE 0.403787  val NMSE 0.469573
+  epoch 16: train NMSE 0.403754  val NMSE 0.469696
+  epoch 17: train NMSE 0.404054  val NMSE 0.469479
+  epoch 18: train NMSE 0.403459  val NMSE 0.470004
+  epoch 19: train NMSE 0.403434  val NMSE 0.469616
+  epoch 20: train NMSE 0.403614  val NMSE 0.469700
+  epoch 21: train NMSE 0.403402  val NMSE 0.469799
+  epoch 22: train NMSE 0.402622  val NMSE 0.469746
+  epoch 23: train NMSE 0.402492  val NMSE 0.470283
+  epoch 24: train NMSE 0.402342  val NMSE 0.469984
+  epoch 25: train NMSE 0.402367  val NMSE 0.469800
+  epoch 26: train NMSE 0.402295  val NMSE 0.470048
+  epoch 27: train NMSE 0.402660  val NMSE 0.469512
+  epoch 28: train NMSE 0.402046  val NMSE 0.469946
+  epoch 29: train NMSE 0.402055  val NMSE 0.469821
+  epoch 30: train NMSE 0.402028  val NMSE 0.469750
+  epoch 31: train NMSE 0.401749  val NMSE 0.469953
+  early stop at epoch 31 (best val 0.465701)
+  gate val<=0.469: PASS (0.4657 vs PCA 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_aligned_r128_seed46.pt (best val 0.465701 @ epoch 1, stopped 31)
+loss=precoding  aligned=True  device=cpu  manifest=e524da6b8398...
+latent_dim=32
+seed 42
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7353
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.9246
+  epoch 1: train loss -0.3024 (nmse 0.7154, se 0.7386)  val loss -0.2995
+  epoch 2: train loss -0.3877 (nmse 0.7341, se 0.8685)  val loss -0.3121
+  epoch 3: train loss -0.4262 (nmse 0.7562, se 0.9329)  val loss -0.3058
+  epoch 4: train loss -0.4445 (nmse 0.7762, se 0.9677)  val loss -0.2945
+  epoch 5: train loss -0.4584 (nmse 0.7922, se 0.9943)  val loss -0.2831
+  epoch 6: train loss -0.4911 (nmse 0.8013, se 1.0450)  val loss -0.2804
+  epoch 7: train loss -0.5237 (nmse 0.8068, se 1.0940)  val loss -0.2781
+  epoch 8: train loss -0.5511 (nmse 0.8116, se 1.1351)  val loss -0.2737
+  epoch 9: train loss -0.5727 (nmse 0.8155, se 1.1676)  val loss -0.2724
+  epoch 10: train loss -0.5924 (nmse 0.8194, se 1.1974)  val loss -0.2700
+  epoch 11: train loss -0.6088 (nmse 0.8223, se 1.2221)  val loss -0.2674
+  epoch 12: train loss -0.6244 (nmse 0.8259, se 1.2459)  val loss -0.2690
+  epoch 13: train loss -0.6368 (nmse 0.8286, se 1.2648)  val loss -0.2632
+  epoch 14: train loss -0.6533 (nmse 0.8323, se 1.2900)  val loss -0.2651
+  epoch 15: train loss -0.6662 (nmse 0.8351, se 1.3096)  val loss -0.2623
+  epoch 16: train loss -0.6787 (nmse 0.8378, se 1.3286)  val loss -0.2609
+  epoch 17: train loss -0.6909 (nmse 0.8412, se 1.3475)  val loss -0.2585
+  epoch 18: train loss -0.6985 (nmse 0.8440, se 1.3596)  val loss -0.2543
+  epoch 19: train loss -0.7084 (nmse 0.8468, se 1.3749)  val loss -0.2545
+  epoch 20: train loss -0.7185 (nmse 0.8496, se 1.3905)  val loss -0.2556
+  epoch 21: train loss -0.7256 (nmse 0.8542, se 1.4027)  val loss -0.2499
+  epoch 22: train loss -0.7303 (nmse 0.8572, se 1.4107)  val loss -0.2513
+  epoch 23: train loss -0.7397 (nmse 0.8601, se 1.4253)  val loss -0.2483
+  epoch 24: train loss -0.7404 (nmse 0.8643, se 1.4281)  val loss -0.2458
+  epoch 25: train loss -0.7442 (nmse 0.8670, se 1.4347)  val loss -0.2404
+  epoch 26: train loss -0.7563 (nmse 0.8687, se 1.4527)  val loss -0.2441
+  epoch 27: train loss -0.7670 (nmse 0.8704, se 1.4688)  val loss -0.2472
+  epoch 28: train loss -0.7726 (nmse 0.8725, se 1.4776)  val loss -0.2467
+  epoch 29: train loss -0.7748 (nmse 0.8743, se 1.4815)  val loss -0.2498
+  epoch 30: train loss -0.7815 (nmse 0.8757, se 1.4917)  val loss -0.2439
+  epoch 31: train loss -0.7870 (nmse 0.8782, se 1.5006)  val loss -0.2443
+  epoch 32: train loss -0.7909 (nmse 0.8802, se 1.5071)  val loss -0.2439
+  early stop at epoch 32 (best val -0.312081)
+  best val loss -0.3121 (PCA ref NMSE 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r32_seed42.pt (best val -0.312081 @ epoch 2, stopped 32)
+seed 43
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7352
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.8989
+  epoch 1: train loss -0.3036 (nmse 0.7154, se 0.7403)  val loss -0.2895
+  epoch 2: train loss -0.3874 (nmse 0.7336, se 0.8679)  val loss -0.3063
+  epoch 3: train loss -0.4301 (nmse 0.7554, se 0.9382)  val loss -0.3023
+  epoch 4: train loss -0.4458 (nmse 0.7749, se 0.9690)  val loss -0.2928
+  epoch 5: train loss -0.4583 (nmse 0.7907, se 0.9937)  val loss -0.2857
+  epoch 6: train loss -0.4883 (nmse 0.7994, se 1.0401)  val loss -0.2860
+  epoch 7: train loss -0.5205 (nmse 0.8050, se 1.0886)  val loss -0.2851
+  epoch 8: train loss -0.5462 (nmse 0.8095, se 1.1272)  val loss -0.2842
+  epoch 9: train loss -0.5693 (nmse 0.8135, se 1.1620)  val loss -0.2815
+  epoch 10: train loss -0.5877 (nmse 0.8171, se 1.1898)  val loss -0.2793
+  epoch 11: train loss -0.6069 (nmse 0.8205, se 1.2186)  val loss -0.2780
+  epoch 12: train loss -0.6205 (nmse 0.8238, se 1.2395)  val loss -0.2775
+  epoch 13: train loss -0.6361 (nmse 0.8271, se 1.2632)  val loss -0.2745
+  epoch 14: train loss -0.6492 (nmse 0.8296, se 1.2830)  val loss -0.2740
+  epoch 15: train loss -0.6641 (nmse 0.8336, se 1.3060)  val loss -0.2702
+  epoch 16: train loss -0.6753 (nmse 0.8356, se 1.3228)  val loss -0.2699
+  epoch 17: train loss -0.6903 (nmse 0.8390, se 1.3458)  val loss -0.2646
+  epoch 18: train loss -0.6969 (nmse 0.8437, se 1.3571)  val loss -0.2627
+  epoch 19: train loss -0.7090 (nmse 0.8468, se 1.3757)  val loss -0.2636
+  epoch 20: train loss -0.7131 (nmse 0.8509, se 1.3834)  val loss -0.2555
+  epoch 21: train loss -0.7212 (nmse 0.8547, se 1.3966)  val loss -0.2531
+  epoch 22: train loss -0.7254 (nmse 0.8575, se 1.4037)  val loss -0.2454
+  epoch 23: train loss -0.7328 (nmse 0.8606, se 1.4157)  val loss -0.2473
+  epoch 24: train loss -0.7399 (nmse 0.8639, se 1.4273)  val loss -0.2377
+  epoch 25: train loss -0.7473 (nmse 0.8675, se 1.4394)  val loss -0.2458
+  epoch 26: train loss -0.7632 (nmse 0.8673, se 1.4619)  val loss -0.2404
+  epoch 27: train loss -0.7678 (nmse 0.8713, se 1.4703)  val loss -0.2406
+  epoch 28: train loss -0.7723 (nmse 0.8718, se 1.4770)  val loss -0.2358
+  epoch 29: train loss -0.7788 (nmse 0.8758, se 1.4879)  val loss -0.2348
+  epoch 30: train loss -0.7849 (nmse 0.8763, se 1.4969)  val loss -0.2343
+  epoch 31: train loss -0.7917 (nmse 0.8793, se 1.5079)  val loss -0.2289
+  epoch 32: train loss -0.7965 (nmse 0.8808, se 1.5154)  val loss -0.2305
+  early stop at epoch 32 (best val -0.306262)
+  best val loss -0.3063 (PCA ref NMSE 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r32_seed43.pt (best val -0.306262 @ epoch 2, stopped 32)
+seed 44
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7373
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.9031
+  epoch 1: train loss -0.3039 (nmse 0.7150, se 0.7406)  val loss -0.2902
+  epoch 2: train loss -0.3888 (nmse 0.7333, se 0.8697)  val loss -0.3045
+  epoch 3: train loss -0.4295 (nmse 0.7550, se 0.9372)  val loss -0.3019
+  epoch 4: train loss -0.4456 (nmse 0.7744, se 0.9685)  val loss -0.2976
+  epoch 5: train loss -0.4591 (nmse 0.7901, se 0.9944)  val loss -0.2911
+  epoch 6: train loss -0.4892 (nmse 0.7987, se 1.0412)  val loss -0.2869
+  epoch 7: train loss -0.5242 (nmse 0.8046, se 1.0936)  val loss -0.2871
+  epoch 8: train loss -0.5484 (nmse 0.8088, se 1.1301)  val loss -0.2852
+  epoch 9: train loss -0.5694 (nmse 0.8134, se 1.1621)  val loss -0.2830
+  epoch 10: train loss -0.5901 (nmse 0.8169, se 1.1932)  val loss -0.2804
+  epoch 11: train loss -0.6076 (nmse 0.8202, se 1.2196)  val loss -0.2774
+  epoch 12: train loss -0.6248 (nmse 0.8237, se 1.2456)  val loss -0.2784
+  epoch 13: train loss -0.6367 (nmse 0.8269, se 1.2639)  val loss -0.2765
+  epoch 14: train loss -0.6524 (nmse 0.8298, se 1.2876)  val loss -0.2732
+  epoch 15: train loss -0.6651 (nmse 0.8330, se 1.3071)  val loss -0.2741
+  epoch 16: train loss -0.6755 (nmse 0.8359, se 1.3232)  val loss -0.2704
+  epoch 17: train loss -0.6885 (nmse 0.8396, se 1.3434)  val loss -0.2685
+  epoch 18: train loss -0.6976 (nmse 0.8418, se 1.3574)  val loss -0.2666
+  epoch 19: train loss -0.7083 (nmse 0.8454, se 1.3742)  val loss -0.2638
+  epoch 20: train loss -0.7198 (nmse 0.8482, se 1.3918)  val loss -0.2659
+  epoch 21: train loss -0.7286 (nmse 0.8509, se 1.4055)  val loss -0.2573
+  epoch 22: train loss -0.7345 (nmse 0.8544, se 1.4155)  val loss -0.2604
+  epoch 23: train loss -0.7421 (nmse 0.8578, se 1.4278)  val loss -0.2564
+  epoch 24: train loss -0.7487 (nmse 0.8603, se 1.4383)  val loss -0.2539
+  epoch 25: train loss -0.7546 (nmse 0.8652, se 1.4488)  val loss -0.2508
+  epoch 26: train loss -0.7606 (nmse 0.8676, se 1.4584)  val loss -0.2489
+  epoch 27: train loss -0.7638 (nmse 0.8716, se 1.4647)  val loss -0.2477
+  epoch 28: train loss -0.7712 (nmse 0.8736, se 1.4761)  val loss -0.2476
+  epoch 29: train loss -0.7783 (nmse 0.8764, se 1.4874)  val loss -0.2425
+  epoch 30: train loss -0.7842 (nmse 0.8780, se 1.4966)  val loss -0.2440
+  epoch 31: train loss -0.7926 (nmse 0.8792, se 1.5090)  val loss -0.2419
+  epoch 32: train loss -0.7932 (nmse 0.8824, se 1.5113)  val loss -0.2438
+  early stop at epoch 32 (best val -0.304509)
+  best val loss -0.3045 (PCA ref NMSE 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r32_seed44.pt (best val -0.304509 @ epoch 2, stopped 32)
+seed 45
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7366
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.8418
+  epoch 1: train loss -0.3045 (nmse 0.7152, se 0.7415)  val loss -0.2879
+  epoch 2: train loss -0.3882 (nmse 0.7334, se 0.8689)  val loss -0.3014
+  epoch 3: train loss -0.4297 (nmse 0.7544, se 0.9372)  val loss -0.2993
+  epoch 4: train loss -0.4490 (nmse 0.7738, se 0.9730)  val loss -0.2913
+  epoch 5: train loss -0.4605 (nmse 0.7894, se 0.9962)  val loss -0.2796
+  epoch 6: train loss -0.4878 (nmse 0.7986, se 1.0391)  val loss -0.2794
+  epoch 7: train loss -0.5283 (nmse 0.8039, se 1.0992)  val loss -0.2791
+  epoch 8: train loss -0.5514 (nmse 0.8086, se 1.1342)  val loss -0.2714
+  epoch 9: train loss -0.5727 (nmse 0.8127, se 1.1664)  val loss -0.2721
+  epoch 10: train loss -0.5916 (nmse 0.8158, se 1.1948)  val loss -0.2739
+  epoch 11: train loss -0.6107 (nmse 0.8194, se 1.2237)  val loss -0.2671
+  epoch 12: train loss -0.6221 (nmse 0.8222, se 1.2412)  val loss -0.2696
+  epoch 13: train loss -0.6367 (nmse 0.8256, se 1.2635)  val loss -0.2637
+  epoch 14: train loss -0.6521 (nmse 0.8282, se 1.2865)  val loss -0.2628
+  epoch 15: train loss -0.6650 (nmse 0.8316, se 1.3064)  val loss -0.2646
+  epoch 16: train loss -0.6758 (nmse 0.8342, se 1.3230)  val loss -0.2566
+  epoch 17: train loss -0.6890 (nmse 0.8369, se 1.3429)  val loss -0.2607
+  epoch 18: train loss -0.6977 (nmse 0.8396, se 1.3565)  val loss -0.2578
+  epoch 19: train loss -0.7080 (nmse 0.8431, se 1.3728)  val loss -0.2576
+  epoch 20: train loss -0.7143 (nmse 0.8456, se 1.3829)  val loss -0.2589
+  epoch 21: train loss -0.7252 (nmse 0.8495, se 1.4001)  val loss -0.2545
+  epoch 22: train loss -0.7320 (nmse 0.8516, se 1.4107)  val loss -0.2481
+  epoch 23: train loss -0.7372 (nmse 0.8567, se 1.4203)  val loss -0.2427
+  epoch 24: train loss -0.7344 (nmse 0.8623, se 1.4187)  val loss -0.2415
+  epoch 25: train loss -0.7435 (nmse 0.8652, se 1.4330)  val loss -0.2483
+  epoch 26: train loss -0.7486 (nmse 0.8662, se 1.4406)  val loss -0.2418
+  epoch 27: train loss -0.7633 (nmse 0.8678, se 1.4623)  val loss -0.2451
+  epoch 28: train loss -0.7693 (nmse 0.8675, se 1.4708)  val loss -0.2390
+  epoch 29: train loss -0.7764 (nmse 0.8696, se 1.4818)  val loss -0.2409
+  epoch 30: train loss -0.7821 (nmse 0.8718, se 1.4910)  val loss -0.2405
+  epoch 31: train loss -0.7897 (nmse 0.8749, se 1.5031)  val loss -0.2403
+  epoch 32: train loss -0.7880 (nmse 0.8763, se 1.5013)  val loss -0.2365
+  early stop at epoch 32 (best val -0.301437)
+  best val loss -0.3014 (PCA ref NMSE 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r32_seed45.pt (best val -0.301437 @ epoch 2, stopped 32)
+seed 46
+  PCA@r=32 val NMSE (gate): 0.7366  artifact=0a987114d934...
+  t=0 val NMSE (post PCA-init): 0.7369
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.8782
+  epoch 1: train loss -0.3006 (nmse 0.7151, se 0.7359)  val loss -0.2667
+  epoch 2: train loss -0.3828 (nmse 0.7333, se 0.8612)  val loss -0.2847
+  epoch 3: train loss -0.4236 (nmse 0.7550, se 0.9287)  val loss -0.2838
+  epoch 4: train loss -0.4421 (nmse 0.7743, se 0.9634)  val loss -0.2773
+  epoch 5: train loss -0.4530 (nmse 0.7900, se 0.9857)  val loss -0.2682
+  epoch 6: train loss -0.4825 (nmse 0.7993, se 1.0318)  val loss -0.2674
+  epoch 7: train loss -0.5173 (nmse 0.8048, se 1.0839)  val loss -0.2656
+  epoch 8: train loss -0.5420 (nmse 0.8095, se 1.1212)  val loss -0.2628
+  epoch 9: train loss -0.5645 (nmse 0.8136, se 1.1552)  val loss -0.2595
+  epoch 10: train loss -0.5841 (nmse 0.8173, se 1.1848)  val loss -0.2544
+  epoch 11: train loss -0.6010 (nmse 0.8203, se 1.2101)  val loss -0.2565
+  epoch 12: train loss -0.6170 (nmse 0.8240, se 1.2345)  val loss -0.2510
+  epoch 13: train loss -0.6303 (nmse 0.8274, se 1.2550)  val loss -0.2489
+  epoch 14: train loss -0.6473 (nmse 0.8297, se 1.2803)  val loss -0.2470
+  epoch 15: train loss -0.6577 (nmse 0.8332, se 1.2967)  val loss -0.2410
+  epoch 16: train loss -0.6701 (nmse 0.8365, se 1.3158)  val loss -0.2431
+  epoch 17: train loss -0.6813 (nmse 0.8392, se 1.3330)  val loss -0.2443
+  epoch 18: train loss -0.6909 (nmse 0.8425, se 1.3480)  val loss -0.2384
+  epoch 19: train loss -0.6991 (nmse 0.8455, se 1.3611)  val loss -0.2335
+  epoch 20: train loss -0.7088 (nmse 0.8484, se 1.3761)  val loss -0.2300
+  epoch 21: train loss -0.7120 (nmse 0.8523, se 1.3824)  val loss -0.2331
+  epoch 22: train loss -0.7205 (nmse 0.8557, se 1.3960)  val loss -0.2368
+  epoch 23: train loss -0.7314 (nmse 0.8580, se 1.4126)  val loss -0.2276
+  epoch 24: train loss -0.7341 (nmse 0.8619, se 1.4181)  val loss -0.2272
+  epoch 25: train loss -0.7429 (nmse 0.8629, se 1.4311)  val loss -0.2252
+  epoch 26: train loss -0.7503 (nmse 0.8661, se 1.4431)  val loss -0.2286
+  epoch 27: train loss -0.7580 (nmse 0.8679, se 1.4549)  val loss -0.2197
+  epoch 28: train loss -0.7624 (nmse 0.8708, se 1.4623)  val loss -0.2252
+  epoch 29: train loss -0.7666 (nmse 0.8741, se 1.4697)  val loss -0.2241
+  epoch 30: train loss -0.7722 (nmse 0.8764, se 1.4787)  val loss -0.2209
+  epoch 31: train loss -0.7757 (nmse 0.8786, se 1.4846)  val loss -0.2182
+  epoch 32: train loss -0.7800 (nmse 0.8824, se 1.4925)  val loss -0.2201
+  early stop at epoch 32 (best val -0.284727)
+  best val loss -0.2847 (PCA ref NMSE 0.7366)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r32_seed46.pt (best val -0.284727 @ epoch 2, stopped 32)
+loss=precoding  aligned=True  device=cpu  manifest=e524da6b8398...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4674
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.9249
+  epoch 1: train loss -0.8796 (nmse 0.4073, se 1.4311)  val loss -0.7298
+  epoch 2: train loss -1.0074 (nmse 0.4398, se 1.6277)  val loss -0.7238
+  epoch 3: train loss -1.0283 (nmse 0.4797, se 1.6746)  val loss -0.6980
+  epoch 4: train loss -1.0116 (nmse 0.5146, se 1.6656)  val loss -0.6681
+  epoch 5: train loss -0.9989 (nmse 0.5416, se 1.6591)  val loss -0.6471
+  epoch 6: train loss -1.0296 (nmse 0.5537, se 1.7082)  val loss -0.6418
+  epoch 7: train loss -1.0756 (nmse 0.5594, se 1.7763)  val loss -0.6410
+  epoch 8: train loss -1.1090 (nmse 0.5640, se 1.8260)  val loss -0.6352
+  epoch 9: train loss -1.1338 (nmse 0.5681, se 1.8632)  val loss -0.6351
+  epoch 10: train loss -1.1596 (nmse 0.5712, se 1.9014)  val loss -0.6317
+  epoch 11: train loss -1.1852 (nmse 0.5747, se 1.9394)  val loss -0.6297
+  epoch 12: train loss -1.2030 (nmse 0.5775, se 1.9660)  val loss -0.6254
+  epoch 13: train loss -1.2198 (nmse 0.5827, se 1.9923)  val loss -0.6254
+  epoch 14: train loss -1.2282 (nmse 0.5869, se 2.0062)  val loss -0.6244
+  epoch 15: train loss -1.2467 (nmse 0.5917, se 2.0346)  val loss -0.6242
+  epoch 16: train loss -1.2566 (nmse 0.5952, se 2.0503)  val loss -0.6159
+  epoch 17: train loss -1.2687 (nmse 0.5986, se 2.0690)  val loss -0.6216
+  epoch 18: train loss -1.2767 (nmse 0.6040, se 2.0827)  val loss -0.6158
+  epoch 19: train loss -1.2812 (nmse 0.6113, se 2.0923)  val loss -0.6204
+  epoch 20: train loss -1.2925 (nmse 0.6152, se 2.1101)  val loss -0.6198
+  epoch 21: train loss -1.2991 (nmse 0.6190, se 2.1212)  val loss -0.6147
+  epoch 22: train loss -1.3097 (nmse 0.6237, se 2.1382)  val loss -0.6031
+  epoch 23: train loss -1.3129 (nmse 0.6263, se 2.1440)  val loss -0.6099
+  epoch 24: train loss -1.3218 (nmse 0.6291, se 2.1579)  val loss -0.6088
+  epoch 25: train loss -1.3321 (nmse 0.6296, se 2.1728)  val loss -0.6028
+  epoch 26: train loss -1.3423 (nmse 0.6309, se 2.1879)  val loss -0.6073
+  epoch 27: train loss -1.3468 (nmse 0.6365, se 2.1967)  val loss -0.5983
+  epoch 28: train loss -1.3487 (nmse 0.6406, se 2.2012)  val loss -0.6031
+  epoch 29: train loss -1.3547 (nmse 0.6427, se 2.2108)  val loss -0.5993
+  epoch 30: train loss -1.3644 (nmse 0.6456, se 2.2259)  val loss -0.5930
+  epoch 31: train loss -1.3649 (nmse 0.6503, se 2.2285)  val loss -0.5971
+  early stop at epoch 31 (best val -0.729751)
+  best val loss -0.7298 (PCA ref NMSE 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r128_seed42.pt (best val -0.729751 @ epoch 1, stopped 31)
+seed 43
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4693
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.9121
+  epoch 1: train loss -0.8863 (nmse 0.4077, se 1.4409)  val loss -0.7382
+  epoch 2: train loss -1.0164 (nmse 0.4396, se 1.6404)  val loss -0.7325
+  epoch 3: train loss -1.0372 (nmse 0.4793, se 1.6871)  val loss -0.7049
+  epoch 4: train loss -1.0194 (nmse 0.5146, se 1.6768)  val loss -0.6743
+  epoch 5: train loss -1.0073 (nmse 0.5415, se 1.6711)  val loss -0.6505
+  epoch 6: train loss -1.0395 (nmse 0.5539, se 1.7224)  val loss -0.6467
+  epoch 7: train loss -1.0870 (nmse 0.5593, se 1.7925)  val loss -0.6422
+  epoch 8: train loss -1.1162 (nmse 0.5640, se 1.8363)  val loss -0.6414
+  epoch 9: train loss -1.1464 (nmse 0.5678, se 1.8811)  val loss -0.6385
+  epoch 10: train loss -1.1714 (nmse 0.5710, se 1.9181)  val loss -0.6373
+  epoch 11: train loss -1.1959 (nmse 0.5741, se 1.9545)  val loss -0.6351
+  epoch 12: train loss -1.2163 (nmse 0.5784, se 1.9855)  val loss -0.6349
+  epoch 13: train loss -1.2337 (nmse 0.5816, se 2.0116)  val loss -0.6324
+  epoch 14: train loss -1.2439 (nmse 0.5898, se 2.0298)  val loss -0.6295
+  epoch 15: train loss -1.2476 (nmse 0.5965, se 2.0379)  val loss -0.6222
+  epoch 16: train loss -1.2660 (nmse 0.5970, se 2.0645)  val loss -0.6219
+  epoch 17: train loss -1.2841 (nmse 0.5983, se 2.0909)  val loss -0.6252
+  epoch 18: train loss -1.2965 (nmse 0.6019, se 2.1101)  val loss -0.6156
+  epoch 19: train loss -1.3038 (nmse 0.6070, se 2.1227)  val loss -0.6136
+  epoch 20: train loss -1.3100 (nmse 0.6125, se 2.1339)  val loss -0.6183
+  epoch 21: train loss -1.3150 (nmse 0.6197, se 2.1442)  val loss -0.6187
+  epoch 22: train loss -1.3189 (nmse 0.6240, se 2.1516)  val loss -0.6017
+  epoch 23: train loss -1.3232 (nmse 0.6290, se 2.1598)  val loss -0.6029
+  epoch 24: train loss -1.3373 (nmse 0.6300, se 2.1804)  val loss -0.6096
+  epoch 25: train loss -1.3471 (nmse 0.6322, se 2.1953)  val loss -0.6082
+  epoch 26: train loss -1.3467 (nmse 0.6377, se 2.1972)  val loss -0.5998
+  epoch 27: train loss -1.3497 (nmse 0.6436, se 2.2039)  val loss -0.6040
+  epoch 28: train loss -1.3610 (nmse 0.6447, se 2.2206)  val loss -0.6005
+  epoch 29: train loss -1.3641 (nmse 0.6477, se 2.2263)  val loss -0.5948
+  epoch 30: train loss -1.3628 (nmse 0.6522, se 2.2264)  val loss -0.5966
+  epoch 31: train loss -1.3699 (nmse 0.6550, se 2.2377)  val loss -0.5975
+  early stop at epoch 31 (best val -0.738222)
+  best val loss -0.7382 (PCA ref NMSE 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r128_seed43.pt (best val -0.738222 @ epoch 1, stopped 31)
+seed 44
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4706
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.9107
+  epoch 1: train loss -0.8954 (nmse 0.4075, se 1.4538)  val loss -0.7163
+  epoch 2: train loss -1.0251 (nmse 0.4399, se 1.6529)  val loss -0.7171
+  epoch 3: train loss -1.0436 (nmse 0.4797, se 1.6964)  val loss -0.6893
+  epoch 4: train loss -1.0272 (nmse 0.5145, se 1.6879)  val loss -0.6628
+  epoch 5: train loss -1.0137 (nmse 0.5416, se 1.6803)  val loss -0.6405
+  epoch 6: train loss -1.0441 (nmse 0.5529, se 1.7286)  val loss -0.6363
+  epoch 7: train loss -1.0921 (nmse 0.5585, se 1.7995)  val loss -0.6361
+  epoch 8: train loss -1.1231 (nmse 0.5632, se 1.8458)  val loss -0.6299
+  epoch 9: train loss -1.1495 (nmse 0.5669, se 1.8851)  val loss -0.6286
+  epoch 10: train loss -1.1777 (nmse 0.5707, se 1.9270)  val loss -0.6236
+  epoch 11: train loss -1.1997 (nmse 0.5740, se 1.9598)  val loss -0.6234
+  epoch 12: train loss -1.2216 (nmse 0.5771, se 1.9924)  val loss -0.6209
+  epoch 13: train loss -1.2381 (nmse 0.5814, se 2.0180)  val loss -0.6172
+  epoch 14: train loss -1.2537 (nmse 0.5847, se 2.0416)  val loss -0.6138
+  epoch 15: train loss -1.2662 (nmse 0.5909, se 2.0621)  val loss -0.6032
+  epoch 16: train loss -1.2643 (nmse 0.6001, se 2.0633)  val loss -0.5996
+  epoch 17: train loss -1.2635 (nmse 0.6107, se 2.0666)  val loss -0.6015
+  epoch 18: train loss -1.2841 (nmse 0.6088, se 2.0953)  val loss -0.6057
+  epoch 19: train loss -1.3056 (nmse 0.6053, se 2.1245)  val loss -0.6012
+  epoch 20: train loss -1.3173 (nmse 0.6065, se 2.1418)  val loss -0.6009
+  epoch 21: train loss -1.3242 (nmse 0.6136, se 2.1547)  val loss -0.6019
+  epoch 22: train loss -1.3271 (nmse 0.6200, se 2.1616)  val loss -0.6021
+  epoch 23: train loss -1.3301 (nmse 0.6272, se 2.1689)  val loss -0.5929
+  epoch 24: train loss -1.3332 (nmse 0.6320, se 2.1754)  val loss -0.5918
+  epoch 25: train loss -1.3387 (nmse 0.6371, se 2.1854)  val loss -0.5848
+  epoch 26: train loss -1.3517 (nmse 0.6360, se 2.2036)  val loss -0.5920
+  epoch 27: train loss -1.3629 (nmse 0.6367, se 2.2199)  val loss -0.5902
+  epoch 28: train loss -1.3667 (nmse 0.6401, se 2.2267)  val loss -0.5920
+  epoch 29: train loss -1.3760 (nmse 0.6412, se 2.2404)  val loss -0.5804
+  epoch 30: train loss -1.3697 (nmse 0.6487, se 2.2347)  val loss -0.5782
+  epoch 31: train loss -1.3658 (nmse 0.6571, se 2.2327)  val loss -0.5845
+  epoch 32: train loss -1.3789 (nmse 0.6576, se 2.2516)  val loss -0.5811
+  early stop at epoch 32 (best val -0.717063)
+  best val loss -0.7171 (PCA ref NMSE 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r128_seed44.pt (best val -0.717063 @ epoch 2, stopped 32)
+seed 45
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4692
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.8623
+  epoch 1: train loss -0.8967 (nmse 0.4074, se 1.4556)  val loss -0.7268
+  epoch 2: train loss -1.0269 (nmse 0.4392, se 1.6552)  val loss -0.7221
+  epoch 3: train loss -1.0450 (nmse 0.4790, se 1.6981)  val loss -0.6951
+  epoch 4: train loss -1.0286 (nmse 0.5142, se 1.6898)  val loss -0.6672
+  epoch 5: train loss -1.0138 (nmse 0.5411, se 1.6802)  val loss -0.6417
+  epoch 6: train loss -1.0459 (nmse 0.5528, se 1.7310)  val loss -0.6400
+  epoch 7: train loss -1.0906 (nmse 0.5590, se 1.7975)  val loss -0.6375
+  epoch 8: train loss -1.1235 (nmse 0.5629, se 1.8463)  val loss -0.6320
+  epoch 9: train loss -1.1493 (nmse 0.5673, se 1.8850)  val loss -0.6348
+  epoch 10: train loss -1.1774 (nmse 0.5707, se 1.9266)  val loss -0.6293
+  epoch 11: train loss -1.1982 (nmse 0.5745, se 1.9579)  val loss -0.6242
+  epoch 12: train loss -1.2166 (nmse 0.5787, se 1.9860)  val loss -0.6269
+  epoch 13: train loss -1.2266 (nmse 0.5853, se 2.0032)  val loss -0.6213
+  epoch 14: train loss -1.2426 (nmse 0.5890, se 2.0275)  val loss -0.6239
+  epoch 15: train loss -1.2593 (nmse 0.5909, se 2.0522)  val loss -0.6234
+  epoch 16: train loss -1.2767 (nmse 0.5928, se 2.0779)  val loss -0.6206
+  epoch 17: train loss -1.2884 (nmse 0.5964, se 2.0961)  val loss -0.6212
+  epoch 18: train loss -1.2939 (nmse 0.6027, se 2.1066)  val loss -0.6173
+  epoch 19: train loss -1.2947 (nmse 0.6131, se 2.1124)  val loss -0.6148
+  epoch 20: train loss -1.3051 (nmse 0.6164, se 2.1285)  val loss -0.6153
+  epoch 21: train loss -1.3191 (nmse 0.6179, se 2.1492)  val loss -0.6052
+  epoch 22: train loss -1.3227 (nmse 0.6220, se 2.1561)  val loss -0.6004
+  epoch 23: train loss -1.3375 (nmse 0.6239, se 2.1781)  val loss -0.6048
+  epoch 24: train loss -1.3376 (nmse 0.6295, se 2.1806)  val loss -0.6059
+  epoch 25: train loss -1.3372 (nmse 0.6363, se 2.1830)  val loss -0.5982
+  epoch 26: train loss -1.3454 (nmse 0.6419, se 2.1971)  val loss -0.5896
+  epoch 27: train loss -1.3513 (nmse 0.6423, se 2.2056)  val loss -0.5972
+  epoch 28: train loss -1.3648 (nmse 0.6441, se 2.2257)  val loss -0.6014
+  epoch 29: train loss -1.3628 (nmse 0.6483, se 2.2247)  val loss -0.5945
+  epoch 30: train loss -1.3598 (nmse 0.6578, se 2.2245)  val loss -0.5910
+  epoch 31: train loss -1.3609 (nmse 0.6657, se 2.2295)  val loss -0.5833
+  early stop at epoch 31 (best val -0.726771)
+  best val loss -0.7268 (PCA ref NMSE 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r128_seed45.pt (best val -0.726771 @ epoch 1, stopped 31)
+seed 46
+  PCA@r=128 val NMSE (gate): 0.4692  artifact=2c645f007ff1...
+  t=0 val NMSE (post PCA-init): 0.4702
+  aligned precoding: sigma2=0.015  subcarriers=all 256 (fixed)  alpha=0.3  G=8  precoder=zf
+  encoder feature std (epoch 1): 0.8942
+  epoch 1: train loss -0.8870 (nmse 0.4073, se 1.4417)  val loss -0.7142
+  epoch 2: train loss -1.0145 (nmse 0.4391, se 1.6374)  val loss -0.7136
+  epoch 3: train loss -1.0350 (nmse 0.4789, se 1.6839)  val loss -0.6858
+  epoch 4: train loss -1.0163 (nmse 0.5140, se 1.6721)  val loss -0.6578
+  epoch 5: train loss -1.0041 (nmse 0.5411, se 1.6664)  val loss -0.6338
+  epoch 6: train loss -1.0352 (nmse 0.5527, se 1.7157)  val loss -0.6311
+  epoch 7: train loss -1.0803 (nmse 0.5584, se 1.7825)  val loss -0.6270
+  epoch 8: train loss -1.1105 (nmse 0.5634, se 1.8278)  val loss -0.6248
+  epoch 9: train loss -1.1373 (nmse 0.5672, se 1.8678)  val loss -0.6213
+  epoch 10: train loss -1.1619 (nmse 0.5710, se 1.9046)  val loss -0.6227
+  epoch 11: train loss -1.1859 (nmse 0.5737, se 1.9400)  val loss -0.6172
+  epoch 12: train loss -1.2048 (nmse 0.5784, se 1.9690)  val loss -0.6171
+  epoch 13: train loss -1.2184 (nmse 0.5837, se 1.9908)  val loss -0.6163
+  epoch 14: train loss -1.2264 (nmse 0.5923, se 2.0058)  val loss -0.6162
+  epoch 15: train loss -1.2261 (nmse 0.6009, se 2.0091)  val loss -0.6106
+  epoch 16: train loss -1.2517 (nmse 0.5992, se 2.0449)  val loss -0.6134
+  epoch 17: train loss -1.2727 (nmse 0.5976, se 2.0743)  val loss -0.6115
+  epoch 18: train loss -1.2873 (nmse 0.5998, se 2.0961)  val loss -0.6063
+  epoch 19: train loss -1.2935 (nmse 0.6047, se 2.1071)  val loss -0.6071
+  epoch 20: train loss -1.3016 (nmse 0.6112, se 2.1213)  val loss -0.6097
+  epoch 21: train loss -1.2944 (nmse 0.6238, se 2.1165)  val loss -0.6012
+  epoch 22: train loss -1.2986 (nmse 0.6313, se 2.1257)  val loss -0.5961
+  epoch 23: train loss -1.3041 (nmse 0.6353, se 2.1352)  val loss -0.5947
+  epoch 24: train loss -1.3129 (nmse 0.6375, se 2.1488)  val loss -0.5923
+  epoch 25: train loss -1.3201 (nmse 0.6404, se 2.1604)  val loss -0.5967
+  epoch 26: train loss -1.3222 (nmse 0.6452, se 2.1654)  val loss -0.5938
+  epoch 27: train loss -1.3327 (nmse 0.6468, se 2.1810)  val loss -0.6009
+  epoch 28: train loss -1.3425 (nmse 0.6456, se 2.1946)  val loss -0.5949
+  epoch 29: train loss -1.3531 (nmse 0.6447, se 2.2093)  val loss -0.5859
+  epoch 30: train loss -1.3562 (nmse 0.6472, se 2.2148)  val loss -0.5901
+  epoch 31: train loss -1.3600 (nmse 0.6498, se 2.2214)  val loss -0.5846
+  early stop at epoch 31 (best val -0.714157)
+  best val loss -0.7142 (PCA ref NMSE 0.4692)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/precoding_aligned_r128_seed46.pt (best val -0.714157 @ epoch 1, stopped 31)
+=== scoring aligned checkpoints ===
+scored nmse_aligned_r32_seed42.pt  val_nmse=0.7343
+scored nmse_aligned_r32_seed43.pt  val_nmse=0.7345
+scored nmse_aligned_r32_seed44.pt  val_nmse=0.7345
+scored nmse_aligned_r32_seed45.pt  val_nmse=0.7345
+scored nmse_aligned_r32_seed46.pt  val_nmse=0.7345
+scored nmse_aligned_r128_seed42.pt  val_nmse=0.4652
+scored nmse_aligned_r128_seed43.pt  val_nmse=0.4655
+scored nmse_aligned_r128_seed44.pt  val_nmse=0.4654
+scored nmse_aligned_r128_seed45.pt  val_nmse=0.4654
+scored nmse_aligned_r128_seed46.pt  val_nmse=0.4657
+scored precoding_aligned_r32_seed42.pt  val_nmse=0.7593
+scored precoding_aligned_r32_seed43.pt  val_nmse=0.7588
+scored precoding_aligned_r32_seed44.pt  val_nmse=0.7584
+scored precoding_aligned_r32_seed45.pt  val_nmse=0.7586
+scored precoding_aligned_r32_seed46.pt  val_nmse=0.7591
+scored precoding_aligned_r128_seed42.pt  val_nmse=0.4839
+scored precoding_aligned_r128_seed43.pt  val_nmse=0.4840
+scored precoding_aligned_r128_seed44.pt  val_nmse=0.5088
+scored precoding_aligned_r128_seed45.pt  val_nmse=0.4838
+scored precoding_aligned_r128_seed46.pt  val_nmse=0.4838
+
+wrote /Users/saad/Desktop/EIEAI-conference-paper/results/logs/aligned_ablation_20260706T101006Z.json
+
+=== Aligned ablation (E1 val NMSE, E1 test SE-loss-%, mean ± std, n=5) ===
+sigma2=0.015  G=8  group_seed=42
+loss            r           val NMSE         ZF loss%        MRT loss%  best_ep      ΔZF
+----------------------------------------------------------------------------------------
+nmse           32 0.7344 ± 0.0001    92.44 ± 0.01    59.43 ± 0.05      27±  4         
+precoding      32 0.7588 ± 0.0003    91.78 ± 0.05    59.02 ± 0.15       2±  0    -0.66
+  r=32: penalty +3.32%  ΔZF -0.66 pp  ΔMRT -0.41 pp  best_ep nmse=27 prec=2  → row1: transform penalty + SE separates (narrow positive)
+nmse          128 0.4654 ± 0.0002    87.46 ± 0.01    45.07 ± 0.02       1±  0         
+precoding     128 0.4889 ± 0.0100    87.00 ± 0.03    44.90 ± 0.10       1±  0    -0.46
+  r=128: penalty +5.03%  ΔZF -0.46 pp  ΔMRT -0.17 pp  best_ep nmse=1 prec=1  → row1b: transform penalty + partial SE separation (check r/MRT)
+
+Four-way interpretation keyed on transform penalty (>0.5%) and |ΔZF|≤0.2 pp flat.

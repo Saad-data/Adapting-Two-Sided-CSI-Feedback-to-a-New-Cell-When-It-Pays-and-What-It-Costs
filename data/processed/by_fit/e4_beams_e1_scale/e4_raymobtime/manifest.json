@@ -1,0 +1,8 @@
+{
+  "fit_id": "e4_beams_e1_scale",
+  "env_id": "e4_raymobtime",
+  "beam_fit": "e4_raymobtime",
+  "scale_fit_at_eval": "e1_umi",
+  "note": "x from E4 beams; normalize with E1 train_rms at eval",
+  "train_rms_reference": 1.3358813195159884
+}

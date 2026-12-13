@@ -1,0 +1,93 @@
+A ant=0.5587  target_PCA ant=0.1676
+  swap k=8 seed=100: q_val=8 ant=0.5196 CI=[0.5005,0.5509]
+  LoRA k=8 q=4 seed=100: ant=0.5605
+  LoRA k=8 q=8 seed=100: ant=0.5471
+  swap k=8 seed=101: q_val=8 ant=0.5398 CI=[0.5220,0.5610]
+  LoRA k=8 q=4 seed=101: ant=0.5579
+  LoRA k=8 q=8 seed=101: ant=0.5489
+  swap k=8 seed=102: q_val=4 ant=0.5391 CI=[0.5175,0.5569]
+  LoRA k=8 q=4 seed=102: ant=0.5618
+  LoRA k=8 q=8 seed=102: ant=0.5593
+  swap k=8 seed=103: q_val=8 ant=0.5284 CI=[0.5167,0.5596]
+  LoRA k=8 q=4 seed=103: ant=0.5608
+  LoRA k=8 q=8 seed=103: ant=0.5589
+  swap k=8 seed=104: q_val=8 ant=0.5446 CI=[0.5306,0.5739]
+  LoRA k=8 q=4 seed=104: ant=0.5605
+  LoRA k=8 q=8 seed=104: ant=0.5623
+  swap k=32 seed=100: q_val=32 ant=0.4788 CI=[0.4280,0.5095]
+  LoRA k=32 q=4 seed=100: ant=0.5447
+  LoRA k=32 q=8 seed=100: ant=0.5396
+  LoRA k=32 q=16 seed=100: ant=0.5499
+  LoRA k=32 q=32 seed=100: ant=0.5471
+  swap k=32 seed=101: q_val=32 ant=0.4697 CI=[0.4455,0.4971]
+  LoRA k=32 q=4 seed=101: ant=0.5564
+  LoRA k=32 q=8 seed=101: ant=0.5552
+  LoRA k=32 q=16 seed=101: ant=0.5424
+  LoRA k=32 q=32 seed=101: ant=0.5317
+  swap k=32 seed=102: q_val=32 ant=0.4558 CI=[0.4349,0.4913]
+  LoRA k=32 q=4 seed=102: ant=0.5481
+  LoRA k=32 q=8 seed=102: ant=0.5458
+  LoRA k=32 q=16 seed=102: ant=0.5404
+  LoRA k=32 q=32 seed=102: ant=0.5440
+  swap k=32 seed=103: q_val=32 ant=0.4360 CI=[0.4145,0.4611]
+  LoRA k=32 q=4 seed=103: ant=0.5430
+  LoRA k=32 q=8 seed=103: ant=0.5400
+  LoRA k=32 q=16 seed=103: ant=0.5368
+  LoRA k=32 q=32 seed=103: ant=0.5315
+  swap k=32 seed=104: q_val=32 ant=0.4628 CI=[0.4511,0.5066]
+  LoRA k=32 q=4 seed=104: ant=0.5485
+  LoRA k=32 q=8 seed=104: ant=0.5493
+  LoRA k=32 q=16 seed=104: ant=0.5464
+  LoRA k=32 q=32 seed=104: ant=0.5469
+  swap k=128 seed=100: q_val=128 ant=0.3449 CI=[0.2803,0.3832]
+  LoRA k=128 q=4 seed=100: ant=0.5242
+  LoRA k=128 q=8 seed=100: ant=0.4887
+  LoRA k=128 q=16 seed=100: ant=0.4621
+  LoRA k=128 q=32 seed=100: ant=0.4494
+  swap k=128 seed=101: q_val=128 ant=0.3119 CI=[0.2573,0.3538]
+  LoRA k=128 q=4 seed=101: ant=0.5216
+  LoRA k=128 q=8 seed=101: ant=0.5026
+  LoRA k=128 q=16 seed=101: ant=0.4604
+  LoRA k=128 q=32 seed=101: ant=0.4266
+  swap k=128 seed=102: q_val=128 ant=0.3168 CI=[0.3035,0.3643]
+  LoRA k=128 q=4 seed=102: ant=0.5300
+  LoRA k=128 q=8 seed=102: ant=0.5150
+  LoRA k=128 q=16 seed=102: ant=0.4907
+  LoRA k=128 q=32 seed=102: ant=0.4648
+  swap k=128 seed=103: q_val=128 ant=0.3117 CI=[0.2586,0.3383]
+  LoRA k=128 q=4 seed=103: ant=0.5203
+  LoRA k=128 q=8 seed=103: ant=0.4867
+  LoRA k=128 q=16 seed=103: ant=0.4568
+  LoRA k=128 q=32 seed=103: ant=0.4312
+  swap k=128 seed=104: q_val=128 ant=0.2890 CI=[0.2771,0.3209]
+  LoRA k=128 q=4 seed=104: ant=0.5289
+  LoRA k=128 q=8 seed=104: ant=0.4991
+  LoRA k=128 q=16 seed=104: ant=0.4710
+  LoRA k=128 q=32 seed=104: ant=0.4384
+  swap k=256 seed=100: q_val=128 ant=0.2407 CI=[0.2036,0.2692]
+  LoRA k=256 q=4 seed=100: ant=0.5156
+  LoRA k=256 q=8 seed=100: ant=0.4742
+  LoRA k=256 q=16 seed=100: ant=0.4353
+  LoRA k=256 q=32 seed=100: ant=0.3753
+  swap k=256 seed=101: q_val=128 ant=0.2444 CI=[0.2168,0.2716]
+  LoRA k=256 q=4 seed=101: ant=0.5057
+  LoRA k=256 q=8 seed=101: ant=0.4668
+  LoRA k=256 q=16 seed=101: ant=0.4250
+  LoRA k=256 q=32 seed=101: ant=0.3715
+  swap k=256 seed=102: q_val=128 ant=0.2408 CI=[0.2240,0.2796]
+  LoRA k=256 q=4 seed=102: ant=0.5059
+  LoRA k=256 q=8 seed=102: ant=0.4810
+  LoRA k=256 q=16 seed=102: ant=0.4548
+  LoRA k=256 q=32 seed=102: ant=0.3709
+  swap k=256 seed=103: q_val=128 ant=0.2444 CI=[0.2099,0.2754]
+  LoRA k=256 q=4 seed=103: ant=0.5036
+  LoRA k=256 q=8 seed=103: ant=0.4774
+  LoRA k=256 q=16 seed=103: ant=0.4391
+  LoRA k=256 q=32 seed=103: ant=0.3807
+  swap k=256 seed=104: q_val=128 ant=0.2436 CI=[0.2253,0.2660]
+  LoRA k=256 q=4 seed=104: ant=0.5007
+  LoRA k=256 q=8 seed=104: ant=0.4720
+  LoRA k=256 q=16 seed=104: ant=0.4277
+  LoRA k=256 q=32 seed=104: ant=0.3735
+
+wrote new_implementation/results/logs/baselines_extra_latest.json

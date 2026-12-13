@@ -91,3 +91,22 @@ def test_float32_roundtrip_close():
     H_f32 = inverse(x, idx, nsc=256, scale=scale)
     H_f64 = truncation_projection(H, idx, k_dct=64)
     assert antenna_nmse(H_f64, H_f32).max() < 1e-9
+
+
+def test_beam_selection_not_dominated_by_strong_user():
+    """Per-user energy normalization: one loud user must not pick all beams."""
+    from csixenv.transforms import to_beamspace
+
+    u, nt, nsc = 8, 64, 32
+    B = np.zeros((u, nt, nsc), dtype=np.complex128)
+    # Users 0..u-2 put unit energy on beams 0..15; user u-1 is 1e6× louder on 48..63.
+    for i in range(u - 1):
+        B[i, :16, :] = 1.0
+    B[-1, 48:, :] = 1e3
+    H = from_beamspace(B)
+    idx = fit_beam_selection(H, nb=16)
+    # With raw pooling the top-16 would be 48..63; with per-user frac they should
+    # come from the majority support 0..15.
+    assert np.all(idx < 32), idx
+    # Sanity: selected beams are among the weak-majority set.
+    assert set(idx.tolist()).issubset(set(range(16)))

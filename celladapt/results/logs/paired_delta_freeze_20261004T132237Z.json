@@ -1,0 +1,753 @@
+{
+  "eval_type": "paired_delta_freeze",
+  "created_at": "2026-10-04T13:22:37.433273+00:00",
+  "n_boot": 2000,
+  "kept_ks": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "new_ks": [
+    128,
+    256,
+    512,
+    1024,
+    2027
+  ],
+  "rows": [
+    {
+      "k": 8,
+      "q_val_mode": 8,
+      "q_val_mean": 7.2,
+      "comp_ant_mean": 0.5343125576894734,
+      "delta_comp_minus_A": {
+        "mean": -0.025269573050121563,
+        "lo": -0.03128449928370023,
+        "hi": -0.019005299097499852,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.028088124718917726,
+        "lo": -0.0323015068981889,
+        "hi": -0.023895531568863766,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.022241053465273122,
+        "lo": -0.02591509644538438,
+        "hi": -0.018816888544623198,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.03834717583798883,
+        "lo": -0.047343831216387064,
+        "hi": -0.029860613205741016,
+        "n_episodes": 16
+      },
+      "lora_q_mode": 8,
+      "w_best_epoch_mean": 23.4,
+      "n_seeds": 5
+    },
+    {
+      "k": 16,
+      "q_val_mode": 16,
+      "q_val_mean": 16.0,
+      "comp_ant_mean": 0.5011558214582947,
+      "delta_comp_minus_A": {
+        "mean": -0.057494255462157653,
+        "lo": -0.07074386361857968,
+        "hi": -0.04429733749070454,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.053151653953103756,
+        "lo": -0.062147238446397815,
+        "hi": -0.04441616642266487,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.055968474400116805,
+        "lo": -0.06397215233046998,
+        "hi": -0.04814466628183259,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.06156712842501997,
+        "lo": -0.08916257463388672,
+        "hi": -0.037156470631052645,
+        "n_episodes": 16
+      },
+      "lora_q_mode": 16,
+      "w_best_epoch_mean": 16.0,
+      "n_seeds": 5
+    },
+    {
+      "k": 32,
+      "q_val_mode": 32,
+      "q_val_mean": 32.0,
+      "comp_ant_mean": 0.460637081386347,
+      "delta_comp_minus_A": {
+        "mean": -0.10003946508048484,
+        "lo": -0.11953554143582255,
+        "hi": -0.0806013140516788,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.07882649739771042,
+        "lo": -0.08870164398384169,
+        "hi": -0.06867463680392735,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.08198684748408988,
+        "lo": -0.08803505093920345,
+        "hi": -0.076493428642104,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.09286745201853687,
+        "lo": -0.13342054166043438,
+        "hi": -0.06067260147249988,
+        "n_episodes": 16
+      },
+      "lora_q_mode": 32,
+      "w_best_epoch_mean": 12.4,
+      "n_seeds": 5
+    },
+    {
+      "k": 64,
+      "q_val_mode": 64,
+      "q_val_mean": 64.0,
+      "comp_ant_mean": 0.39648660287574183,
+      "delta_comp_minus_A": {
+        "mean": -0.16095443064442058,
+        "lo": -0.18568111608949034,
+        "hi": -0.13631292516552318,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.12870132372272747,
+        "lo": -0.13539063217690367,
+        "hi": -0.12158467112810575,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.11424359891454647,
+        "lo": -0.12321951959775415,
+        "hi": -0.10564126451909972,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.17059226567219077,
+        "lo": -0.21196807113899613,
+        "hi": -0.13350879597987342,
+        "n_episodes": 16
+      },
+      "lora_q_mode": 32,
+      "w_best_epoch_mean": 58.0,
+      "n_seeds": 5,
+      "lora_note": "LoRA-q capped at 32 in prior run (unmatched vs q_val=64)"
+    },
+    {
+      "k": 128,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_ant_mean": 0.31484783462394583,
+      "w_ant_mean": 0.43749530002333714,
+      "lora_ant_mean": 0.4241341902472667,
+      "delta_comp_minus_A": {
+        "mean": -0.25120359832287076,
+        "lo": -0.2850792112651968,
+        "hi": -0.21358256852966523,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.12041609243093832,
+        "lo": -0.1270073389691491,
+        "hi": -0.11407801136336868,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.11197846597236978,
+        "lo": -0.11954531629915646,
+        "hi": -0.10636030675545746,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA64": {
+        "mean": -0.11310211030307357,
+        "lo": -0.12347894145439765,
+        "hi": -0.10278670316456456,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA128": {
+        "mean": -0.11197846597236978,
+        "lo": -0.11963138485067769,
+        "hi": -0.10589377415678433,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "lora_q_mode": 128,
+      "lora_matched": true,
+      "w_best_epoch_mean": 128.4,
+      "n_seeds": 5,
+      "spread": "subset_seed",
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "lora64_ant_mean": 0.4258963440086279,
+      "lora128_ant_mean": 0.4241341902472667
+    },
+    {
+      "k": 256,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_ant_mean": 0.2428090458909981,
+      "w_ant_mean": 0.29052403464485466,
+      "lora_ant_mean": 0.3025618667989119,
+      "delta_comp_minus_A": {
+        "mean": -0.3214529096439849,
+        "lo": -0.3558157919721223,
+        "hi": -0.286410115181705,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.04762029796824701,
+        "lo": -0.058037883681253635,
+        "hi": -0.038441348758822505,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.059886143199985205,
+        "lo": -0.06667314906802337,
+        "hi": -0.05359699611853668,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA64": {
+        "mean": -0.09122366848877073,
+        "lo": -0.10045287322443061,
+        "hi": -0.08335198828047652,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA128": {
+        "mean": -0.059886143199985205,
+        "lo": -0.06694597720489306,
+        "hi": -0.05319966285363982,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "lora_q_mode": 128,
+      "lora_matched": true,
+      "w_best_epoch_mean": 198.4,
+      "n_seeds": 5,
+      "spread": "subset_seed",
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "lora64_ant_mean": 0.33073110602539024,
+      "lora128_ant_mean": 0.3025618667989119
+    },
+    {
+      "k": 512,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_ant_mean": 0.20872098472284656,
+      "w_ant_mean": 0.22099693356454334,
+      "lora_ant_mean": 0.2264772658024375,
+      "delta_comp_minus_A": {
+        "mean": -0.35904664217035176,
+        "lo": -0.394859999877547,
+        "hi": -0.32520153252989836,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.012232445940657448,
+        "lo": -0.01690493243272903,
+        "hi": -0.00904019811634886,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.017631987805185587,
+        "lo": -0.0227779499947644,
+        "hi": -0.013630693601791042,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA64": null,
+      "delta_comp_minus_LoRA128": null,
+      "lora_q_mode": 128,
+      "lora_matched": true,
+      "w_best_epoch_mean": 125.2,
+      "n_seeds": 5,
+      "spread": "subset_seed",
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "k": 1024,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_ant_mean": 0.18236481153957768,
+      "w_ant_mean": 0.1862708053515373,
+      "lora_ant_mean": 0.18853589382974084,
+      "delta_comp_minus_A": {
+        "mean": -0.38549119137219734,
+        "lo": -0.4180030961006812,
+        "hi": -0.35457185488161447,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.0037236239541669014,
+        "lo": -0.004650771049437717,
+        "hi": -0.002948536544780957,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.005536426998046052,
+        "lo": -0.007222161828653899,
+        "hi": -0.004102477912801436,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA64": null,
+      "delta_comp_minus_LoRA128": null,
+      "lora_q_mode": 128,
+      "lora_matched": true,
+      "w_best_epoch_mean": 60.4,
+      "n_seeds": 5,
+      "spread": "subset_seed",
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "k": 2027,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_ant_mean": 0.16828299861892163,
+      "w_ant_mean": 0.1712168226381527,
+      "lora_ant_mean": 0.17225393464561806,
+      "delta_comp_minus_A": {
+        "mean": -0.40055633040528316,
+        "lo": -0.4318643886953819,
+        "hi": -0.3683848046491113,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.0026918676827348853,
+        "lo": -0.0038183915177384528,
+        "hi": -0.0016467415237805833,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA": {
+        "mean": -0.0034789800653627244,
+        "lo": -0.005732706687143317,
+        "hi": -0.001319751903414182,
+        "n_episodes": 16,
+        "n_seeds": 5
+      },
+      "delta_comp_minus_LoRA64": null,
+      "delta_comp_minus_LoRA128": null,
+      "lora_q_mode": 128,
+      "lora_matched": true,
+      "w_best_epoch_mean": 28.4,
+      "n_seeds": 5,
+      "spread": "optimizer_seed",
+      "seeds": [
+        40270,
+        40271,
+        40272,
+        40273,
+        40274
+      ]
+    }
+  ],
+  "lora_sweep": [
+    {
+      "k": 128,
+      "subset_seed": 100,
+      "q": 64,
+      "antenna_nmse": 0.43495560066812783
+    },
+    {
+      "k": 128,
+      "subset_seed": 100,
+      "q": 128,
+      "antenna_nmse": 0.43466404920429236
+    },
+    {
+      "k": 128,
+      "subset_seed": 101,
+      "q": 64,
+      "antenna_nmse": 0.4118055433655564
+    },
+    {
+      "k": 128,
+      "subset_seed": 101,
+      "q": 128,
+      "antenna_nmse": 0.4134337029247037
+    },
+    {
+      "k": 128,
+      "subset_seed": 102,
+      "q": 64,
+      "antenna_nmse": 0.4414085734446142
+    },
+    {
+      "k": 128,
+      "subset_seed": 102,
+      "q": 128,
+      "antenna_nmse": 0.44305169338366496
+    },
+    {
+      "k": 128,
+      "subset_seed": 103,
+      "q": 64,
+      "antenna_nmse": 0.42908109061808863
+    },
+    {
+      "k": 128,
+      "subset_seed": 103,
+      "q": 128,
+      "antenna_nmse": 0.4232178471672134
+    },
+    {
+      "k": 128,
+      "subset_seed": 104,
+      "q": 64,
+      "antenna_nmse": 0.4122309119467526
+    },
+    {
+      "k": 128,
+      "subset_seed": 104,
+      "q": 128,
+      "antenna_nmse": 0.4063036585564588
+    },
+    {
+      "k": 256,
+      "subset_seed": 100,
+      "q": 64,
+      "antenna_nmse": 0.3307621883929696
+    },
+    {
+      "k": 256,
+      "subset_seed": 100,
+      "q": 128,
+      "antenna_nmse": 0.3010177653891586
+    },
+    {
+      "k": 256,
+      "subset_seed": 101,
+      "q": 64,
+      "antenna_nmse": 0.32612914743809773
+    },
+    {
+      "k": 256,
+      "subset_seed": 101,
+      "q": 128,
+      "antenna_nmse": 0.29941870523043734
+    },
+    {
+      "k": 256,
+      "subset_seed": 102,
+      "q": 64,
+      "antenna_nmse": 0.32490056935494266
+    },
+    {
+      "k": 256,
+      "subset_seed": 102,
+      "q": 128,
+      "antenna_nmse": 0.2975613190698391
+    },
+    {
+      "k": 256,
+      "subset_seed": 103,
+      "q": 64,
+      "antenna_nmse": 0.33740681940590295
+    },
+    {
+      "k": 256,
+      "subset_seed": 103,
+      "q": 128,
+      "antenna_nmse": 0.31107037844960905
+    },
+    {
+      "k": 256,
+      "subset_seed": 104,
+      "q": 64,
+      "antenna_nmse": 0.33445680553503815
+    },
+    {
+      "k": 256,
+      "subset_seed": 104,
+      "q": 128,
+      "antenna_nmse": 0.3037411658555152
+    }
+  ],
+  "detail": [
+    {
+      "k": 128,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.21027937531471252,
+          "best_epoch": 196,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.2235250622034073,
+          "best_epoch": 199,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.38087794184684753,
+          "best_epoch": 22,
+          "epochs_run": 42
+        },
+        {
+          "best_val": 0.2385181486606598,
+          "best_epoch": 194,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.2940801680088043,
+          "best_epoch": 31,
+          "epochs_run": 51
+        }
+      ],
+      "lora_qs": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "spread": "subset_seed"
+    },
+    {
+      "k": 256,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.13266703486442566,
+          "best_epoch": 200,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.14590448141098022,
+          "best_epoch": 197,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.16059647500514984,
+          "best_epoch": 199,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.16178832948207855,
+          "best_epoch": 198,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.15830034017562866,
+          "best_epoch": 198,
+          "epochs_run": 200
+        }
+      ],
+      "lora_qs": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "spread": "subset_seed"
+    },
+    {
+      "k": 512,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.1034887284040451,
+          "best_epoch": 122,
+          "epochs_run": 142
+        },
+        {
+          "best_val": 0.10540128499269485,
+          "best_epoch": 176,
+          "epochs_run": 196
+        },
+        {
+          "best_val": 0.12511713802814484,
+          "best_epoch": 60,
+          "epochs_run": 80
+        },
+        {
+          "best_val": 0.11856389790773392,
+          "best_epoch": 124,
+          "epochs_run": 144
+        },
+        {
+          "best_val": 0.11099934577941895,
+          "best_epoch": 144,
+          "epochs_run": 164
+        }
+      ],
+      "lora_qs": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "spread": "subset_seed"
+    },
+    {
+      "k": 1024,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.08877160400152206,
+          "best_epoch": 65,
+          "epochs_run": 85
+        },
+        {
+          "best_val": 0.0870235487818718,
+          "best_epoch": 66,
+          "epochs_run": 86
+        },
+        {
+          "best_val": 0.09352119266986847,
+          "best_epoch": 43,
+          "epochs_run": 63
+        },
+        {
+          "best_val": 0.09605132788419724,
+          "best_epoch": 42,
+          "epochs_run": 62
+        },
+        {
+          "best_val": 0.0917544811964035,
+          "best_epoch": 86,
+          "epochs_run": 106
+        }
+      ],
+      "lora_qs": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "spread": "subset_seed"
+    },
+    {
+      "k": 2027,
+      "q_vals": [
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.07596933096647263,
+          "best_epoch": 24,
+          "epochs_run": 44
+        },
+        {
+          "best_val": 0.07581964135169983,
+          "best_epoch": 26,
+          "epochs_run": 46
+        },
+        {
+          "best_val": 0.07628168910741806,
+          "best_epoch": 24,
+          "epochs_run": 44
+        },
+        {
+          "best_val": 0.07628840953111649,
+          "best_epoch": 21,
+          "epochs_run": 41
+        },
+        {
+          "best_val": 0.07687098532915115,
+          "best_epoch": 47,
+          "epochs_run": 67
+        }
+      ],
+      "lora_qs": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "spread": "optimizer_seed"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+=== Fewshot frozen/refit re-run with per_user 2026-07-18T07:57:35Z ===
+frozen seed=42 k=8 fit=e1_umi nmse=1.1565 epochs=100
+refit seed=42 k=8 fit=e4_raymobtime_k8_seed42 nmse=1.0576 epochs=100
+frozen seed=42 k=32 fit=e1_umi nmse=0.6921 epochs=146
+refit seed=42 k=32 fit=e4_raymobtime_k32_seed42 nmse=0.6609 epochs=146
+frozen seed=42 k=128 fit=e1_umi nmse=0.2951 epochs=300
+refit seed=42 k=128 fit=e4_raymobtime_k128_seed42 nmse=0.2821 epochs=300
+frozen seed=42 k=512 fit=e1_umi nmse=0.1803 epochs=230
+refit seed=42 k=512 fit=e4_raymobtime_k512_seed42 nmse=0.1609 epochs=300
+frozen seed=42 k=1372 fit=e1_umi nmse=0.1572 epochs=224
+refit seed=42 k=1372 fit=e4_raymobtime_k1372_seed42 nmse=0.1471 epochs=212
+frozen seed=43 k=8 fit=e1_umi nmse=1.5045 epochs=100
+refit seed=43 k=8 fit=e4_raymobtime_k8_seed43 nmse=1.2597 epochs=100
+frozen seed=43 k=32 fit=e1_umi nmse=0.7489 epochs=240
+refit seed=43 k=32 fit=e4_raymobtime_k32_seed43 nmse=0.7011 epochs=180
+frozen seed=43 k=128 fit=e1_umi nmse=0.3302 epochs=300
+refit seed=43 k=128 fit=e4_raymobtime_k128_seed43 nmse=0.3220 epochs=300
+frozen seed=43 k=512 fit=e1_umi nmse=0.2035 epochs=300
+refit seed=43 k=512 fit=e4_raymobtime_k512_seed43 nmse=0.1924 epochs=217
+frozen seed=43 k=1372 fit=e1_umi nmse=0.1577 epochs=186
+refit seed=43 k=1372 fit=e4_raymobtime_k1372_seed43 nmse=0.1439 epochs=209
+frozen seed=44 k=8 fit=e1_umi nmse=1.3900 epochs=100
+refit seed=44 k=8 fit=e4_raymobtime_k8_seed44 nmse=1.1260 epochs=100
+frozen seed=44 k=32 fit=e1_umi nmse=0.9268 epochs=104
+refit seed=44 k=32 fit=e4_raymobtime_k32_seed44 nmse=0.7953 epochs=112
+frozen seed=44 k=128 fit=e1_umi nmse=0.2960 epochs=300
+refit seed=44 k=128 fit=e4_raymobtime_k128_seed44 nmse=0.2872 epochs=300
+frozen seed=44 k=512 fit=e1_umi nmse=0.1978 epochs=300
+refit seed=44 k=512 fit=e4_raymobtime_k512_seed44 nmse=0.1827 epochs=300
+frozen seed=44 k=1372 fit=e1_umi nmse=0.1556 epochs=204
+refit seed=44 k=1372 fit=e4_raymobtime_k1372_seed44 nmse=0.1425 epochs=300
+frozen seed=45 k=8 fit=e1_umi nmse=1.4096 epochs=100
+refit seed=45 k=8 fit=e4_raymobtime_k8_seed45 nmse=1.4342 epochs=100
+frozen seed=45 k=32 fit=e1_umi nmse=0.8225 epochs=98
+refit seed=45 k=32 fit=e4_raymobtime_k32_seed45 nmse=0.6778 epochs=134
+frozen seed=45 k=128 fit=e1_umi nmse=0.3166 epochs=300
+refit seed=45 k=128 fit=e4_raymobtime_k128_seed45 nmse=0.2941 epochs=300
+frozen seed=45 k=512 fit=e1_umi nmse=0.1866 epochs=154
+refit seed=45 k=512 fit=e4_raymobtime_k512_seed45 nmse=0.1636 epochs=285
+frozen seed=45 k=1372 fit=e1_umi nmse=0.1623 epochs=217
+refit seed=45 k=1372 fit=e4_raymobtime_k1372_seed45 nmse=0.1499 epochs=190
+frozen seed=46 k=8 fit=e1_umi nmse=1.4285 epochs=100
+refit seed=46 k=8 fit=e4_raymobtime_k8_seed46 nmse=1.1273 epochs=100
+frozen seed=46 k=32 fit=e1_umi nmse=0.6381 epochs=170
+refit seed=46 k=32 fit=e4_raymobtime_k32_seed46 nmse=0.6139 epochs=239
+frozen seed=46 k=128 fit=e1_umi nmse=0.3187 epochs=300
+refit seed=46 k=128 fit=e4_raymobtime_k128_seed46 nmse=0.3165 epochs=300
+frozen seed=46 k=512 fit=e1_umi nmse=0.1993 epochs=174
+refit seed=46 k=512 fit=e4_raymobtime_k512_seed46 nmse=0.1852 epochs=258
+frozen seed=46 k=1372 fit=e1_umi nmse=0.1594 epochs=163
+refit seed=46 k=1372 fit=e4_raymobtime_k1372_seed46 nmse=0.1501 epochs=195
+wrote results/logs/fewshot_adaptation_e4_20260718T085939Z.json
+updated results/logs/fewshot_adaptation_e4_latest.json
+=== Fewshot paired bootstrap ===
+k=8 refit−frozen: -0.1769 [-0.2596, -0.1094]
+k=32 refit−frozen: -0.0759 [-0.1052, -0.0499]
+k=128 refit−frozen: -0.0110 [-0.0141, -0.0074]
+k=512 refit−frozen: -0.0166 [-0.0199, -0.0135]
+k=1372 refit−frozen: -0.0117 [-0.0156, -0.0077]
+wrote results/logs/fewshot_paired_refit_minus_frozen_latest.json
+=== Fewshot paired done 2026-07-18T08:59:41Z ===

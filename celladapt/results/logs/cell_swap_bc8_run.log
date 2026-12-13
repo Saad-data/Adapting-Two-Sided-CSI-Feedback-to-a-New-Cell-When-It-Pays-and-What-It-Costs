@@ -1,0 +1,70 @@
+fitting source V from E1 train …
+collect=2027 val_holdout=88 ep=[34, 41] k_grid=[8, 16, 32, 64, 128, 256, 512, 1024, 2027] q_grid=[0, 2, 4, 8, 16, 32, 64, 128] seeds=[100, 101, 102, 103, 104]
+test included 1007; val tensors 88 b_c=8
+A no-adapt: ant=0.5587 tr=0.5369
+  k=8 seed=100: q_val=8 ant=0.5198 qfull=8 ant=0.5198 (A ant=0.5587)
+  k=8 seed=101: q_val=8 ant=0.5400 qfull=8 ant=0.5400 (A ant=0.5587)
+  k=8 seed=102: q_val=4 ant=0.5391 qfull=8 ant=0.5281 (A ant=0.5587)
+  k=8 seed=103: q_val=8 ant=0.5312 qfull=8 ant=0.5312 (A ant=0.5587)
+  k=8 seed=104: q_val=4 ant=0.5431 qfull=8 ant=0.5447 (A ant=0.5587)
+  k=16 seed=100: q_val=16 ant=0.5038 qfull=16 ant=0.5038 (A ant=0.5587)
+  k=16 seed=101: q_val=16 ant=0.5138 qfull=16 ant=0.5138 (A ant=0.5587)
+  k=16 seed=102: q_val=16 ant=0.4920 qfull=16 ant=0.4920 (A ant=0.5587)
+  k=16 seed=103: q_val=16 ant=0.5150 qfull=16 ant=0.5150 (A ant=0.5587)
+  k=16 seed=104: q_val=16 ant=0.4839 qfull=16 ant=0.4839 (A ant=0.5587)
+  k=32 seed=100: q_val=32 ant=0.4813 qfull=32 ant=0.4813 (A ant=0.5587)
+  k=32 seed=101: q_val=32 ant=0.4704 qfull=32 ant=0.4704 (A ant=0.5587)
+  k=32 seed=102: q_val=32 ant=0.4584 qfull=32 ant=0.4584 (A ant=0.5587)
+  k=32 seed=103: q_val=32 ant=0.4389 qfull=32 ant=0.4389 (A ant=0.5587)
+  k=32 seed=104: q_val=32 ant=0.4635 qfull=32 ant=0.4635 (A ant=0.5587)
+  k=64 seed=100: q_val=64 ant=0.4042 qfull=64 ant=0.4042 (A ant=0.5587)
+  k=64 seed=101: q_val=64 ant=0.4097 qfull=64 ant=0.4097 (A ant=0.5587)
+  k=64 seed=102: q_val=64 ant=0.3791 qfull=64 ant=0.3791 (A ant=0.5587)
+  k=64 seed=103: q_val=64 ant=0.3965 qfull=64 ant=0.3965 (A ant=0.5587)
+  k=64 seed=104: q_val=64 ant=0.4038 qfull=64 ant=0.4038 (A ant=0.5587)
+  k=128 seed=100: q_val=128 ant=0.3521 qfull=128 ant=0.3521 (A ant=0.5587)
+  k=128 seed=101: q_val=128 ant=0.3151 qfull=128 ant=0.3151 (A ant=0.5587)
+  k=128 seed=102: q_val=128 ant=0.3233 qfull=128 ant=0.3233 (A ant=0.5587)
+  k=128 seed=103: q_val=128 ant=0.3155 qfull=128 ant=0.3155 (A ant=0.5587)
+  k=128 seed=104: q_val=128 ant=0.2931 qfull=128 ant=0.2931 (A ant=0.5587)
+  k=256 seed=100: q_val=128 ant=0.2415 qfull=128 ant=0.2415 (A ant=0.5587)
+  k=256 seed=101: q_val=128 ant=0.2451 qfull=128 ant=0.2451 (A ant=0.5587)
+  k=256 seed=102: q_val=128 ant=0.2415 qfull=128 ant=0.2415 (A ant=0.5587)
+  k=256 seed=103: q_val=128 ant=0.2452 qfull=128 ant=0.2452 (A ant=0.5587)
+  k=256 seed=104: q_val=128 ant=0.2443 qfull=128 ant=0.2443 (A ant=0.5587)
+  k=512 seed=100: q_val=128 ant=0.2172 qfull=128 ant=0.2172 (A ant=0.5587)
+  k=512 seed=101: q_val=128 ant=0.2086 qfull=128 ant=0.2086 (A ant=0.5587)
+  k=512 seed=102: q_val=128 ant=0.2054 qfull=128 ant=0.2054 (A ant=0.5587)
+  k=512 seed=103: q_val=128 ant=0.2071 qfull=128 ant=0.2071 (A ant=0.5587)
+  k=512 seed=104: q_val=128 ant=0.2070 qfull=128 ant=0.2070 (A ant=0.5587)
+  k=1024 seed=100: q_val=128 ant=0.1803 qfull=128 ant=0.1803 (A ant=0.5587)
+  k=1024 seed=101: q_val=128 ant=0.1809 qfull=128 ant=0.1809 (A ant=0.5587)
+  k=1024 seed=102: q_val=128 ant=0.1830 qfull=128 ant=0.1830 (A ant=0.5587)
+  k=1024 seed=103: q_val=128 ant=0.1828 qfull=128 ant=0.1828 (A ant=0.5587)
+  k=1024 seed=104: q_val=128 ant=0.1862 qfull=128 ant=0.1862 (A ant=0.5587)
+  k=2027 seed=100: q_val=128 ant=0.1685 qfull=128 ant=0.1685 (A ant=0.5587)
+
+=== q_val aggregate (antenna NMSE; n_val=88 charged) ===
+  k=   8: ant=0.5347±0.0084 q≈8  ΔA=-0.0241
+  k=  16: ant=0.5017±0.0122 q≈16  ΔA=-0.0570
+  k=  32: ant=0.4625±0.0141 q≈32  ΔA=-0.0962
+  k=  64: ant=0.3987±0.0106 q≈64  ΔA=-0.1600
+  k= 128: ant=0.3198±0.0190 q≈128  ΔA=-0.2389
+  k= 256: ant=0.2435±0.0017 q≈128  ΔA=-0.3152
+  k= 512: ant=0.2091±0.0042 q≈128  ΔA=-0.3497
+  k=1024: ant=0.1826±0.0020 q≈128  ΔA=-0.3761
+  k=2027: ant=0.1685±0.0000 q≈128  ΔA=-0.3903
+
+=== completion_qfull aggregate (q=min(k,r); n_val=0) ===
+  k=   8: ant=0.5328±0.0088 q=8  bits=786488  ΔA=-0.0259
+  k=  16: ant=0.5017±0.0122 q=16  bits=1572976  ΔA=-0.0570
+  k=  32: ant=0.4625±0.0141 q=32  bits=3145952  ΔA=-0.0962
+  k=  64: ant=0.3987±0.0106 q=64  bits=6291904  ΔA=-0.1600
+  k= 128: ant=0.3198±0.0190 q=128  bits=12583808  ΔA=-0.2389
+  k= 256: ant=0.2435±0.0017 q=128  bits=16778112  ΔA=-0.3152
+  k= 512: ant=0.2091±0.0042 q=128  bits=25166720  ΔA=-0.3497
+  k=1024: ant=0.1826±0.0020 q=128  bits=41943936  ΔA=-0.3761
+  k=2027: ant=0.1685±0.0000 q=128  bits=74810240  ΔA=-0.3903
+
+wrote new_implementation/results/logs/cell_swap_latest.json
+wrote new_implementation/results/logs/cell_swap_bc8_latest.json

@@ -1,0 +1,5 @@
+{
+  "train_rms": 0.5669174404326324,
+  "beam_source": "e1_umi",
+  "note": "scale-only: E1 beams, k-shot train_rms"
+}

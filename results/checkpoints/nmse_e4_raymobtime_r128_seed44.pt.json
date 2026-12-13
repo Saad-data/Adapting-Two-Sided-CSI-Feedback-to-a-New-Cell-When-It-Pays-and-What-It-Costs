@@ -1,0 +1,27 @@
+{
+  "checkpoint": "nmse_e4_raymobtime_r128_seed44.pt",
+  "created_at": "2026-10-03T23:42:03.698930+00:00",
+  "train_env": "e4_raymobtime",
+  "prep_env": "e4_raymobtime",
+  "weights": "theta_e4_raymobtime|P_e4_raymobtime",
+  "init": "pca_e4_raymobtime",
+  "optimizer": "adam",
+  "hyperparameters": {
+    "latent_dim": 128,
+    "note": "Cell D eval uses these weights under P_E1 (weight-only transfer)",
+    "cell_E": "trained and evaluated under P_E4",
+    "cell_D_transplant": "same weights \u03b8_{E4|P_E4} scored under P_E1 (weight transplant; not scratch under P_E1)"
+  },
+  "data_subset_ids": [],
+  "git_commit": "2a715ddcb766578dc3bbbe2264565842cb316f98",
+  "manifest_hash": "39fce68b8c9b63b3afe8fe0acecaea2ac109b8a78844e1fd6d6cfaeff002df96",
+  "seed": 44,
+  "cell_roles": [
+    "E_train",
+    "D_transplant_eval_weights"
+  ],
+  "evaluated_under_P_E1_as": "D_transplant",
+  "do_not_read_as": "theta_E4|P_E1",
+  "t0_val_nmse": 0.5707507729530334,
+  "updated_at": "2026-10-03T23:42:03.677050+00:00"
+}

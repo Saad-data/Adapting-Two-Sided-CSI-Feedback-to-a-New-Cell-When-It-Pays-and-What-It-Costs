@@ -1,0 +1,721 @@
+{
+  "eval_type": "bc_sweep",
+  "created_at": "2026-10-04T11:00:15.691119+00:00",
+  "b_w": 16,
+  "rows": [
+    {
+      "b_c": 8,
+      "k": 32,
+      "subset_seed": 100,
+      "q_val": 32,
+      "antenna_nmse": 0.48750025860648827,
+      "antenna_ci": {
+        "mean": 0.48128232599125187,
+        "lo": 0.4423655480872198,
+        "hi": 0.5177539458545959,
+        "n_episodes": 16
+      },
+      "uplink_bits": 1048576,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 31459.52
+    },
+    {
+      "b_c": 8,
+      "k": 32,
+      "subset_seed": 101,
+      "q_val": 32,
+      "antenna_nmse": 0.4735887271974566,
+      "antenna_ci": {
+        "mean": 0.4771602927398221,
+        "lo": 0.44963407961799584,
+        "hi": 0.5014363191089225,
+        "n_episodes": 16
+      },
+      "uplink_bits": 1048576,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 31459.52
+    },
+    {
+      "b_c": 8,
+      "k": 32,
+      "subset_seed": 102,
+      "q_val": 32,
+      "antenna_nmse": 0.46395649803982725,
+      "antenna_ci": {
+        "mean": 0.4709789305571609,
+        "lo": 0.4458545114679002,
+        "hi": 0.49804512078382257,
+        "n_episodes": 16
+      },
+      "uplink_bits": 1048576,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 31459.52
+    },
+    {
+      "b_c": 8,
+      "k": 32,
+      "subset_seed": 103,
+      "q_val": 32,
+      "antenna_nmse": 0.44024318327198336,
+      "antenna_ci": {
+        "mean": 0.4418729530593438,
+        "lo": 0.42077383897334397,
+        "hi": 0.4643492701511648,
+        "n_episodes": 16
+      },
+      "uplink_bits": 1048576,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 31459.52
+    },
+    {
+      "b_c": 8,
+      "k": 32,
+      "subset_seed": 104,
+      "q_val": 32,
+      "antenna_nmse": 0.4633553455911251,
+      "antenna_ci": {
+        "mean": 0.4783709826797426,
+        "lo": 0.4505776379777684,
+        "hi": 0.5082827778379854,
+        "n_episodes": 16
+      },
+      "uplink_bits": 1048576,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 31459.52
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.3553744244396762,
+      "antenna_ci": {
+        "mean": 0.343387958597694,
+        "lo": 0.29352451438735383,
+        "hi": 0.392575006270397,
+        "n_episodes": 16
+      },
+      "uplink_bits": 4194304,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 125838.08
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.3194871192776069,
+      "antenna_ci": {
+        "mean": 0.30983677003655474,
+        "lo": 0.2620192182714904,
+        "hi": 0.35936744551822875,
+        "n_episodes": 16
+      },
+      "uplink_bits": 4194304,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 125838.08
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.330522021280974,
+      "antenna_ci": {
+        "mean": 0.3504235015550037,
+        "lo": 0.3182950356806058,
+        "hi": 0.3871151857228601,
+        "n_episodes": 16
+      },
+      "uplink_bits": 4194304,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 125838.08
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.31884904941051906,
+      "antenna_ci": {
+        "mean": 0.305692574038691,
+        "lo": 0.2678740483373835,
+        "hi": 0.3468265807186762,
+        "n_episodes": 16
+      },
+      "uplink_bits": 4194304,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 125838.08
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.2973277446909459,
+      "antenna_ci": {
+        "mean": 0.3078499403953666,
+        "lo": 0.2850447623561682,
+        "hi": 0.3306289962674347,
+        "n_episodes": 16
+      },
+      "uplink_bits": 4194304,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 125838.08
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.25311119032111024,
+      "antenna_ci": {
+        "mean": 0.2469972964200601,
+        "lo": 0.2138855596952558,
+        "hi": 0.2825560951553066,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.256032270614732,
+      "antenna_ci": {
+        "mean": 0.25439832727463213,
+        "lo": 0.22779717706438807,
+        "hi": 0.2824519525373136,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.24719857700601805,
+      "antenna_ci": {
+        "mean": 0.25774848255355,
+        "lo": 0.23061573323352205,
+        "hi": 0.2899619581779568,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.24643158541066312,
+      "antenna_ci": {
+        "mean": 0.24255169750754135,
+        "lo": 0.21240732123034567,
+        "hi": 0.27748633731566924,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.24565968321589474,
+      "antenna_ci": {
+        "mean": 0.2478322760658864,
+        "lo": 0.22716861456579332,
+        "hi": 0.2696986731814559,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.1826389771362867,
+      "antenna_ci": {
+        "mean": 0.17708306149594338,
+        "lo": 0.1553953790723534,
+        "hi": 0.20092761606089848,
+        "n_episodes": 16
+      },
+      "uplink_bits": 33554432,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 419439.36
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.18266857400487813,
+      "antenna_ci": {
+        "mean": 0.17778926147611346,
+        "lo": 0.15410779709698835,
+        "hi": 0.2043911278686239,
+        "n_episodes": 16
+      },
+      "uplink_bits": 33554432,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 419439.36
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.18560172985002657,
+      "antenna_ci": {
+        "mean": 0.18485493544182935,
+        "lo": 0.16793175926321913,
+        "hi": 0.2032446273724468,
+        "n_episodes": 16
+      },
+      "uplink_bits": 33554432,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 419439.36
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.18527084818511658,
+      "antenna_ci": {
+        "mean": 0.18148778651253605,
+        "lo": 0.1601579271263208,
+        "hi": 0.20694443663748152,
+        "n_episodes": 16
+      },
+      "uplink_bits": 33554432,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 419439.36
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.18810147865516405,
+      "antenna_ci": {
+        "mean": 0.1856252712266247,
+        "lo": 0.16747561189854304,
+        "hi": 0.20418738777275508,
+        "n_episodes": 16
+      },
+      "uplink_bits": 33554432,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 419439.36
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "subset_seed": 100,
+      "q_val": 32,
+      "antenna_nmse": 0.478805334893034,
+      "antenna_ci": {
+        "mean": 0.4714441177772665,
+        "lo": 0.42947076413005636,
+        "hi": 0.5100369219020359,
+        "n_episodes": 16
+      },
+      "uplink_bits": 2097152,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 41945.28
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "subset_seed": 101,
+      "q_val": 32,
+      "antenna_nmse": 0.4697242450478486,
+      "antenna_ci": {
+        "mean": 0.4729806606379575,
+        "lo": 0.44546227135887745,
+        "hi": 0.4973639667973338,
+        "n_episodes": 16
+      },
+      "uplink_bits": 2097152,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 41945.28
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "subset_seed": 102,
+      "q_val": 32,
+      "antenna_nmse": 0.45585138941047726,
+      "antenna_ci": {
+        "mean": 0.46247602187838044,
+        "lo": 0.4365529091707274,
+        "hi": 0.49053573443414367,
+        "n_episodes": 16
+      },
+      "uplink_bits": 2097152,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 41945.28
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "subset_seed": 103,
+      "q_val": 32,
+      "antenna_nmse": 0.43598916903009455,
+      "antenna_ci": {
+        "mean": 0.437050459111174,
+        "lo": 0.41481406129636644,
+        "hi": 0.4607897839636344,
+        "n_episodes": 16
+      },
+      "uplink_bits": 2097152,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 41945.28
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "subset_seed": 104,
+      "q_val": 32,
+      "antenna_nmse": 0.46284664258952024,
+      "antenna_ci": {
+        "mean": 0.4774431438760208,
+        "lo": 0.4498588246290188,
+        "hi": 0.5073157711510325,
+        "n_episodes": 16
+      },
+      "uplink_bits": 2097152,
+      "downlink_bits": 2097376,
+      "per_ue_bits_N100": 41945.28
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.34492168103908105,
+      "antenna_ci": {
+        "mean": 0.3321137172858679,
+        "lo": 0.28132561774986137,
+        "hi": 0.3822675738080304,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.31189955044643386,
+      "antenna_ci": {
+        "mean": 0.30228649995166257,
+        "lo": 0.25396971192071083,
+        "hi": 0.35208925555021964,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.31683651714110306,
+      "antenna_ci": {
+        "mean": 0.3342033952265957,
+        "lo": 0.3041503567740562,
+        "hi": 0.3667580723642774,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.3117305557763525,
+      "antenna_ci": {
+        "mean": 0.298351477260108,
+        "lo": 0.2599571558304166,
+        "hi": 0.33998730956259415,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.28895606906191845,
+      "antenna_ci": {
+        "mean": 0.29871227584661686,
+        "lo": 0.2763147104038966,
+        "hi": 0.32100178239090493,
+        "n_episodes": 16
+      },
+      "uplink_bits": 8388608,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 167781.12
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.24075078660032495,
+      "antenna_ci": {
+        "mean": 0.23465820055200418,
+        "lo": 0.2015525714637657,
+        "hi": 0.2699371502128804,
+        "n_episodes": 16
+      },
+      "uplink_bits": 16777216,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 251667.2
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.2444445788974552,
+      "antenna_ci": {
+        "mean": 0.24243730452587275,
+        "lo": 0.21592803952567535,
+        "hi": 0.2708868981197121,
+        "n_episodes": 16
+      },
+      "uplink_bits": 16777216,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 251667.2
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.24076825897431428,
+      "antenna_ci": {
+        "mean": 0.25094163883323045,
+        "lo": 0.22403546246292383,
+        "hi": 0.28281748895434333,
+        "n_episodes": 16
+      },
+      "uplink_bits": 16777216,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 251667.2
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.24444481169233157,
+      "antenna_ci": {
+        "mean": 0.24053946202586965,
+        "lo": 0.21030605982318254,
+        "hi": 0.2755743712255264,
+        "n_episodes": 16
+      },
+      "uplink_bits": 16777216,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 251667.2
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.2436388022052693,
+      "antenna_ci": {
+        "mean": 0.24571129569771266,
+        "lo": 0.2251511845706209,
+        "hi": 0.2673461573837724,
+        "n_episodes": 16
+      },
+      "uplink_bits": 16777216,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 251667.2
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "subset_seed": 100,
+      "q_val": 128,
+      "antenna_nmse": 0.18007826914749178,
+      "antenna_ci": {
+        "mean": 0.174441567359795,
+        "lo": 0.15288743016928447,
+        "hi": 0.1982939378186696,
+        "n_episodes": 16
+      },
+      "uplink_bits": 67108864,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 754983.68
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "subset_seed": 101,
+      "q_val": 128,
+      "antenna_nmse": 0.18073781855570858,
+      "antenna_ci": {
+        "mean": 0.17586891785148917,
+        "lo": 0.15219982789148767,
+        "hi": 0.20246558720688174,
+        "n_episodes": 16
+      },
+      "uplink_bits": 67108864,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 754983.68
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "subset_seed": 102,
+      "q_val": 128,
+      "antenna_nmse": 0.18268961566274675,
+      "antenna_ci": {
+        "mean": 0.18182233859475508,
+        "lo": 0.16490072321103338,
+        "hi": 0.20000599393878132,
+        "n_episodes": 16
+      },
+      "uplink_bits": 67108864,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 754983.68
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "subset_seed": 103,
+      "q_val": 128,
+      "antenna_nmse": 0.18242596275181383,
+      "antenna_ci": {
+        "mean": 0.1786159337429178,
+        "lo": 0.15713999720704172,
+        "hi": 0.20415587872445037,
+        "n_episodes": 16
+      },
+      "uplink_bits": 67108864,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 754983.68
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "subset_seed": 104,
+      "q_val": 128,
+      "antenna_nmse": 0.185894026396568,
+      "antenna_ci": {
+        "mean": 0.183348395504921,
+        "lo": 0.1653784244829557,
+        "hi": 0.20191206014574675,
+        "n_episodes": 16
+      },
+      "uplink_bits": 67108864,
+      "downlink_bits": 8389504,
+      "per_ue_bits_N100": 754983.68
+    }
+  ],
+  "aggregate": [
+    {
+      "b_c": 8,
+      "k": 32,
+      "antenna_nmse_mean": 0.4657288025413761,
+      "q_val_mode": 32,
+      "uplink_bits": 1048576,
+      "per_ue_bits_N100_mean": 31459.52,
+      "n": 5
+    },
+    {
+      "b_c": 8,
+      "k": 128,
+      "antenna_nmse_mean": 0.3243120718199444,
+      "q_val_mode": 128,
+      "uplink_bits": 4194304,
+      "per_ue_bits_N100_mean": 125838.08,
+      "n": 5
+    },
+    {
+      "b_c": 8,
+      "k": 256,
+      "antenna_nmse_mean": 0.24968666131368367,
+      "q_val_mode": 128,
+      "uplink_bits": 8388608,
+      "per_ue_bits_N100_mean": 167781.12,
+      "n": 5
+    },
+    {
+      "b_c": 8,
+      "k": 1024,
+      "antenna_nmse_mean": 0.1848563215662944,
+      "q_val_mode": 128,
+      "uplink_bits": 33554432,
+      "per_ue_bits_N100_mean": 419439.36,
+      "n": 5
+    },
+    {
+      "b_c": 16,
+      "k": 32,
+      "antenna_nmse_mean": 0.4606433561941949,
+      "q_val_mode": 32,
+      "uplink_bits": 2097152,
+      "per_ue_bits_N100_mean": 41945.28,
+      "n": 5
+    },
+    {
+      "b_c": 16,
+      "k": 128,
+      "antenna_nmse_mean": 0.31486887469297775,
+      "q_val_mode": 128,
+      "uplink_bits": 8388608,
+      "per_ue_bits_N100_mean": 167781.12,
+      "n": 5
+    },
+    {
+      "b_c": 16,
+      "k": 256,
+      "antenna_nmse_mean": 0.24280944767393903,
+      "q_val_mode": 128,
+      "uplink_bits": 16777216,
+      "per_ue_bits_N100_mean": 251667.2,
+      "n": 5
+    },
+    {
+      "b_c": 16,
+      "k": 1024,
+      "antenna_nmse_mean": 0.18236513850286581,
+      "q_val_mode": 128,
+      "uplink_bits": 67108864,
+      "per_ue_bits_N100_mean": 754983.68,
+      "n": 5
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+loss=nmse  fit_env=e4_raymobtime  aligned=False  linear_only=False  early_stop=loss  device=cpu  manifest=7215b2cdd5c8...
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.1998  artifact=490da90a2281...
+  t=0 val NMSE (post PCA-init): 0.1998
+  optimizer=adam lr=0.001 linear_only=False momentum=n/a
+  encoder feature std (epoch 1): 1.0066
+  epoch 1: train NMSE 0.202103  val NMSE 0.199171
+  epoch 2: train NMSE 0.204364  val NMSE 0.200293
+  epoch 3: train NMSE 0.207252  val NMSE 0.201612
+  epoch 4: train NMSE 0.209277  val NMSE 0.203164
+  epoch 5: train NMSE 0.210503  val NMSE 0.203591
+  epoch 6: train NMSE 0.209414  val NMSE 0.203977
+  epoch 7: train NMSE 0.208864  val NMSE 0.203388
+  epoch 8: train NMSE 0.207792  val NMSE 0.202866
+  epoch 9: train NMSE 0.208055  val NMSE 0.202755
+  epoch 10: train NMSE 0.207367  val NMSE 0.202273
+  epoch 11: train NMSE 0.206920  val NMSE 0.202679
+  epoch 12: train NMSE 0.206442  val NMSE 0.202329
+  epoch 13: train NMSE 0.206333  val NMSE 0.202254
+  epoch 14: train NMSE 0.206207  val NMSE 0.202064
+  epoch 15: train NMSE 0.206510  val NMSE 0.201378
+  epoch 16: train NMSE 0.206058  val NMSE 0.202721
+  epoch 17: train NMSE 0.205587  val NMSE 0.201956
+  epoch 18: train NMSE 0.205932  val NMSE 0.201824
+  epoch 19: train NMSE 0.205734  val NMSE 0.200990
+  epoch 20: train NMSE 0.205578  val NMSE 0.201562
+  epoch 21: train NMSE 0.205445  val NMSE 0.201294
+  epoch 22: train NMSE 0.205140  val NMSE 0.201597
+  epoch 23: train NMSE 0.205400  val NMSE 0.201216
+  epoch 24: train NMSE 0.204885  val NMSE 0.201407
+  epoch 25: train NMSE 0.204772  val NMSE 0.201396
+  epoch 26: train NMSE 0.204531  val NMSE 0.201377
+  epoch 27: train NMSE 0.204115  val NMSE 0.201188
+  epoch 28: train NMSE 0.204803  val NMSE 0.201153
+  epoch 29: train NMSE 0.205233  val NMSE 0.200934
+  epoch 30: train NMSE 0.204499  val NMSE 0.201135
+  epoch 31: train NMSE 0.204762  val NMSE 0.201269
+  early stop at epoch 31 (best val 0.199171)
+  sanity val<=0.200: PASS (0.1992 vs PCA 0.1998; never discards unless --enforce-sanity)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e4_raymobtime_r128_seed42.pt (best val 0.199171 @ epoch 1, stopped 31)
+seed 43
+  PCA@r=128 val NMSE (gate): 0.1998  artifact=490da90a2281...
+  t=0 val NMSE (post PCA-init): 0.1998
+  optimizer=adam lr=0.001 linear_only=False momentum=n/a
+  encoder feature std (epoch 1): 1.0061
+  epoch 1: train NMSE 0.202418  val NMSE 0.198933
+  epoch 2: train NMSE 0.204178  val NMSE 0.199856
+  epoch 3: train NMSE 0.206589  val NMSE 0.201435
+  epoch 4: train NMSE 0.208668  val NMSE 0.203377
+  epoch 5: train NMSE 0.210650  val NMSE 0.205045
+  epoch 6: train NMSE 0.209648  val NMSE 0.204055
+  epoch 7: train NMSE 0.208753  val NMSE 0.202926
+  epoch 8: train NMSE 0.207435  val NMSE 0.203103
+  epoch 9: train NMSE 0.207957  val NMSE 0.202938
+  epoch 10: train NMSE 0.207002  val NMSE 0.201941
+  epoch 11: train NMSE 0.207055  val NMSE 0.202920
+  epoch 12: train NMSE 0.206895  val NMSE 0.202322
+  epoch 13: train NMSE 0.205938  val NMSE 0.202154
+  epoch 14: train NMSE 0.206314  val NMSE 0.202235
+  epoch 15: train NMSE 0.206262  val NMSE 0.201985
+  epoch 16: train NMSE 0.206178  val NMSE 0.201853
+  epoch 17: train NMSE 0.205522  val NMSE 0.201092
+  epoch 18: train NMSE 0.205646  val NMSE 0.201587
+  epoch 19: train NMSE 0.205536  val NMSE 0.201687
+  epoch 20: train NMSE 0.204898  val NMSE 0.201715
+  epoch 21: train NMSE 0.205118  val NMSE 0.201473
+  epoch 22: train NMSE 0.205067  val NMSE 0.201387
+  epoch 23: train NMSE 0.205076  val NMSE 0.201032
+  epoch 24: train NMSE 0.205336  val NMSE 0.201159
+  epoch 25: train NMSE 0.205270  val NMSE 0.201625
+  epoch 26: train NMSE 0.205482  val NMSE 0.201377
+  epoch 27: train NMSE 0.204844  val NMSE 0.201100
+  epoch 28: train NMSE 0.204878  val NMSE 0.201124
+  epoch 29: train NMSE 0.204660  val NMSE 0.200601
+  epoch 30: train NMSE 0.204131  val NMSE 0.200893
+  epoch 31: train NMSE 0.204824  val NMSE 0.201199
+  early stop at epoch 31 (best val 0.198933)
+  sanity val<=0.200: PASS (0.1989 vs PCA 0.1998; never discards unless --enforce-sanity)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e4_raymobtime_r128_seed43.pt (best val 0.198933 @ epoch 1, stopped 31)
+seed 44
+  PCA@r=128 val NMSE (gate): 0.1998  artifact=490da90a2281...
+  t=0 val NMSE (post PCA-init): 0.1998
+  optimizer=adam lr=0.001 linear_only=False momentum=n/a
+  encoder feature std (epoch 1): 1.0060
+  epoch 1: train NMSE 0.202610  val NMSE 0.199120
+  epoch 2: train NMSE 0.204180  val NMSE 0.200169
+  epoch 3: train NMSE 0.206921  val NMSE 0.201666
+  epoch 4: train NMSE 0.209014  val NMSE 0.203007
+  epoch 5: train NMSE 0.210866  val NMSE 0.203947
+  epoch 6: train NMSE 0.210082  val NMSE 0.203545
+  epoch 7: train NMSE 0.209250  val NMSE 0.203249
+  epoch 8: train NMSE 0.208077  val NMSE 0.202765
+  epoch 9: train NMSE 0.207682  val NMSE 0.202953
+  epoch 10: train NMSE 0.207204  val NMSE 0.202192
+  epoch 11: train NMSE 0.207058  val NMSE 0.202480
+  epoch 12: train NMSE 0.206263  val NMSE 0.202101
+  epoch 13: train NMSE 0.206575  val NMSE 0.201948
+  epoch 14: train NMSE 0.205927  val NMSE 0.201588
+  epoch 15: train NMSE 0.206714  val NMSE 0.202169
+  epoch 16: train NMSE 0.206429  val NMSE 0.201869
+  epoch 17: train NMSE 0.205760  val NMSE 0.201277
+  epoch 18: train NMSE 0.205064  val NMSE 0.201108
+  epoch 19: train NMSE 0.205680  val NMSE 0.201566
+  epoch 20: train NMSE 0.206099  val NMSE 0.201979
+  epoch 21: train NMSE 0.205561  val NMSE 0.201132
+  epoch 22: train NMSE 0.205380  val NMSE 0.201389
+  epoch 23: train NMSE 0.205096  val NMSE 0.200816
+  epoch 24: train NMSE 0.205612  val NMSE 0.201176
+  epoch 25: train NMSE 0.204768  val NMSE 0.201303
+  epoch 26: train NMSE 0.204694  val NMSE 0.201237
+  epoch 27: train NMSE 0.205376  val NMSE 0.201064
+  epoch 28: train NMSE 0.204961  val NMSE 0.201271
+  epoch 29: train NMSE 0.205217  val NMSE 0.201353
+  epoch 30: train NMSE 0.204769  val NMSE 0.201338
+  epoch 31: train NMSE 0.204367  val NMSE 0.200718
+  early stop at epoch 31 (best val 0.199120)
+  sanity val<=0.200: PASS (0.1991 vs PCA 0.1998; never discards unless --enforce-sanity)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e4_raymobtime_r128_seed44.pt (best val 0.199120 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=128 val NMSE (gate): 0.1998  artifact=490da90a2281...
+  t=0 val NMSE (post PCA-init): 0.1998
+  optimizer=adam lr=0.001 linear_only=False momentum=n/a
+  encoder feature std (epoch 1): 1.0068
+  epoch 1: train NMSE 0.202811  val NMSE 0.199055
+  epoch 2: train NMSE 0.204240  val NMSE 0.200312
+  epoch 3: train NMSE 0.206414  val NMSE 0.201922
+  epoch 4: train NMSE 0.209289  val NMSE 0.203268
+  epoch 5: train NMSE 0.210269  val NMSE 0.205423
+  epoch 6: train NMSE 0.209507  val NMSE 0.203601
+  epoch 7: train NMSE 0.208511  val NMSE 0.203251
+  epoch 8: train NMSE 0.207988  val NMSE 0.203798
+  epoch 9: train NMSE 0.207357  val NMSE 0.202676
+  epoch 10: train NMSE 0.207489  val NMSE 0.202830
+  epoch 11: train NMSE 0.206855  val NMSE 0.202510
+  epoch 12: train NMSE 0.206230  val NMSE 0.202114
+  epoch 13: train NMSE 0.206587  val NMSE 0.201602
+  epoch 14: train NMSE 0.206082  val NMSE 0.201758
+  epoch 15: train NMSE 0.206327  val NMSE 0.202060
+  epoch 16: train NMSE 0.206064  val NMSE 0.201796
+  epoch 17: train NMSE 0.205725  val NMSE 0.201489
+  epoch 18: train NMSE 0.205940  val NMSE 0.201314
+  epoch 19: train NMSE 0.205521  val NMSE 0.201956
+  epoch 20: train NMSE 0.205214  val NMSE 0.201185
+  epoch 21: train NMSE 0.206061  val NMSE 0.201143
+  epoch 22: train NMSE 0.205211  val NMSE 0.201556
+  epoch 23: train NMSE 0.205354  val NMSE 0.201544
+  epoch 24: train NMSE 0.205786  val NMSE 0.201102
+  epoch 25: train NMSE 0.205519  val NMSE 0.201243
+  epoch 26: train NMSE 0.205495  val NMSE 0.201463
+  epoch 27: train NMSE 0.205248  val NMSE 0.201253
+  epoch 28: train NMSE 0.204963  val NMSE 0.201615
+  epoch 29: train NMSE 0.204682  val NMSE 0.201341
+  epoch 30: train NMSE 0.204901  val NMSE 0.201054
+  epoch 31: train NMSE 0.204604  val NMSE 0.200869
+  early stop at epoch 31 (best val 0.199055)
+  sanity val<=0.200: PASS (0.1991 vs PCA 0.1998; never discards unless --enforce-sanity)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e4_raymobtime_r128_seed45.pt (best val 0.199055 @ epoch 1, stopped 31)
+seed 46
+  PCA@r=128 val NMSE (gate): 0.1998  artifact=490da90a2281...
+  t=0 val NMSE (post PCA-init): 0.1998
+  optimizer=adam lr=0.001 linear_only=False momentum=n/a
+  encoder feature std (epoch 1): 1.0064
+  epoch 1: train NMSE 0.202167  val NMSE 0.198955
+  epoch 2: train NMSE 0.204113  val NMSE 0.200041
+  epoch 3: train NMSE 0.207062  val NMSE 0.201771
+  epoch 4: train NMSE 0.208845  val NMSE 0.203383
+  epoch 5: train NMSE 0.210623  val NMSE 0.204372
+  epoch 6: train NMSE 0.209588  val NMSE 0.203144
+  epoch 7: train NMSE 0.208531  val NMSE 0.203274
+  epoch 8: train NMSE 0.207972  val NMSE 0.202643
+  epoch 9: train NMSE 0.207208  val NMSE 0.202967
+  epoch 10: train NMSE 0.206804  val NMSE 0.202371
+  epoch 11: train NMSE 0.206923  val NMSE 0.201954
+  epoch 12: train NMSE 0.206399  val NMSE 0.201874
+  epoch 13: train NMSE 0.206570  val NMSE 0.202482
+  epoch 14: train NMSE 0.206070  val NMSE 0.201605
+  epoch 15: train NMSE 0.206472  val NMSE 0.201373
+  epoch 16: train NMSE 0.205924  val NMSE 0.201935
+  epoch 17: train NMSE 0.206025  val NMSE 0.201753
+  epoch 18: train NMSE 0.205696  val NMSE 0.201038
+  epoch 19: train NMSE 0.205557  val NMSE 0.201106
+  epoch 20: train NMSE 0.205358  val NMSE 0.201253
+  epoch 21: train NMSE 0.205373  val NMSE 0.201381
+  epoch 22: train NMSE 0.205224  val NMSE 0.201059
+  epoch 23: train NMSE 0.204964  val NMSE 0.201442
+  epoch 24: train NMSE 0.204843  val NMSE 0.201328
+  epoch 25: train NMSE 0.204956  val NMSE 0.201254
+  epoch 26: train NMSE 0.205372  val NMSE 0.200802
+  epoch 27: train NMSE 0.205128  val NMSE 0.201056
+  epoch 28: train NMSE 0.204687  val NMSE 0.200654
+  epoch 29: train NMSE 0.204175  val NMSE 0.200872
+  epoch 30: train NMSE 0.204485  val NMSE 0.201003
+  epoch 31: train NMSE 0.205014  val NMSE 0.200751
+  early stop at epoch 31 (best val 0.198955)
+  sanity val<=0.200: PASS (0.1990 vs PCA 0.1998; never discards unless --enforce-sanity)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e4_raymobtime_r128_seed46.pt (best val 0.198955 @ epoch 1, stopped 31)

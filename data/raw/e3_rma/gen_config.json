@@ -1,0 +1,10 @@
+{
+  "env_id": "e3_rma",
+  "simulator": "sionna",
+  "scenario": "3GPP 38.901 RMa NLOS",
+  "carrier_hz": "3.5e9",
+  "num_users": 500,
+  "nt": 64,
+  "nsc": 256,
+  "seed": 1000
+}

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "counts": {
+      "included_train": 2115,
+      "collect_pool": 2027,
+      "holdout_users": 88,
+      "included_test": 1007
+    }
+  },
+  "log": "cell_swap_latest.json",
+  "log_b_c": 8,
+  "no_adapt": {
+    "tr": 0.5369225487191578,
+    "tr_logged": 0.536922553696604,
+    "ant": 0.5587216606452039,
+    "ant_logged": 0.5587216264841157,
+    "rho": 0.9474014822849804,
+    "rho_logged": 0.9474015598535711,
+    "pass": true
+  },
+  "identity_vs_evaluate": {
+    "max_abs_gap": 1.6546226808134001e-07,
+    "pass_": true
+  },
+  "completion_rows": {
+    "skipped": true,
+    "reason": "log b_c<16 or --skip-completion; gate draw is unquantized",
+    "pass_": true,
+    "pass": true
+  },
+  "PASS": true
+}

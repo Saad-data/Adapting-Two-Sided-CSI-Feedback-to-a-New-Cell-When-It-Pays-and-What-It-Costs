@@ -1,0 +1,68 @@
+{
+  "eval_type": "phase0_pass_check",
+  "reference": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "tol": 5e-05,
+  "passed": true,
+  "cells": [
+    {
+      "cell": "A",
+      "eps_tr_mean": 1.1448148939839775,
+      "eps_tr_std": 0.00019235892606738717,
+      "n_seeds": 5,
+      "max_identity_residual": 1.9063538614361164e-07,
+      "ns_prep": "e1_umi",
+      "ns_weights": "theta_e1_umi|P_e1_umi",
+      "s_fit": 1.3358813195159884
+    },
+    {
+      "cell": "B",
+      "eps_tr_mean": 1.1914933144489182,
+      "eps_tr_std": 0.00024494220904094027,
+      "n_seeds": 5,
+      "max_identity_residual": 2.345145369009316e-07,
+      "ns_prep": "e4_raymobtime+scale:e1_umi",
+      "ns_weights": "theta_e1_umi|P_e1_umi",
+      "s_fit": 1.3358813195159884
+    },
+    {
+      "cell": "F",
+      "eps_tr_mean": 1.0189669234359005,
+      "eps_tr_std": 4.307597142228688e-05,
+      "n_seeds": 5,
+      "max_identity_residual": 1.6752146692056158e-07,
+      "ns_prep": "e1_umi+scale:e4_raymobtime",
+      "ns_weights": "theta_e1_umi|P_e1_umi",
+      "s_fit": 0.7013906030706445
+    },
+    {
+      "cell": "C",
+      "eps_tr_mean": 1.0467094651263822,
+      "eps_tr_std": 6.563942804825494e-05,
+      "n_seeds": 5,
+      "max_identity_residual": 3.3042702329844076e-07,
+      "ns_prep": "e4_raymobtime",
+      "ns_weights": "theta_e1_umi|P_e1_umi",
+      "s_fit": 0.7013906030706445
+    },
+    {
+      "cell": "D",
+      "eps_tr_mean": 0.9231129121371892,
+      "eps_tr_std": 0.00671201217566605,
+      "n_seeds": 5,
+      "max_identity_residual": 1.9512499138674144e-07,
+      "ns_prep": "e1_umi",
+      "ns_weights": "theta_e4_raymobtime|P_e1_umi",
+      "s_fit": 1.3358813195159884
+    },
+    {
+      "cell": "E",
+      "eps_tr_mean": 0.13699990328810413,
+      "eps_tr_std": 0.0006723001668986649,
+      "n_seeds": 5,
+      "max_identity_residual": 1.3120808328714872e-07,
+      "ns_prep": "e4_raymobtime",
+      "ns_weights": "theta_e4_raymobtime|P_e4_raymobtime",
+      "s_fit": 0.7013906030706445
+    }
+  ]
+}

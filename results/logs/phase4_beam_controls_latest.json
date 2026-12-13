@@ -1,0 +1,40 @@
+{
+  "eval_type": "phase4_beam_controls",
+  "created_at": "2026-10-03T22:55:16.437834+00:00",
+  "beam_overlap": 23,
+  "results": {
+    "A": {
+      "mean": 1.1448148939839775,
+      "std": 0.00019235892606738717,
+      "n": 5
+    },
+    "B": {
+      "mean": 1.1914933144489182,
+      "std": 0.00024494220904094027,
+      "n": 5
+    },
+    "B_iso": {
+      "mean": 1.1967968463897705,
+      "std": 0.0002512724001902953,
+      "n": 5
+    },
+    "A_iso": {
+      "mean": 1.1006527423858643,
+      "std": 0.0001388459125704513,
+      "n": 5
+    },
+    "B_remap": {
+      "mean": 1.1716867436129728,
+      "std": 0.00021452684532746678,
+      "n": 5
+    }
+  },
+  "harm": {
+    "B_minus_A": 0.04667842046494064,
+    "B_iso_minus_A_iso": 0.09614410400390616,
+    "B_remap_minus_A": 0.026871849628995248
+  },
+  "decision_rules": [
+    "Neither B-iso nor B-remap fully explains Cell B; harm is intrinsic to the E4 beam support under frozen E1 weights."
+  ]
+}

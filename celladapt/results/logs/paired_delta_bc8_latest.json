@@ -1,0 +1,1193 @@
+{
+  "eval_type": "paired_delta_table",
+  "created_at": "2026-10-15T13:43:10.469822+00:00",
+  "b_c": 8,
+  "weighting": "episode_weighted",
+  "n_boot": 2000,
+  "subset_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "rows": [
+    {
+      "k": 8,
+      "b_c": 8,
+      "q_val_mode": 8,
+      "q_val_mean": 6.4,
+      "comp_qval_ant_mean": 0.5346532272119026,
+      "comp_qfull_ant_mean": 0.5327784482955537,
+      "comp_qval_ant_per_seed": [
+        0.5197905855256995,
+        0.5400075075650579,
+        0.5391392250529906,
+        0.5312438039025779,
+        0.543085014013187
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.5197905855256995,
+        0.5400075075650579,
+        0.5281035878717221,
+        0.5312438039025779,
+        0.544746756612711
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.024856569245904948,
+        "lo": -0.030691615742273602,
+        "hi": -0.01882786594398463,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.02697726956599173,
+        "lo": -0.03326647177471886,
+        "hi": -0.020740830688077614,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.027675120914701118,
+        "lo": -0.03148519906642436,
+        "hi": -0.023800873022674307,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.029795821234787894,
+        "lo": -0.034079148274441404,
+        "hi": -0.025397362192439314,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.038169278509042295,
+        "lo": -0.04712671169105882,
+        "hi": -0.029689041812266424,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.5346532272119026,
+      "delta_comp_minus_A": {
+        "mean": -0.024856569245904948,
+        "lo": -0.030691615742273602,
+        "hi": -0.01882786594398463,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.027675120914701118,
+        "lo": -0.03148519906642436,
+        "hi": -0.023800873022674307,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 23.4,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 16,
+      "b_c": 8,
+      "q_val_mode": 16,
+      "q_val_mean": 16.0,
+      "comp_qval_ant_mean": 0.5016756142195287,
+      "comp_qfull_ant_mean": 0.5016756142195287,
+      "comp_qval_ant_per_seed": [
+        0.5037534649371557,
+        0.5137753104544603,
+        0.49198012957390935,
+        0.5149963118755069,
+        0.48387285425661103
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.5037534649371557,
+        0.5137753104544603,
+        0.49198012957390935,
+        0.5149963118755069,
+        0.48387285425661103
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.056970840168412154,
+        "lo": -0.07001323377121353,
+        "hi": -0.043821904815193206,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.056970840168412154,
+        "lo": -0.07138047994403275,
+        "hi": -0.04406144459806545,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.05262823865935827,
+        "lo": -0.061502158050174977,
+        "hi": -0.04391872794291518,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.05262823865935827,
+        "lo": -0.06129982081854251,
+        "hi": -0.04392941831390813,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.061188848682676135,
+        "lo": -0.08871543087630035,
+        "hi": -0.03680658506268603,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.5016756142195287,
+      "delta_comp_minus_A": {
+        "mean": -0.056970840168412154,
+        "lo": -0.07001323377121353,
+        "hi": -0.043821904815193206,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.05262823865935827,
+        "lo": -0.061502158050174977,
+        "hi": -0.04391872794291518,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 16.0,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 32,
+      "b_c": 8,
+      "q_val_mode": 32,
+      "q_val_mean": 32.0,
+      "comp_qval_ant_mean": 0.4624917014405055,
+      "comp_qfull_ant_mean": 0.4624917014405055,
+      "comp_qval_ant_per_seed": [
+        0.4813329080753292,
+        0.47035724571978327,
+        0.45841620584813575,
+        0.4388868681212153,
+        0.4634652794380639
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.4813329080753292,
+        0.47035724571978327,
+        0.45841620584813575,
+        0.4388868681212153,
+        0.4634652794380639
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.0979867930315687,
+        "lo": -0.117275961824435,
+        "hi": -0.07887813627299771,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.0979867930315687,
+        "lo": -0.11653875256112599,
+        "hi": -0.07856123978517435,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.07677382534879429,
+        "lo": -0.08636326850689754,
+        "hi": -0.06687725726492634,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.07677382534879429,
+        "lo": -0.08660170708512083,
+        "hi": -0.06713808592977495,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.09019436769174183,
+        "lo": -0.1298718450355678,
+        "hi": -0.05838807124945988,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.4624917014405055,
+      "delta_comp_minus_A": {
+        "mean": -0.0979867930315687,
+        "lo": -0.117275961824435,
+        "hi": -0.07887813627299771,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.07677382534879429,
+        "lo": -0.08636326850689754,
+        "hi": -0.06687725726492634,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 12.4,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 64,
+      "b_c": 8,
+      "q_val_mode": 64,
+      "q_val_mean": 64.0,
+      "comp_qval_ant_mean": 0.3986831520711197,
+      "comp_qfull_ant_mean": 0.3986831520711197,
+      "comp_qval_ant_per_seed": [
+        0.40420645440330966,
+        0.40973965068147417,
+        0.37912738147217095,
+        0.3965016380248389,
+        0.4038406357738049
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.40420645440330966,
+        0.40973965068147417,
+        0.37912738147217095,
+        0.3965016380248389,
+        0.4038406357738049
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.15874660763672632,
+        "lo": -0.1832558800207522,
+        "hi": -0.13440598768701795,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.15874660763672632,
+        "lo": -0.1836005089502038,
+        "hi": -0.13585682652056627,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.12649350071503324,
+        "lo": -0.1329378538020905,
+        "hi": -0.11954850867486475,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.12649350071503324,
+        "lo": -0.13305863384801536,
+        "hi": -0.11960838972239515,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.16595829936187917,
+        "lo": -0.20645819621095288,
+        "hi": -0.12952117090701745,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.3986831520711197,
+      "delta_comp_minus_A": {
+        "mean": -0.15874660763672632,
+        "lo": -0.1832558800207522,
+        "hi": -0.13440598768701795,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.12649350071503324,
+        "lo": -0.1329378538020905,
+        "hi": -0.11954850867486475,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 58.0,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 128,
+      "b_c": 8,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_qval_ant_mean": 0.3198285013843512,
+      "comp_qfull_ant_mean": 0.3198285013843512,
+      "comp_qval_ant_per_seed": [
+        0.35214341523213116,
+        0.31514669589213923,
+        0.32325159799743225,
+        0.3154868258329699,
+        0.2931139719670835
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.35214341523213116,
+        0.31514669589213923,
+        0.32325159799743225,
+        0.3154868258329699,
+        0.2931139719670835
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.24561425754896535,
+        "lo": -0.2786731083265511,
+        "hi": -0.20854626262937803,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.24561425754896535,
+        "lo": -0.27979498376124357,
+        "hi": -0.20872309832534666,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.11482675165703286,
+        "lo": -0.12196520355566617,
+        "hi": -0.10815562704519867,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.11482675165703286,
+        "lo": -0.12194733046568465,
+        "hi": -0.10810943495249356,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.22432077577504,
+        "lo": -0.2782550049912186,
+        "hi": -0.17080018098883853,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.3198285013843512,
+      "delta_comp_minus_A": {
+        "mean": -0.24561425754896535,
+        "lo": -0.2786731083265511,
+        "hi": -0.20854626262937803,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.11482675165703286,
+        "lo": -0.12196520355566617,
+        "hi": -0.10815562704519867,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 128.4,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 256,
+      "b_c": 8,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_qval_ant_mean": 0.24353364173615008,
+      "comp_qfull_ant_mean": 0.24353364173615008,
+      "comp_qval_ant_per_seed": [
+        0.24152622143896238,
+        0.24513244650749702,
+        0.24145220420537353,
+        0.2452346460964412,
+        0.2443226904324764
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.24152622143896238,
+        0.24513244650749702,
+        0.24145220420537353,
+        0.2452346460964412,
+        0.2443226904324764
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.32069762321827855,
+        "lo": -0.35499336719966595,
+        "hi": -0.2856763467221355,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.32069762321827855,
+        "lo": -0.3547127491222501,
+        "hi": -0.2856599060916086,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.04686501154254072,
+        "lo": -0.057336820147433465,
+        "hi": -0.037578613425285595,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.04686501154254072,
+        "lo": -0.05745087830077898,
+        "hi": -0.037499027513382376,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.32886495108094593,
+        "lo": -0.37050124660828876,
+        "hi": -0.2868277124609737,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.24353364173615008,
+      "delta_comp_minus_A": {
+        "mean": -0.32069762321827855,
+        "lo": -0.35499336719966595,
+        "hi": -0.2856763467221355,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.04686501154254072,
+        "lo": -0.057336820147433465,
+        "hi": -0.037578613425285595,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 198.4,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 512,
+      "b_c": 8,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_qval_ant_mean": 0.20907095539691206,
+      "comp_qfull_ant_mean": 0.20907095539691206,
+      "comp_qval_ant_per_seed": [
+        0.21720113077636685,
+        0.20859202059281393,
+        0.20543852091155992,
+        0.20709543965268443,
+        0.20702766505113515
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.21720113077636685,
+        0.20859202059281393,
+        0.20543852091155992,
+        0.20709543965268443,
+        0.20702766505113515
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.3586867414389163,
+        "lo": -0.3944826557954445,
+        "hi": -0.32486141511457445,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.3586867414389163,
+        "lo": -0.3950806160074216,
+        "hi": -0.32331865703114204,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.011872545209222072,
+        "lo": -0.016561090695518605,
+        "hi": -0.008674218662691581,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.011872545209222072,
+        "lo": -0.016428559210595307,
+        "hi": -0.008455630146043995,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.35543666062521095,
+        "lo": -0.3982327833204137,
+        "hi": -0.3127734534717381,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.20907095539691206,
+      "delta_comp_minus_A": {
+        "mean": -0.3586867414389163,
+        "lo": -0.3944826557954445,
+        "hi": -0.32486141511457445,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.011872545209222072,
+        "lo": -0.016561090695518605,
+        "hi": -0.008674218662691581,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 125.2,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 1024,
+      "b_c": 8,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_qval_ant_mean": 0.182636604232914,
+      "comp_qfull_ant_mean": 0.182636604232914,
+      "comp_qval_ant_per_seed": [
+        0.1803294652333263,
+        0.18093778285151196,
+        0.18298634566880836,
+        0.18276694900269017,
+        0.18616247840823322
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.1803294652333263,
+        0.18093778285151196,
+        0.18298634566880836,
+        0.18276694900269017,
+        0.18616247840823322
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.3852055576128104,
+        "lo": -0.41771460520073167,
+        "hi": -0.35431549026032827,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.3852055576128104,
+        "lo": -0.4181324760618617,
+        "hi": -0.3540984464222332,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.003437990194779919,
+        "lo": -0.004384961200968982,
+        "hi": -0.0026474524706035325,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.003437990194779919,
+        "lo": -0.004429705650041353,
+        "hi": -0.00262310347805972,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.3895916611085106,
+        "lo": -0.4216434053880138,
+        "hi": -0.358697137762214,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.182636604232914,
+      "delta_comp_minus_A": {
+        "mean": -0.3852055576128104,
+        "lo": -0.41771460520073167,
+        "hi": -0.35431549026032827,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.003437990194779919,
+        "lo": -0.004384961200968982,
+        "hi": -0.0026474524706035325,
+        "n_episodes": 16,
+        "n_seeds": 5,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 60.4,
+      "n_seeds": 5,
+      "weighting": "episode_weighted"
+    },
+    {
+      "k": 2027,
+      "b_c": 8,
+      "q_val_mode": 128,
+      "q_val_mean": 128.0,
+      "comp_qval_ant_mean": 0.16846021247602294,
+      "comp_qfull_ant_mean": 0.16846021247602294,
+      "comp_qval_ant_per_seed": [
+        0.16846021247602294
+      ],
+      "comp_qfull_ant_per_seed": [
+        0.16846021247602294
+      ],
+      "delta_qval_minus_A": {
+        "mean": -0.40036778705947496,
+        "lo": -0.4316474007305653,
+        "hi": -0.3682006681932663,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_A": {
+        "mean": -0.40036778705947496,
+        "lo": -0.4329975214664147,
+        "hi": -0.36993503063364686,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "delta_qval_minus_W": {
+        "mean": -0.0037331349127588615,
+        "lo": -0.005567243483089207,
+        "hi": -0.0020855058562126525,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "delta_qfull_minus_W": {
+        "mean": -0.0037331349127588615,
+        "lo": -0.005494160852673305,
+        "hi": -0.0021733700782773507,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_LoRA": null,
+      "delta_comp_minus_A_seed0": {
+        "mean": -0.40036778705947496,
+        "lo": -0.4313399264623769,
+        "hi": -0.3711954694305445,
+        "n_episodes": 16,
+        "weighting": "episode_weighted"
+      },
+      "comp_ant_mean": 0.16846021247602294,
+      "delta_comp_minus_A": {
+        "mean": -0.40036778705947496,
+        "lo": -0.4316474007305653,
+        "hi": -0.3682006681932663,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "delta_comp_minus_W": {
+        "mean": -0.0037331349127588615,
+        "lo": -0.005567243483089207,
+        "hi": -0.0020855058562126525,
+        "n_episodes": 16,
+        "n_seeds": 1,
+        "weighting": "episode_weighted"
+      },
+      "lora_q_mode": null,
+      "w_best_epoch_mean": 18.0,
+      "n_seeds": 1,
+      "weighting": "episode_weighted"
+    }
+  ],
+  "detail": [
+    {
+      "k": 8,
+      "q_vals": [
+        8,
+        8,
+        4,
+        8,
+        4
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.5027146935462952,
+          "best_epoch": 51,
+          "epochs_run": 71
+        },
+        {
+          "best_val": 0.4999500513076782,
+          "best_epoch": 56,
+          "epochs_run": 76
+        },
+        {
+          "best_val": 0.5410534739494324,
+          "best_epoch": 2,
+          "epochs_run": 22
+        },
+        {
+          "best_val": 0.5325968265533447,
+          "best_epoch": 5,
+          "epochs_run": 25
+        },
+        {
+          "best_val": 0.531168520450592,
+          "best_epoch": 3,
+          "epochs_run": 23
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.5197905855256995,
+        0.5400075075650579,
+        0.5391392250529906,
+        0.5312438039025779,
+        0.543085014013187
+      ],
+      "qfull_ants": [
+        0.5197905855256995,
+        0.5400075075650579,
+        0.5281035878717221,
+        0.5312438039025779,
+        0.544746756612711
+      ]
+    },
+    {
+      "k": 16,
+      "q_vals": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.4838557541370392,
+          "best_epoch": 58,
+          "epochs_run": 78
+        },
+        {
+          "best_val": 0.5246981978416443,
+          "best_epoch": 4,
+          "epochs_run": 24
+        },
+        {
+          "best_val": 0.5326696634292603,
+          "best_epoch": 3,
+          "epochs_run": 23
+        },
+        {
+          "best_val": 0.5213908553123474,
+          "best_epoch": 6,
+          "epochs_run": 26
+        },
+        {
+          "best_val": 0.5051114559173584,
+          "best_epoch": 9,
+          "epochs_run": 29
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.5037534649371557,
+        0.5137753104544603,
+        0.49198012957390935,
+        0.5149963118755069,
+        0.48387285425661103
+      ],
+      "qfull_ants": [
+        0.5037534649371557,
+        0.5137753104544603,
+        0.49198012957390935,
+        0.5149963118755069,
+        0.48387285425661103
+      ]
+    },
+    {
+      "k": 32,
+      "q_vals": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.4667314291000366,
+          "best_epoch": 19,
+          "epochs_run": 39
+        },
+        {
+          "best_val": 0.5029597878456116,
+          "best_epoch": 9,
+          "epochs_run": 29
+        },
+        {
+          "best_val": 0.4960240423679352,
+          "best_epoch": 11,
+          "epochs_run": 31
+        },
+        {
+          "best_val": 0.4956148862838745,
+          "best_epoch": 11,
+          "epochs_run": 31
+        },
+        {
+          "best_val": 0.49062487483024597,
+          "best_epoch": 12,
+          "epochs_run": 32
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.4813329080753292,
+        0.47035724571978327,
+        0.45841620584813575,
+        0.4388868681212153,
+        0.4634652794380639
+      ],
+      "qfull_ants": [
+        0.4813329080753292,
+        0.47035724571978327,
+        0.45841620584813575,
+        0.4388868681212153,
+        0.4634652794380639
+      ]
+    },
+    {
+      "k": 64,
+      "q_vals": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.31906023621559143,
+          "best_epoch": 150,
+          "epochs_run": 150
+        },
+        {
+          "best_val": 0.4879932403564453,
+          "best_epoch": 14,
+          "epochs_run": 34
+        },
+        {
+          "best_val": 0.43534278869628906,
+          "best_epoch": 26,
+          "epochs_run": 46
+        },
+        {
+          "best_val": 0.3880001902580261,
+          "best_epoch": 67,
+          "epochs_run": 87
+        },
+        {
+          "best_val": 0.4034995138645172,
+          "best_epoch": 33,
+          "epochs_run": 53
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.40420645440330966,
+        0.40973965068147417,
+        0.37912738147217095,
+        0.3965016380248389,
+        0.4038406357738049
+      ],
+      "qfull_ants": [
+        0.40420645440330966,
+        0.40973965068147417,
+        0.37912738147217095,
+        0.3965016380248389,
+        0.4038406357738049
+      ]
+    },
+    {
+      "k": 128,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.21027937531471252,
+          "best_epoch": 196,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.2235250622034073,
+          "best_epoch": 199,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.38087794184684753,
+          "best_epoch": 22,
+          "epochs_run": 42
+        },
+        {
+          "best_val": 0.2385181486606598,
+          "best_epoch": 194,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.2940801680088043,
+          "best_epoch": 31,
+          "epochs_run": 51
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.35214341523213116,
+        0.31514669589213923,
+        0.32325159799743225,
+        0.3154868258329699,
+        0.2931139719670835
+      ],
+      "qfull_ants": [
+        0.35214341523213116,
+        0.31514669589213923,
+        0.32325159799743225,
+        0.3154868258329699,
+        0.2931139719670835
+      ]
+    },
+    {
+      "k": 256,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.13266703486442566,
+          "best_epoch": 200,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.14590448141098022,
+          "best_epoch": 197,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.16059647500514984,
+          "best_epoch": 199,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.16178832948207855,
+          "best_epoch": 198,
+          "epochs_run": 200
+        },
+        {
+          "best_val": 0.15830034017562866,
+          "best_epoch": 198,
+          "epochs_run": 200
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.24152622143896238,
+        0.24513244650749702,
+        0.24145220420537353,
+        0.2452346460964412,
+        0.2443226904324764
+      ],
+      "qfull_ants": [
+        0.24152622143896238,
+        0.24513244650749702,
+        0.24145220420537353,
+        0.2452346460964412,
+        0.2443226904324764
+      ]
+    },
+    {
+      "k": 512,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.1034887284040451,
+          "best_epoch": 122,
+          "epochs_run": 142
+        },
+        {
+          "best_val": 0.10540128499269485,
+          "best_epoch": 176,
+          "epochs_run": 196
+        },
+        {
+          "best_val": 0.12511713802814484,
+          "best_epoch": 60,
+          "epochs_run": 80
+        },
+        {
+          "best_val": 0.11856389790773392,
+          "best_epoch": 124,
+          "epochs_run": 144
+        },
+        {
+          "best_val": 0.11099934577941895,
+          "best_epoch": 144,
+          "epochs_run": 164
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.21720113077636685,
+        0.20859202059281393,
+        0.20543852091155992,
+        0.20709543965268443,
+        0.20702766505113515
+      ],
+      "qfull_ants": [
+        0.21720113077636685,
+        0.20859202059281393,
+        0.20543852091155992,
+        0.20709543965268443,
+        0.20702766505113515
+      ]
+    },
+    {
+      "k": 1024,
+      "q_vals": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.08877160400152206,
+          "best_epoch": 65,
+          "epochs_run": 85
+        },
+        {
+          "best_val": 0.0870235487818718,
+          "best_epoch": 66,
+          "epochs_run": 86
+        },
+        {
+          "best_val": 0.09352119266986847,
+          "best_epoch": 43,
+          "epochs_run": 63
+        },
+        {
+          "best_val": 0.09605132788419724,
+          "best_epoch": 42,
+          "epochs_run": 62
+        },
+        {
+          "best_val": 0.0917544811964035,
+          "best_epoch": 86,
+          "epochs_run": 106
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.1803294652333263,
+        0.18093778285151196,
+        0.18298634566880836,
+        0.18276694900269017,
+        0.18616247840823322
+      ],
+      "qfull_ants": [
+        0.1803294652333263,
+        0.18093778285151196,
+        0.18298634566880836,
+        0.18276694900269017,
+        0.18616247840823322
+      ]
+    },
+    {
+      "k": 2027,
+      "q_vals": [
+        128
+      ],
+      "w_meta": [
+        {
+          "best_val": 0.07650566846132278,
+          "best_epoch": 18,
+          "epochs_run": 38
+        }
+      ],
+      "lora_qs": [],
+      "qval_ants": [
+        0.16846021247602294
+      ],
+      "qfull_ants": [
+        0.16846021247602294
+      ]
+    }
+  ]
+}

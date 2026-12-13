@@ -1,0 +1,28 @@
+=== E2 oracle preprocess 2026-07-18T07:42:33Z ===
+fit beam indices on 350 e2_uma train users
+[e2_uma] x (500, 2, 32, 64) -> /Users/saad/Desktop/EIEAI-conference-paper/data/processed/by_fit/e2_uma/e2_uma
+froze dataset scale (e2_uma train RMS = 1.314620)
+fit PCA r=32 -> data/processed/_fitted/e2_uma/pca_r32.npz
+fit PCA r=64 -> data/processed/_fitted/e2_uma/pca_r64.npz
+fit PCA r=128 -> data/processed/_fitted/e2_uma/pca_r128.npz
+fit PCA r=256 -> data/processed/_fitted/e2_uma/pca_r256.npz
+=== E3 oracle preprocess ===
+fit beam indices on 350 e3_rma train users
+[e3_rma] x (500, 2, 32, 64) -> /Users/saad/Desktop/EIEAI-conference-paper/data/processed/by_fit/e3_rma/e3_rma
+froze dataset scale (e3_rma train RMS = 1.411791)
+fit PCA r=32 -> data/processed/_fitted/e3_rma/pca_r32.npz
+fit PCA r=64 -> data/processed/_fitted/e3_rma/pca_r64.npz
+fit PCA r=128 -> data/processed/_fitted/e3_rma/pca_r128.npz
+fit PCA r=256 -> data/processed/_fitted/e3_rma/pca_r256.npz
+=== Remanifest E2 E3 ===
+[e2_uma] manifest -> data/manifests/e2_uma_manifest.json  (train=350, val=75, test=75)
+[e3_rma] manifest -> data/manifests/e3_rma_manifest.json  (train=350, val=75, test=75)
+
+Next: commit manifests before any training run
+  git add data/manifests && git commit -m "freeze manifests"
+  git rev-parse HEAD   # cite this hash in the paper
+=== split sizes ===
+e2_uma v2 {'train': 350, 'val': 75, 'test': 75}
+  transforms ['e1_umi', 'e2_uma']
+e3_rma v2 {'train': 350, 'val': 75, 'test': 75}
+  transforms ['e1_umi', 'e3_rma']

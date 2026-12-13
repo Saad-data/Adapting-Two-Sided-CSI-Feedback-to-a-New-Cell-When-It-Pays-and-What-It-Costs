@@ -63,7 +63,11 @@ def from_beamspace(B: np.ndarray, panel: tuple[int, int] = (8, 8)) -> np.ndarray
 
 
 def fit_beam_selection(H_train: np.ndarray, nb: int, panel: tuple[int, int] = (8, 8)) -> np.ndarray:
-    """Select the Nb highest-power beams over the E1 training set.
+    """Select the Nb highest-power beams over the fit-env training set.
+
+    Each user is normalized by their own beamspace energy before pooling, so
+    strong path-loss users (E4) cannot dominate the average. Equivalent to
+    averaging ``|B_u|² / ‖B_u‖_F²`` over users and subcarriers.
 
     Args:
         H_train: complex [U_train, Nt, Nsc] antenna-domain channels.
@@ -76,7 +80,11 @@ def fit_beam_selection(H_train: np.ndarray, nb: int, panel: tuple[int, int] = (8
         representation and invalidate the zero-shot claim.
     """
     B = to_beamspace(H_train, panel)
-    power = np.mean(np.abs(B) ** 2, axis=(0, 2))  # [Nt]
+    # [U, 1, 1] so strong users cannot dominate when ‖H‖ spans orders of magnitude.
+    energy = np.sum(np.abs(B) ** 2, axis=(1, 2), keepdims=True)
+    energy = np.maximum(energy, 1e-30)
+    frac = np.abs(B) ** 2 / energy
+    power = np.mean(frac, axis=(0, 2))  # [Nt]
     idx = np.argsort(power)[::-1][:nb]
     return np.sort(idx).astype(np.int64)
 
@@ -86,12 +94,27 @@ def fit_beam_selection(H_train: np.ndarray, nb: int, panel: tuple[int, int] = (8
 # ---------------------------------------------------------------------------
 
 
+def per_user_rms(Bsel: np.ndarray, *, relative_floor: float = 1e-6) -> np.ndarray:
+    """Per-user RMS of selected beamspace coefficients with a relative guard.
+
+    Absolute ``+1e-10`` floors shrink weak Raymobtime users' ‖x‖ and inflate
+    NMSE via the centered-PCA mean term. Use ``max(rms, relative_floor · median)``
+    over positive users, and 1.0 only for exact-zero rows.
+    """
+    rms = np.sqrt(np.mean(np.abs(Bsel) ** 2, axis=(1, 2))).astype(np.float64)
+    positive = rms[rms > 0]
+    if positive.size == 0:
+        return np.ones_like(rms)
+    floor = float(relative_floor) * float(np.median(positive))
+    scale = np.maximum(rms, floor)
+    return np.where(rms > 0, scale, 1.0)
+
+
 def forward(
     H: np.ndarray,
     beam_indices: np.ndarray,
     k_dct: int,
     panel: tuple[int, int] = (8, 8),
-    eps: float = 1e-10,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Full forward transform.
 
@@ -109,7 +132,7 @@ def forward(
     Bsel = B[:, beam_indices, :]                     # [U, Nb, Nsc]
 
     nb, nsc = Bsel.shape[1], Bsel.shape[2]
-    scale = np.sqrt(np.mean(np.abs(Bsel) ** 2, axis=(1, 2))) + eps  # [U]
+    scale = per_user_rms(Bsel)
     Bn = Bsel / scale[:, None, None]
 
     # Orthonormal DCT-II along subcarriers, separately on real and imag parts.

@@ -1,32 +1,19 @@
-# Python
+.DS_Store
 __pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-dist/
-build/
+*.pyc
+.ipynb_checkpoints/
 .venv/
 venv/
-.pytest_cache/
 
-# Data and results (manifests are committed)
-data/raw/
-data/processed/
-results/
-
-# Paper (LaTeX, figures, generated tables) — kept locally, not in git
-paper/
-
-# Raymobtime / DeepMIMO scenarios (large, at project root)
-ray_tracing_data_s007_carrie2.8GHz/
-boston5g_3p5/
-
-# IDE / OS
-.idea/
-.vscode/
-.DS_Store
-*.swp
-
-# Local audit outputs
-verify_paper_fixes.out
-*.out
+# Datasets and checkpoints (too large for GitHub)
+*.mat
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.rar
+*.tar.gz

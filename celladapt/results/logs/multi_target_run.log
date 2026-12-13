@@ -1,0 +1,99 @@
+
+=== target e2_uma ===
+{"env": "e2_uma", "included_train": 350, "collect_pool": 280, "holdout_episodes": [], "holdout_users": 70, "included_test": 75, "k_max": 280, "episode_blocked": false}
+  shift outside=0.6267 A_tr=0.6267 A_ant=0.6937
+  k=8 seed=100: q_val=0 ant=0.6937 tr=0.6267
+  k=8 seed=101: q_val=0 ant=0.6937 tr=0.6267
+  k=8 seed=102: q_val=0 ant=0.6937 tr=0.6267
+  k=8 seed=103: q_val=0 ant=0.6937 tr=0.6267
+  k=8 seed=104: q_val=0 ant=0.6937 tr=0.6267
+  k=16 seed=100: q_val=0 ant=0.6937 tr=0.6267
+  k=16 seed=101: q_val=0 ant=0.6937 tr=0.6267
+  k=16 seed=102: q_val=0 ant=0.6937 tr=0.6267
+  k=16 seed=103: q_val=0 ant=0.6937 tr=0.6267
+  k=16 seed=104: q_val=0 ant=0.6937 tr=0.6267
+  k=32 seed=100: q_val=2 ant=0.6950 tr=0.6283
+  k=32 seed=101: q_val=0 ant=0.6937 tr=0.6267
+  k=32 seed=102: q_val=0 ant=0.6937 tr=0.6267
+  k=32 seed=103: q_val=0 ant=0.6937 tr=0.6267
+  k=32 seed=104: q_val=0 ant=0.6937 tr=0.6267
+  k=64 seed=100: q_val=0 ant=0.6937 tr=0.6267
+  k=64 seed=101: q_val=2 ant=0.6942 tr=0.6271
+  k=64 seed=102: q_val=2 ant=0.6946 tr=0.6278
+  k=64 seed=103: q_val=2 ant=0.6950 tr=0.6282
+  k=64 seed=104: q_val=0 ant=0.6937 tr=0.6267
+  k=128 seed=100: q_val=0 ant=0.6937 tr=0.6267
+  k=128 seed=101: q_val=0 ant=0.6937 tr=0.6267
+  k=128 seed=102: q_val=0 ant=0.6937 tr=0.6267
+  k=128 seed=103: q_val=0 ant=0.6937 tr=0.6267
+  k=128 seed=104: q_val=0 ant=0.6937 tr=0.6267
+
+=== target e3_rma ===
+{"env": "e3_rma", "included_train": 350, "collect_pool": 280, "holdout_episodes": [], "holdout_users": 70, "included_test": 75, "k_max": 280, "episode_blocked": false}
+  shift outside=0.3954 A_tr=0.3954 A_ant=0.4040
+  k=8 seed=100: q_val=8 ant=0.3903 tr=0.3815
+  k=8 seed=101: q_val=8 ant=0.3892 tr=0.3806
+  k=8 seed=102: q_val=8 ant=0.3888 tr=0.3801
+  k=8 seed=103: q_val=0 ant=0.4040 tr=0.3954
+  k=8 seed=104: q_val=8 ant=0.3903 tr=0.3815
+  k=16 seed=100: q_val=16 ant=0.3780 tr=0.3692
+  k=16 seed=101: q_val=16 ant=0.3724 tr=0.3635
+  k=16 seed=102: q_val=16 ant=0.3887 tr=0.3798
+  k=16 seed=103: q_val=16 ant=0.3792 tr=0.3704
+  k=16 seed=104: q_val=16 ant=0.3736 tr=0.3648
+  k=32 seed=100: q_val=32 ant=0.3450 tr=0.3356
+  k=32 seed=101: q_val=32 ant=0.3606 tr=0.3515
+  k=32 seed=102: q_val=32 ant=0.3485 tr=0.3393
+  k=32 seed=103: q_val=32 ant=0.3438 tr=0.3348
+  k=32 seed=104: q_val=32 ant=0.3463 tr=0.3370
+  k=64 seed=100: q_val=64 ant=0.2961 tr=0.2862
+  k=64 seed=101: q_val=64 ant=0.2989 tr=0.2891
+  k=64 seed=102: q_val=64 ant=0.2950 tr=0.2851
+  k=64 seed=103: q_val=64 ant=0.2943 tr=0.2846
+  k=64 seed=104: q_val=64 ant=0.2930 tr=0.2833
+  k=128 seed=100: q_val=128 ant=0.2442 tr=0.2339
+  k=128 seed=101: q_val=128 ant=0.2421 tr=0.2316
+  k=128 seed=102: q_val=128 ant=0.2411 tr=0.2310
+  k=128 seed=103: q_val=128 ant=0.2427 tr=0.2323
+  k=128 seed=104: q_val=128 ant=0.2482 tr=0.2380
+
+=== target e4_raymobtime ===
+{"env": "e4_raymobtime", "included_train": 2115, "collect_pool": 2027, "holdout_episodes": [34, 41], "holdout_users": 88, "included_test": 1007, "k_max": 2027, "episode_blocked": true}
+  shift outside=0.5369 A_tr=0.5369 A_ant=0.5587
+  k=8 seed=100: q_val=8 ant=0.5196 tr=0.4934
+  k=8 seed=101: q_val=8 ant=0.5398 tr=0.5177
+  k=8 seed=102: q_val=4 ant=0.5391 tr=0.5147
+  k=8 seed=103: q_val=8 ant=0.5284 tr=0.5017
+  k=8 seed=104: q_val=8 ant=0.5446 tr=0.5205
+  k=16 seed=100: q_val=16 ant=0.5034 tr=0.4781
+  k=16 seed=101: q_val=16 ant=0.5135 tr=0.4899
+  k=16 seed=102: q_val=16 ant=0.4917 tr=0.4603
+  k=16 seed=103: q_val=16 ant=0.5134 tr=0.4882
+  k=16 seed=104: q_val=16 ant=0.4839 tr=0.4534
+  k=32 seed=100: q_val=32 ant=0.4788 tr=0.4507
+  k=32 seed=101: q_val=32 ant=0.4697 tr=0.4439
+  k=32 seed=102: q_val=32 ant=0.4558 tr=0.4259
+  k=32 seed=103: q_val=32 ant=0.4360 tr=0.4061
+  k=32 seed=104: q_val=32 ant=0.4628 tr=0.4350
+  k=64 seed=100: q_val=64 ant=0.3999 tr=0.3685
+  k=64 seed=101: q_val=64 ant=0.4076 tr=0.3815
+  k=64 seed=102: q_val=64 ant=0.3777 tr=0.3418
+  k=64 seed=103: q_val=64 ant=0.3944 tr=0.3620
+  k=64 seed=104: q_val=64 ant=0.4028 tr=0.3685
+  k=128 seed=100: q_val=128 ant=0.3449 tr=0.3115
+  k=128 seed=101: q_val=128 ant=0.3119 tr=0.2793
+  k=128 seed=102: q_val=128 ant=0.3168 tr=0.2759
+  k=128 seed=103: q_val=128 ant=0.3117 tr=0.2747
+  k=128 seed=104: q_val=128 ant=0.2890 tr=0.2501
+  k=256 seed=100: q_val=128 ant=0.2407 tr=0.2004
+  k=256 seed=101: q_val=128 ant=0.2444 tr=0.2052
+  k=256 seed=102: q_val=128 ant=0.2408 tr=0.1975
+  k=256 seed=103: q_val=128 ant=0.2444 tr=0.2055
+  k=256 seed=104: q_val=128 ant=0.2436 tr=0.2020
+
+=== Fig.5 points (q* vs shift) ===
+  e2_uma: shift=0.6267 q*=0 (k=128)
+  e3_rma: shift=0.3954 q*=128 (k=128)
+  e4_raymobtime: shift=0.5369 q*=128 (k=128)
+
+wrote new_implementation/results/logs/multi_target_latest.json

@@ -23,63 +23,82 @@ ENV_LABELS = {
 }
 
 FIG_DPI = 300
-FIG_W = 7.0
-FIG_H = 3.75
-LEGEND_FONTSIZE = 8.5
-ANNOT_FONTSIZE = 9.0
+# IEEE conference column width ≈ 3.5 in; use for single-column figures.
+FIG_W = 3.5
+FIG_H = 2.6
+FIG_W_WIDE = 7.16  # full two-column span if needed
+LEGEND_FONTSIZE = 7.0
+ANNOT_FONTSIZE = 7.0
 
 FEWSHOT_STYLES = {
-    "frozen": {"color": "#2166ac", "marker": "o", "label": "Frozen preprocessing"},
-    "refit": {"color": "#b2182b", "marker": "s", "label": "Refit preprocessing"},
+    "frozen": {"color": "#2166ac", "marker": "o", "label": "Frozen"},
+    "refit": {"color": "#b2182b", "marker": "s", "label": "Refit"},
+    "beams_only": {"color": "#4d9221", "marker": "^", "label": "Beams-only"},
+    "scale_only": {"color": "#c51b7d", "marker": "D", "label": "Scale-only"},
 }
 
 FEWSHOT_REF_DEFAULTS = {
-    "A": 1.1068,
-    "D": 0.8673,
-    "E": 0.1355,
+    "A": 1.1448,
+    "D": 0.9231,
+    "E": 0.1370,
     "nmse1": 1.0,
 }
 
 CELL_LABELS_PAPER = {
     "A": "zero-shot",
     "B": "E4 beams, E1 scale",
+    "F": "scale-only",
     "C": "target preproc. + src. weights",
     "D": "weight-only",
-    "E": "full oracle",
+    "E": "target-matched reference",
 }
 
 
 def _configure_matplotlib() -> None:
+    """IEEE-like typography: Times/serif, ~8 pt (matches IEEEtran body when column-width)."""
     import matplotlib.pyplot as plt
 
     plt.rcParams.update(
         {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-            "font.size": 10,
-            "axes.labelsize": 10.5,
-            "axes.titlesize": 11,
+            "font.family": "serif",
+            "font.serif": [
+                "Times New Roman",
+                "Times",
+                "Nimbus Roman",
+                "TeX Gyre Termes",
+                "DejaVu Serif",
+            ],
+            "font.size": 8,
+            "axes.labelsize": 8,
+            "axes.titlesize": 8,
             "axes.titleweight": "normal",
+            "axes.titlepad": 4,
             "legend.fontsize": LEGEND_FONTSIZE,
-            "xtick.labelsize": 9,
-            "ytick.labelsize": 9,
-            "axes.linewidth": 0.8,
+            "legend.handlelength": 1.4,
+            "legend.handletextpad": 0.4,
+            "legend.columnspacing": 0.8,
+            "legend.labelspacing": 0.25,
+            "xtick.labelsize": 7,
+            "ytick.labelsize": 7,
+            "axes.linewidth": 0.6,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "axes.edgecolor": "#333333",
-            "axes.labelcolor": "#222222",
-            "xtick.color": "#333333",
-            "ytick.color": "#333333",
+            "axes.edgecolor": "#222222",
+            "axes.labelcolor": "#000000",
+            "xtick.color": "#222222",
+            "ytick.color": "#222222",
             "xtick.direction": "out",
             "ytick.direction": "out",
-            "xtick.major.pad": 4,
-            "ytick.major.pad": 4,
+            "xtick.major.pad": 2,
+            "ytick.major.pad": 2,
+            "xtick.major.size": 2.5,
+            "ytick.major.size": 2.5,
             "grid.color": "#CCCCCC",
-            "grid.linewidth": 0.6,
-            "grid.alpha": 0.35,
-            "lines.linewidth": 1.8,
-            "lines.markersize": 6,
-            "errorbar.capsize": 3,
+            "grid.linewidth": 0.5,
+            "grid.alpha": 0.4,
+            "lines.linewidth": 1.4,
+            "lines.markersize": 4.5,
+            "errorbar.capsize": 2,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "savefig.facecolor": "white",
@@ -87,7 +106,8 @@ def _configure_matplotlib() -> None:
             "savefig.dpi": FIG_DPI,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
-            "mathtext.fontset": "dejavusans",
+            "mathtext.fontset": "stix",
+            "text.usetex": False,
         }
     )
 
@@ -126,8 +146,10 @@ def _finalize_figure(
     right: float | None = None,
     left: float | None = None,
     top: float | None = None,
+    tight: bool = True,
 ) -> None:
-    fig.tight_layout()
+    if tight:
+        fig.tight_layout()
     kwargs: dict[str, float] = {}
     if bottom is not None:
         kwargs["bottom"] = bottom
@@ -180,9 +202,10 @@ def _loss_style(loss: str) -> dict[str, str]:
 
 
 def _factorial_color(cell: str) -> str:
-    shades = _shade_palette(5, lo=0.38, hi=0.94)
-    idx = CELL_ORDER.index(cell) if cell in CELL_ORDER else 0
-    return shades[idx]
+    shades = _shade_palette(len(CELL_ORDER), lo=0.32, hi=0.94)
+    cell_key = "D_transplant" if cell == "D" else cell
+    idx = CELL_ORDER.index(cell_key) if cell_key in CELL_ORDER else 0
+    return shades[min(idx, len(shades) - 1)]
 
 
 
@@ -591,25 +614,65 @@ def _fewshot_reference_lines(factorial_report: dict[str, Any] | None = None) -> 
     return refs
 
 
+def _fewshot_paired_deltas(
+    paired_report: dict[str, Any] | None = None,
+    aligned_report: dict[str, Any] | None = None,
+) -> dict[int, dict[str, float]]:
+    """Return {k: {delta, lo, hi}} for refit − frozen."""
+    out: dict[int, dict[str, float]] = {}
+    if aligned_report and aligned_report.get("rows"):
+        for row in aligned_report["rows"]:
+            ci = row.get("paired_ci") or {}
+            out[int(row["k"])] = {
+                "delta": float(row["paired_delta"]),
+                "lo": float(ci.get("lo", row["paired_delta"])),
+                "hi": float(ci.get("hi", row["paired_delta"])),
+            }
+        return out
+    if paired_report and paired_report.get("results"):
+        for row in paired_report["results"]:
+            ci = row.get("bootstrap_95ci") or {}
+            out[int(row["k"])] = {
+                "delta": float(row["point_estimate_mean_a_minus_b"]),
+                "lo": float(ci.get("lo", 0.0)),
+                "hi": float(ci.get("hi", 0.0)),
+            }
+    return out
+
+
+def _condition_mean_err(
+    summary: dict[tuple[str, int], list[float]],
+    condition: str,
+    k: int,
+) -> tuple[float, float] | None:
+    vals = summary.get((condition, k), [])
+    if not vals:
+        return None
+    mean = float(np.mean(vals))
+    err = 1.96 * float(np.std(vals)) / np.sqrt(len(vals))
+    return mean, err
+
+
 def _draw_fewshot_adaptation_curves(
     ax,
     *,
     summary: dict[tuple[str, int], list[float]],
     budgets: list[int],
     refs: dict[str, float],
+    hybrid_summary: dict[tuple[str, int], list[float]] | None = None,
 ) -> None:
+    """Legacy single-axis line plot (kept for callers/tests)."""
     y_lows: list[float] = []
     y_highs: list[float] = []
     for condition in ("frozen", "refit"):
         style = FEWSHOT_STYLES[condition]
         xs, ys, yerr = [], [], []
         for k in budgets:
-            vals = summary.get((condition, k), [])
-            if not vals:
+            me = _condition_mean_err(summary, condition, k)
+            if me is None:
                 continue
+            mean, err = me
             xs.append(k)
-            mean = float(np.mean(vals))
-            err = 1.96 * float(np.std(vals)) / np.sqrt(len(vals))
             ys.append(mean)
             yerr.append(err)
             y_lows.append(mean - err)
@@ -629,20 +692,51 @@ def _draw_fewshot_adaptation_curves(
             zorder=3,
         )
 
-    ref_lines = (("A", ":"), ("D", ":"), ("E", ":"), ("nmse1", "--"))
+    if hybrid_summary:
+        for condition in ("beams_only", "scale_only"):
+            style = FEWSHOT_STYLES[condition]
+            xs, ys, yerr = [], [], []
+            for k in (8, 32):
+                me = _condition_mean_err(hybrid_summary, condition, k)
+                if me is None:
+                    continue
+                mean, err = me
+                xs.append(k)
+                ys.append(mean)
+                yerr.append(err)
+                y_lows.append(mean - err)
+                y_highs.append(mean + err)
+            if not xs:
+                continue
+            ax.errorbar(
+                xs,
+                ys,
+                yerr=yerr,
+                color=style["color"],
+                marker=style["marker"],
+                label=style["label"],
+                capsize=3,
+                linewidth=0,
+                elinewidth=1.2,
+                markersize=7,
+                markeredgecolor="white",
+                markeredgewidth=0.6,
+                linestyle="none",
+                zorder=4,
+            )
+
     ref_vals: list[float] = []
-    for key, ls in ref_lines:
+    for key, ls, color in (("A", ":", "#666666"), ("E", ":", "#666666"), ("nmse1", "--", "#888888")):
         value = refs.get(key)
         if value is None:
             continue
         ref_vals.append(float(value))
-        color = "#888888" if key == "nmse1" else "#666666"
         ax.axhline(value, linestyle=ls, linewidth=0.9, color=color, zorder=1)
 
     _set_log2_xticks(ax, budgets, xmax_factor=1.30)
     ax.set_xlabel("Number of E4 adaptation users, $k$")
     ax.set_ylabel("E4 test transform-domain NMSE")
-    ax.set_title("Few-shot E4 adaptation ($r=128$)")
+    ax.set_title("Few-shot E4 adaptation ($r$=128; budgets to $k$=1372)")
     _legend_left(ax)
     _style_axes(ax, grid_axis="both")
 
@@ -652,24 +746,231 @@ def _draw_fewshot_adaptation_curves(
     ax.set_ylim(max(0.0, ymin - pad), ymax + pad)
 
 
+def _draw_fewshot_grouped_panel(
+    ax,
+    *,
+    summary: dict[tuple[str, int], list[float]],
+    budgets: list[int],
+    refs: dict[str, float],
+    hybrid_summary: dict[tuple[str, int], list[float]] | None = None,
+) -> list:
+    """Grouped bars; returns legend handles (no in-axes legend — avoids overlap)."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    x = np.arange(len(budgets), dtype=float)
+    width = 0.36
+    frozen_y, frozen_e, refit_y, refit_e = [], [], [], []
+    for k in budgets:
+        fm = _condition_mean_err(summary, "frozen", k)
+        rm = _condition_mean_err(summary, "refit", k)
+        frozen_y.append(fm[0] if fm else np.nan)
+        frozen_e.append(fm[1] if fm else 0.0)
+        refit_y.append(rm[0] if rm else np.nan)
+        refit_e.append(rm[1] if rm else 0.0)
+
+    ax.bar(
+        x - width / 2,
+        frozen_y,
+        width,
+        yerr=frozen_e,
+        color=FEWSHOT_STYLES["frozen"]["color"],
+        edgecolor="white",
+        linewidth=0.5,
+        capsize=2.0,
+        error_kw={"elinewidth": 0.8, "ecolor": "#333333"},
+        zorder=3,
+    )
+    ax.bar(
+        x + width / 2,
+        refit_y,
+        width,
+        yerr=refit_e,
+        color=FEWSHOT_STYLES["refit"]["color"],
+        edgecolor="white",
+        linewidth=0.5,
+        capsize=2.0,
+        error_kw={"elinewidth": 0.8, "ecolor": "#333333"},
+        zorder=3,
+    )
+
+    handles: list = [
+        Patch(facecolor=FEWSHOT_STYLES["frozen"]["color"], edgecolor="white", label="Frozen"),
+        Patch(facecolor=FEWSHOT_STYLES["refit"]["color"], edgecolor="white", label="Refit"),
+    ]
+
+    if hybrid_summary:
+        for condition, x_off in (("beams_only", -0.18), ("scale_only", 0.18)):
+            style = FEWSHOT_STYLES[condition]
+            xs, ys = [], []
+            for k in (8, 32):
+                if k not in budgets:
+                    continue
+                me = _condition_mean_err(hybrid_summary, condition, k)
+                if me is None:
+                    continue
+                xs.append(budgets.index(k) + x_off)
+                ys.append(me[0])
+            if not xs:
+                continue
+            ax.scatter(
+                xs,
+                ys,
+                s=28,
+                marker=style["marker"],
+                color=style["color"],
+                edgecolors="white",
+                linewidths=0.5,
+                zorder=5,
+            )
+            handles.append(
+                Line2D(
+                    [0],
+                    [0],
+                    linestyle="none",
+                    marker=style["marker"],
+                    color=style["color"],
+                    markersize=5,
+                    label=style["label"],
+                )
+            )
+
+    for key, label in (("A", "Cell A"), ("E", "Cell E")):
+        value = refs.get(key)
+        if value is None:
+            continue
+        ax.axhline(value, linestyle=":", linewidth=0.9, color="#666666", zorder=1)
+        handles.append(
+            Line2D([0], [0], linestyle=":", color="#666666", linewidth=0.9, label=label)
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([str(k) for k in budgets])
+    ax.set_ylabel("Transform NMSE")
+    ax.set_title("(a) Absolute NMSE", loc="center")
+    ymax = max(y for y in (frozen_y + refit_y) if y == y)
+    ax.set_ylim(0.0, ymax * 1.08)
+    ax.yaxis.set_label_coords(-0.14, 0.5)
+    _style_axes(ax, grid_axis="y")
+    return handles
+
+
+def _draw_fewshot_delta_panel(
+    ax,
+    *,
+    budgets: list[int],
+    paired: dict[int, dict[str, float]],
+) -> None:
+    """Paired episode-blocked Δ (refit − frozen) with 95% CI."""
+    xs, deltas, yerr_lo, yerr_hi = [], [], [], []
+    for i, k in enumerate(budgets):
+        row = paired.get(k)
+        if not row:
+            continue
+        d = row["delta"]
+        xs.append(i)
+        deltas.append(d)
+        yerr_lo.append(d - row["lo"])
+        yerr_hi.append(row["hi"] - d)
+
+    if not xs:
+        ax.text(0.5, 0.5, "no paired CI", transform=ax.transAxes, ha="center")
+        return
+
+    ax.axhline(0.0, color="#444444", linewidth=0.8, zorder=1)
+    ax.bar(
+        xs,
+        deltas,
+        width=0.62,
+        color="#f4a582",
+        edgecolor="#b2182b",
+        linewidth=0.6,
+        zorder=3,
+    )
+    ax.errorbar(
+        xs,
+        deltas,
+        yerr=[yerr_lo, yerr_hi],
+        fmt="none",
+        ecolor="#333333",
+        elinewidth=0.9,
+        capsize=2.5,
+        zorder=4,
+    )
+    ax.set_xticks(range(len(budgets)))
+    ax.set_xticklabels([str(k) for k in budgets])
+    ax.set_xlabel("Adaptation users $k$")
+    ax.set_ylabel(r"$\Delta$ (refit$-$frozen)")
+    ax.set_title(r"(b) Paired gain (95% episode CI)", loc="center")
+    ax.tick_params(axis="y", pad=1)
+    ax.yaxis.set_label_coords(-0.14, 0.5)
+    _style_axes(ax, grid_axis="y")
+
+
 def plot_fewshot_adaptation_e4(
     report: dict[str, Any],
     out_path: Path,
     *,
     factorial_report: dict[str, Any] | None = None,
+    hybrid_report: dict[str, Any] | None = None,
+    paired_report: dict[str, Any] | None = None,
+    aligned_report: dict[str, Any] | None = None,
     dpi: int = FIG_DPI,
 ) -> Path:
+    """Column-width two-panel few-shot figure (IEEE single-column)."""
     import matplotlib.pyplot as plt
 
     _configure_matplotlib()
     budgets, summary = _fewshot_rows_summary(report)
     if not any(k[0] == "frozen" for k in summary) or not any(k[0] == "refit" for k in summary):
         raise ValueError("fewshot adaptation report missing frozen/refit data")
+    hybrid_summary = None
+    if hybrid_report is not None:
+        _, hybrid_summary = _fewshot_rows_summary(hybrid_report)
     refs = _fewshot_reference_lines(factorial_report)
-    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
-    _draw_fewshot_adaptation_curves(ax, summary=summary, budgets=budgets, refs=refs)
-    _finalize_figure(fig, left=0.15, top=0.92)
-    return _save_fig(fig, out_path, dpi=dpi, pad_inches=0.10)
+    paired = _fewshot_paired_deltas(paired_report, aligned_report)
+
+    fig, (ax0, ax1) = plt.subplots(
+        2,
+        1,
+        figsize=(FIG_W, 4.6),
+        gridspec_kw={"height_ratios": [1.25, 1.0], "hspace": 0.32},
+    )
+    handles = _draw_fewshot_grouped_panel(
+        ax0,
+        summary=summary,
+        budgets=budgets,
+        refs=refs,
+        hybrid_summary=hybrid_summary,
+    )
+    _draw_fewshot_delta_panel(ax1, budgets=budgets, paired=paired)
+    # Deduplicate legend labels (Cell A/E lines added once each).
+    seen: set[str] = set()
+    uniq = []
+    for h in handles:
+        lab = h.get_label()
+        if lab in seen or lab.startswith("_"):
+            continue
+        seen.add(lab)
+        uniq.append(h)
+    fig.legend(
+        uniq,
+        [h.get_label() for h in uniq],
+        loc="lower center",
+        ncol=3,
+        frameon=False,
+        fontsize=LEGEND_FONTSIZE,
+        bbox_to_anchor=(0.55, -0.02),
+        columnspacing=1.2,
+        handletextpad=0.35,
+    )
+    fig.suptitle(
+        r"Few-shot E4 adaptation ($r$=128)",
+        fontsize=8,
+        y=0.995,
+    )
+    _finalize_figure(fig, left=0.18, right=0.90, top=0.93, bottom=0.16, tight=False)
+    return _save_fig(fig, out_path, dpi=dpi, pad_inches=0.03)
 
 
 def to_latex_fewshot_adaptation_table(
@@ -1214,7 +1515,7 @@ def plot_factorial_per_user_cdf(
     report: dict[str, Any],
     out_path: Path,
     *,
-    cells: tuple[str, ...] = ("A", "C", "D", "E"),
+    cells: tuple[str, ...] = ("A", "F", "C", "D", "E"),
     dpi: int = FIG_DPI,
 ) -> Path | None:
     import matplotlib.pyplot as plt
@@ -1223,8 +1524,17 @@ def plot_factorial_per_user_cdf(
     results = report.get("results", {})
     if not any("per_user_nmse" in results.get(c, {}) for c in cells):
         return None
-    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
-    linestyles = {"A": "-", "C": "--", "D": "-.", "E": ":"}
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H + 0.35))
+    linestyles = {"A": "-", "F": (0, (3, 1, 1, 1)), "C": "--", "D": "-.", "E": ":"}
+    short = {
+        "A": "zero-shot",
+        "F": "scale-only",
+        "C": "target prep.",
+        "D": "weight-only",
+        "E": "matched ref.",
+    }
+    n_plotted = 0
+    xmax_candidates: list[float] = []
     for cell in cells:
         row = results.get(cell, {})
         pu = row.get("per_user_nmse")
@@ -1237,18 +1547,34 @@ def plot_factorial_per_user_cdf(
             cdf,
             color=_factorial_color(cell),
             linestyle=linestyles.get(cell, "-"),
-            linewidth=2.2,
-            label=f"Cell {cell}",
+            linewidth=1.5,
+            label=f"{cell}: {short.get(cell, CELL_LABELS_PAPER.get(cell, cell))}",
             zorder=3,
         )
+        n_plotted = len(vals)
+        xmax_candidates.append(float(np.quantile(vals, 0.99)))
     ax.set_xlabel("Per-user transform NMSE")
     ax.set_ylabel("CDF")
     r = report.get("protocol", {}).get("r", 128)
-    ax.set_title(f"Per-user NMSE distribution ($r$={r})")
-    _legend_upper_right(ax)
+    n_users = report.get("protocol", {}).get("num_test_users", n_plotted or "?")
+    ax.set_title(f"Per-user NMSE CDF ($r$={r}; {n_users} users / 8 ep.)", loc="center")
+    if xmax_candidates:
+        ax.set_xlim(0.0, max(xmax_candidates) * 1.05)
+    # Inside-axes legend in empty upper-right region (avoids column overlap).
+    ax.legend(
+        frameon=True,
+        fancybox=False,
+        edgecolor="#cccccc",
+        framealpha=0.92,
+        loc="lower right",
+        fontsize=LEGEND_FONTSIZE,
+        borderpad=0.35,
+        labelspacing=0.25,
+        handlelength=1.6,
+    )
     _style_axes(ax, grid_axis="both")
-    _finalize_figure(fig)
-    return _save_fig(fig, out_path, dpi=dpi)
+    _finalize_figure(fig, bottom=0.14, left=0.16, right=0.90, top=0.90, tight=False)
+    return _save_fig(fig, out_path, dpi=dpi, pad_inches=0.03)
 
 
 def to_latex_factorial_gap_table(multi: dict[str, Any]) -> str:

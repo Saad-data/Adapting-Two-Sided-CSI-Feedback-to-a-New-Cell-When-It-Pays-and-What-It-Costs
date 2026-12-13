@@ -1,0 +1,225 @@
+{
+  "eval_type": "phase2_mechanism",
+  "created_at": "2026-10-03T23:10:00.601431+00:00",
+  "sgd_lr": 0.1,
+  "e1_span_keep": 1269,
+  "results": {
+    "2.1a": {
+      "condition": "2.1a",
+      "per_seed": [
+        {
+          "seed": 42,
+          "checkpoint": "results/checkpoints/nmse_aligned_r128_seed42.pt",
+          "e1_test_eps_tr": 0.5012602210044861,
+          "e4_A_eps_tr": 1.144901141570736,
+          "e4_A_eps_ant": 0.991537099240324,
+          "e4_F_eps_tr": 1.01898485273587,
+          "e4_F_eps_ant": 0.9911255631577476,
+          "off_We_T": 0.021717704978061872,
+          "off_Wd": 0.01255093890694893,
+          "best_val": 0.4652420341968536
+        },
+        {
+          "seed": 43,
+          "checkpoint": "results/checkpoints/nmse_aligned_r128_seed43.pt",
+          "e1_test_eps_tr": 0.5013696551322937,
+          "e4_A_eps_tr": 1.1449750049091945,
+          "e4_A_eps_ant": 0.9915305749409966,
+          "e4_F_eps_tr": 1.018975285726173,
+          "e4_F_eps_ant": 0.9911185636864395,
+          "off_We_T": 0.021516298398659754,
+          "off_Wd": 0.012245887312522694,
+          "best_val": 0.4654862880706787
+        },
+        {
+          "seed": 44,
+          "checkpoint": "results/checkpoints/nmse_aligned_r128_seed44.pt",
+          "e1_test_eps_tr": 0.5013186931610107,
+          "e4_A_eps_tr": 1.144759499766745,
+          "e4_A_eps_ant": 0.9915312529010271,
+          "e4_F_eps_tr": 1.018995264608912,
+          "e4_F_eps_ant": 0.99112151932001,
+          "off_We_T": 0.0213661297553947,
+          "off_Wd": 0.012459141126776986,
+          "best_val": 0.4653628349304199
+        },
+        {
+          "seed": 45,
+          "checkpoint": "results/checkpoints/nmse_aligned_r128_seed45.pt",
+          "e1_test_eps_tr": 0.5014797449111938,
+          "e4_A_eps_tr": 1.1449749831841372,
+          "e4_A_eps_ant": 0.9915044583001057,
+          "e4_F_eps_tr": 1.0189970122690883,
+          "e4_F_eps_ant": 0.9910932671597613,
+          "off_We_T": 0.021337637503983323,
+          "off_Wd": 0.012381084110859914,
+          "best_val": 0.46541130542755127
+        },
+        {
+          "seed": 46,
+          "checkpoint": "results/checkpoints/nmse_aligned_r128_seed46.pt",
+          "e1_test_eps_tr": 0.501499354839325,
+          "e4_A_eps_tr": 1.1444638404890755,
+          "e4_A_eps_ant": 0.9915318532832974,
+          "e4_F_eps_tr": 1.018882201839459,
+          "e4_F_eps_ant": 0.9911211601210587,
+          "off_We_T": 0.021435682778711718,
+          "off_Wd": 0.012436841313958972,
+          "best_val": 0.4657010018825531
+        }
+      ],
+      "e1_test_eps_tr": {
+        "mean": 0.5013855338096619,
+        "std": 9.192830064079616e-05,
+        "n": 5
+      },
+      "e4_A_eps_tr": {
+        "mean": 1.1448148939839775,
+        "std": 0.00019235892606738717,
+        "n": 5
+      },
+      "e4_F_eps_tr": {
+        "mean": 1.0189669234359005,
+        "std": 4.307597142228688e-05,
+        "n": 5
+      },
+      "off_We_T": {
+        "mean": 0.02147469068296227,
+        "std": 0.00013629219719771623,
+        "n": 5
+      },
+      "off_Wd": {
+        "mean": 0.0124147785542135,
+        "std": 0.00010065188711777252,
+        "n": 5
+      }
+    },
+    "2.1b": {
+      "condition": "2.1b",
+      "per_seed": [
+        {
+          "seed": 42,
+          "checkpoint": "results/checkpoints/nmse_sgd_phase2b_r128_seed42.pt",
+          "e1_test_eps_tr": 0.5015352368354797,
+          "e4_A_eps_tr": 1.14647948574797,
+          "e4_A_eps_ant": 0.9914979163516366,
+          "e4_F_eps_tr": 1.0193823152613417,
+          "e4_F_eps_ant": 0.9910832886399024,
+          "off_We_T": 9.340407458676914e-05,
+          "off_Wd": 0.00011415230115778053,
+          "best_val": 0.46561682820320127
+        }
+      ],
+      "e1_test_eps_tr": {
+        "mean": 0.5015352368354797,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_A_eps_tr": {
+        "mean": 1.14647948574797,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_F_eps_tr": {
+        "mean": 1.0193823152613417,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_We_T": {
+        "mean": 9.340407458676914e-05,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_Wd": {
+        "mean": 0.00011415230115778053,
+        "std": 0.0,
+        "n": 1
+      }
+    },
+    "2.1c": {
+      "condition": "2.1c",
+      "per_seed": [
+        {
+          "seed": 42,
+          "checkpoint": "results/checkpoints/nmse_linear_phase2c_r128_seed42.pt",
+          "e1_test_eps_tr": 0.5012569427490234,
+          "e4_A_eps_tr": 1.1449032585568888,
+          "e4_A_eps_ant": 0.9915385991541712,
+          "e4_F_eps_tr": 1.0189880411201548,
+          "e4_F_eps_ant": 0.991127062612102,
+          "off_We_T": 0.022145653929599073,
+          "off_Wd": 0.01253753508516081,
+          "best_val": 0.465237694978714
+        }
+      ],
+      "e1_test_eps_tr": {
+        "mean": 0.5012569427490234,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_A_eps_tr": {
+        "mean": 1.1449032585568888,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_F_eps_tr": {
+        "mean": 1.0189880411201548,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_We_T": {
+        "mean": 0.022145653929599073,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_Wd": {
+        "mean": 0.01253753508516081,
+        "std": 0.0,
+        "n": 1
+      }
+    },
+    "2.1d": {
+      "condition": "2.1d",
+      "per_seed": [
+        {
+          "seed": 42,
+          "checkpoint": "results/checkpoints/nmse_linear_sgd_phase2d_r128_seed42.pt",
+          "e1_test_eps_tr": 0.5015351176261902,
+          "e4_A_eps_tr": 1.1464794749782836,
+          "e4_A_eps_ant": 0.9914979130104615,
+          "e4_F_eps_tr": 1.0193823145186047,
+          "e4_F_eps_ant": 0.9910832851741306,
+          "off_We_T": 9.340424111294762e-05,
+          "off_Wd": 0.00011415160065497599,
+          "best_val": 0.4656167387962341
+        }
+      ],
+      "e1_test_eps_tr": {
+        "mean": 0.5015351176261902,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_A_eps_tr": {
+        "mean": 1.1464794749782836,
+        "std": 0.0,
+        "n": 1
+      },
+      "e4_F_eps_tr": {
+        "mean": 1.0193823145186047,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_We_T": {
+        "mean": 9.340424111294762e-05,
+        "std": 0.0,
+        "n": 1
+      },
+      "off_Wd": {
+        "mean": 0.00011415160065497599,
+        "std": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "mechanism_paragraph": "Zero-shot NMSE stays above one with g_\u03c6 removed (Adam 1.145; full model 1.145), so the residual path is not required for the failure; the linear encoder/decoder alone amplify E4 energy. Replacing s_fit with the E4 value (Cell F) reduces zero-shot NMSE by 0.126 under the Adam baseline, a scale mismatch that is secondary to\u2014but distinct from\u2014the linear-weight failure mode."
+}

@@ -1,40 +1,11 @@
-# csixenv
+# Cell adaptation for two-sided CSI feedback
 
-Cross-environment CSI compression benchmark: beamspace–DCT autoencoders trained on
-E1 (3GPP UMi), evaluated under manifest-locked splits and namespaced preprocessing
-(`by_fit/<fit_id>/<env_id>/`).
+ICCII 2026: *Adapting Two-Sided CSI Feedback to a New Cell: When It Pays and What It Costs*.
 
-## Main results (E4 factorial, r=128)
+The source codec is trained on E1 (Sionna UMi, rank 128). On a new cell we collect *k* users, replace the *q* = min(*k*, *r*) weakest source directions, and broadcast that update once. E4 (Raymobtime s007) is the main site. E2 (UMa) and E3 (RMa) are only there for the adapt / don't-adapt check.
 
-| Cell | Beam | Scale | Weights | Transform NMSE |
-|------|------|-------|---------|----------------|
-| A zero-shot | E1 | E1 | E1 | 1.1068 |
-| B | E4 | E1 | E1 | 1.1490 |
-| C | E4 | E4 | E1 | 1.0314 |
-| D weight-only | E1 | E1 | E4 | 0.8673 |
-| E full oracle | E4 | E4 | E4 | 0.1355 |
-
-Primary metric: transform-domain NMSE. Antenna-domain NMSE is diagnostic only.
-
-### Measurement note (NMSE aggregation)
-
-Eval reports the **exact mean of per-user NMSE ratios**. Earlier reports used a
-mean-of-batch-means with `batch_size=64`, which is not identical when the last
-batch is short. Training still minimizes the batch-mean `nmse_loss` (default
-`reduction='mean'`); only evaluation aggregation changed. Checkpoint discovery
-now keeps one E1 checkpoint per seed (aligned preferred over duplicate sweep
-copies). Verify with `python scripts/verify_nmse_aggregation.py`.
-
-## Environments
-
-| ID | Role | Source |
-|----|------|--------|
-| E1 `e1_umi` | Train + in-distribution test | Sionna 3GPP UMi |
-| E2 `e2_uma` | Zero-shot test | Sionna 3GPP UMa |
-| E3 `e3_rma` | Zero-shot test | Sionna 3GPP RMa |
-| E4 `e4_raymobtime` | Out-of-simulator test | Raymobtime s007 V2I |
-
-Shared geometry: Nt=64, Nsc=256, Nb=32, K=64 DCT → tensor shape `[2, 32, 64]`.
+Tables and which script writes them: [docs/PAPER.md](docs/PAPER.md).
+Log names and the rounding against the PDF: [celladapt/docs/STATUS.md](celladapt/docs/STATUS.md).
 
 ## Setup
 
@@ -43,69 +14,42 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,raymobtime]"
 ```
 
-Requires Python ≥3.10.
+Python 3.10 or newer. Sionna is only needed if you regenerate E1–E3.
 
-## Reproduce results
+## Commands
 
-Full pipeline (factorial, metrics, figures):
-
-```bash
-./scripts/build_results.sh
-pytest -q
-```
-
-Stepwise:
+From the repo root:
 
 ```bash
-python scripts/run_e4_factorial_transfer_eval.py --ranks 32 64 128 256
-python scripts/augment_full_grid_report.py results/logs/full_grid_eval_*.json
-python scripts/compute_relative_metrics.py
-python scripts/make_figures.py \
-  --factorial results/logs/e4_v2_factorial_transfer_r128_latest.json \
-  --full-grid results/logs/full_grid_eval_*_augmented.json \
-  --few-shot results/logs/fewshot_adaptation_e4_latest.json
+export PYTHONPATH=src:celladapt
+export MPLCONFIGDIR=.mplconfig
+
+python -m review.gate
+python -m review.run_review --exp main --bc 8
+python -m review.run_review --exp noise --bc 8
+python -m review.run_review --exp quant --bc 8
+python -m review.run_cv_decide
+python -m review.run_kuser_diag
+python -m review.run_tlpca
+python -m review.run_rate
+python -m review.plot_cost_accuracy
+python celladapt/review/plot_figures.py \
+  celladapt/results/figures \
+  celladapt/results/tables/cost_accuracy.md
 ```
 
-### Few-shot E4 adaptation
+Rebuild the raw channels and the E1 codec with `scripts/freeze_data.sh` and `scripts/train.py`. The swap, fine-tuning, LoRA, and the review runs are under `celladapt/`.
 
-```bash
-python scripts/run_e4_fewshot_adaptation.py \
-  --rank 128 --refit-mode kshot \
-  --out results/logs/fewshot_adaptation_e4_latest.json
-python scripts/plot_fewshot_adaptation.py \
-  --input results/logs/fewshot_adaptation_e4_latest.json \
-  --out results/figures/fig_fewshot_adaptation_e4.pdf
-```
-
-Spec: [docs/fewshot_spec.md](docs/fewshot_spec.md)
-
-### Environment shift distance
-
-```bash
-python scripts/compute_env_shift_distance.py
-```
-
-## Tests
-
-```bash
-pytest -q
-```
-
-## Layout
+## Folders
 
 ```
-configs/                  default.yaml + per-environment configs
-data/manifests/           frozen user indices and file hashes
-src/csixenv/              library (transforms, models, eval, figures)
-scripts/                  data generation, training, evaluation CLIs
-tests/                    unit and integration tests
-docs/                     project report and experiment specs
-results/                  logs, checkpoints, figures (gitignored)
+src/csixenv/               beam-DCT, PCA, autoencoder, deployment.evaluate
+scripts/                   generate, preprocess, manifests, train
+celladapt/adapt/  swap, cost, LoRA, pools
+celladapt/review/ gate, CV, TL-PCA, rate, figures
+celladapt/scripts/ 00, 01, 02, 03, 04, 05, 06, 07, 10, 12, export_w_recon
+configs/                   geometry and env yaml
+data/manifests/            frozen splits
+tests/                     checks for the code above
+archive/                   older factorial draft and one-off scripts
 ```
-
-LaTeX for the conference paper is maintained locally under `paper/` (gitignored).
-
-## Documentation
-
-- [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) — implementation notes and protocol
-- [docs/fewshot_spec.md](docs/fewshot_spec.md) — few-shot adaptation protocol

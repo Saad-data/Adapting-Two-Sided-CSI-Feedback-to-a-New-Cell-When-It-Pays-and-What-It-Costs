@@ -1,0 +1,23 @@
+{
+  "checkpoint": "nmse_aligned_r128_seed45.pt",
+  "created_at": "2026-10-03T23:42:03.841177+00:00",
+  "train_env": "e1_umi",
+  "prep_env": "e1_umi",
+  "weights": "theta_e1_umi|P_e1_umi",
+  "init": "pca_e1_umi",
+  "optimizer": "adam",
+  "hyperparameters": {
+    "latent_dim": 128,
+    "loss": "nmse",
+    "best_epoch": 1,
+    "best_val_metric": 0.46541130542755127,
+    "train_rms": 1.3358814716339111
+  },
+  "data_subset_ids": [],
+  "git_commit": "2a715ddcb766578dc3bbbe2264565842cb316f98",
+  "manifest_hash": "e524da6b8398705d52d516844f0b543e0597346c7665923a3856b46002ced628",
+  "seed": 45,
+  "pca_artifact_sha256": "2c645f007ff13e1f718724582545bee7d2edeb391f91b9212fccc27429dca2db",
+  "fitted_files_sha256": null,
+  "updated_at": "2026-10-03T23:42:03.817150+00:00"
+}

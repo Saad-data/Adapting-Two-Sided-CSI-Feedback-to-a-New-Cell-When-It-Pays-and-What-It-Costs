@@ -1,0 +1,21 @@
+{
+  "checkpoint": "nmse_dprime_frozen_k1372_seed45.pt",
+  "created_at": "2026-10-03T22:46:23.112027+00:00",
+  "train_env": "e4_raymobtime",
+  "prep_env": "e1_umi",
+  "weights": "theta_e4_raymobtime|P_e1_umi",
+  "init": "warm_from:results/checkpoints/nmse_aligned_r128_seed45.pt",
+  "optimizer": "adam",
+  "hyperparameters": {
+    "latent_dim": 128,
+    "k": 1372,
+    "condition": "fewshot_frozen",
+    "epochs_run": 196
+  },
+  "data_subset_ids": [],
+  "git_commit": "2a715ddcb766578dc3bbbe2264565842cb316f98",
+  "manifest_hash": "",
+  "seed": 45,
+  "epoch0_test_nmse": 1.1449750661849976,
+  "final_test_nmse": 0.16367101669311523
+}

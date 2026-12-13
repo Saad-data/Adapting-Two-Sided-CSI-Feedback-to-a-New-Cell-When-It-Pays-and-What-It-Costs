@@ -1,0 +1,31 @@
+
+=== Check 1: floors + ρ / ‖H‖² distributions (deployment) ===
+  e1_umi|beams=e1_umi: floor_ant=0.1392  ρ̄=0.8608  log10‖H‖² med=3.88  incl=1.000  id_resid=3.65e-15
+  E1 AE matched: tr=0.5014 ant=0.5600
+  e2_uma|beams=e1_umi: floor_ant=0.2131  ρ̄=0.7869  log10‖H‖² med=3.99  incl=1.000  id_resid=3.41e-15
+  e2_uma|beams=e2_uma: floor_ant=0.2133  ρ̄=0.7867  log10‖H‖² med=3.99  incl=1.000  id_resid=2.21e-15
+  e3_rma|beams=e1_umi: floor_ant=0.0177  ρ̄=0.9823  log10‖H‖² med=4.09  incl=1.000  id_resid=3.92e-15
+  e3_rma|beams=e3_rma: floor_ant=0.0181  ρ̄=0.9819  log10‖H‖² med=4.09  incl=1.000  id_resid=2.64e-15
+  e4_raymobtime|beams=e1_umi: floor_ant=0.0733  ρ̄=0.9267  log10‖H‖² med=-15.63  incl=0.287  id_resid=5.09e-10
+  e4_raymobtime|beams=e4_raymobtime: floor_ant=0.1566  ρ̄=0.8434  log10‖H‖² med=-15.63  incl=0.287  id_resid=5.09e-10
+
+=== Check 2: A/E scatters ===
+  A: corr(ε,ρ)=-0.212  corr(ε,log‖H‖²)=0.124
+  E: corr(ε,ρ)=0.087  corr(ε,log‖H‖²)=-0.022
+  wrote results/figures/scatter_cell_A_eps_vs_rho_H2.png
+  wrote results/figures/scatter_cell_E_eps_vs_rho_H2.png
+
+=== Check 3: NMSE vs s on E1 test ===
+  s_E1=1.3359  NMSE(s_E1) mean=0.5016 w=0.4890
+  s→0 mean=0.5011 w=0.4886  best_mean s=0.0000→0.5011  best_w s=0.0000→0.4886
+  centering DOES NOT HELP on E1 (vs s→0)
+  wrote results/figures/nmse_vs_s_e1_test.png
+
+=== Check 4: representation sweep Nb×K ===
+  eval=e1_umi fit=e1_umi Nb=32 K=64: ρ̄=0.8608 floor=0.1392
+  eval=e1_umi fit=e4_raymobtime Nb=32 K=64: ρ̄=0.7298 floor=0.2702
+  eval=e4_raymobtime fit=e1_umi Nb=32 K=64: ρ̄=0.9267 floor=0.0733
+  eval=e4_raymobtime fit=e4_raymobtime Nb=32 K=64: ρ̄=0.8434 floor=0.1566
+  E4|S_E4 Nb=32 K=64: ρ̄=0.8434  OK
+
+wrote results/logs/prego_checks_latest.json

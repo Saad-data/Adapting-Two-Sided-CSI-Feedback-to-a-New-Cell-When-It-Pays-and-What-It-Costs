@@ -1,0 +1,5 @@
+Population: 92/321 included (log10‖H‖²≥-10.0)
+
+=== D_scratch seed=43 ===
+  t0 val~ 0.6219 (expect ~0.60)
+  ep 1: val=0.3585 best=0.3585

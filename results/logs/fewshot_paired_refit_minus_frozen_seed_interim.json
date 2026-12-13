@@ -1,0 +1,107 @@
+{
+  "eval_type": "fewshot_paired_bootstrap_seed_interim",
+  "created_at": "2026-07-18T07:43:42.713886+00:00",
+  "log": "results/logs/fewshot_adaptation_e4_latest.json",
+  "results": [
+    {
+      "k": 8,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "point_estimate_mean_refit_minus_frozen": -0.1511256158351898,
+      "seed_std": 0.10603587817180982,
+      "bootstrap_95ci": {
+        "lo": -0.23492872118949895,
+        "hi": -0.05869645078976937,
+        "n_boot": 2000,
+        "unit": "seed",
+        "n_units": 5
+      },
+      "note": "seed-level interim; episode-blocked requires per_user re-run"
+    },
+    {
+      "k": 32,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "point_estimate_mean_refit_minus_frozen": -0.0702571565906207,
+      "seed_std": 0.05051948940567035,
+      "bootstrap_95ci": {
+        "lo": -0.11300599326690039,
+        "hi": -0.027027607957522105,
+        "n_boot": 2000,
+        "unit": "seed",
+        "n_units": 5
+      },
+      "note": "seed-level interim; episode-blocked requires per_user re-run"
+    },
+    {
+      "k": 128,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "point_estimate_mean_refit_minus_frozen": -0.002301341885079927,
+      "seed_std": 0.014726875780997172,
+      "bootstrap_95ci": {
+        "lo": -0.012403472264607718,
+        "hi": 0.01231461307033897,
+        "n_boot": 2000,
+        "unit": "seed",
+        "n_units": 5
+      },
+      "note": "seed-level interim; episode-blocked requires per_user re-run"
+    },
+    {
+      "k": 512,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "point_estimate_mean_refit_minus_frozen": -0.009961320824610686,
+      "seed_std": 0.002761524341360363,
+      "bootstrap_95ci": {
+        "lo": -0.012201630355169368,
+        "hi": -0.007518017183368403,
+        "n_boot": 2000,
+        "unit": "seed",
+        "n_units": 5
+      },
+      "note": "seed-level interim; episode-blocked requires per_user re-run"
+    },
+    {
+      "k": 1372,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "point_estimate_mean_refit_minus_frozen": -0.010769439286862812,
+      "seed_std": 0.0011274247854864753,
+      "bootstrap_95ci": {
+        "lo": -0.0117479174863547,
+        "hi": -0.009763693716377028,
+        "n_boot": 2000,
+        "unit": "seed",
+        "n_units": 5
+      },
+      "note": "seed-level interim; episode-blocked requires per_user re-run"
+    }
+  ]
+}

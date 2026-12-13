@@ -1,0 +1,369 @@
+{
+  "eval_type": "sigma_robustness",
+  "created_at": "2026-10-04T12:44:33.763545+00:00",
+  "bulks": [
+    "median",
+    "trimmed_mean_lower_half"
+  ],
+  "by_env": {
+    "e2_uma": {
+      "rows": [
+        {
+          "bulk": "median",
+          "k": 8,
+          "sigma2": 0.0017752539596195467,
+          "threshold": 23.627416997969522,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 32,
+          "sigma2": 0.0017752539596195467,
+          "threshold": 12.313708498984761,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 64,
+          "sigma2": 0.0017752539596195467,
+          "threshold": 9.0,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 128,
+          "sigma2": 0.0017752539596195467,
+          "threshold": 6.656854249492381,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 256,
+          "sigma2": 0.0017752539596195467,
+          "threshold": 5.0,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 8,
+          "sigma2": 0.0009317789479356146,
+          "threshold": 23.627416997969522,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 32,
+          "sigma2": 0.0009317789479356146,
+          "threshold": 12.313708498984761,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 64,
+          "sigma2": 0.0009317789479356146,
+          "threshold": 9.0,
+          "n_spikes": 0,
+          "n_spikes_capped": 0,
+          "q_rule": 0,
+          "q_rule_grid": 0,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 128,
+          "sigma2": 0.0009317789479356146,
+          "threshold": 6.656854249492381,
+          "n_spikes": 4,
+          "n_spikes_capped": 4,
+          "q_rule": 4,
+          "q_rule_grid": 4,
+          "class": "dont_adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 256,
+          "sigma2": 0.0009317789479356146,
+          "threshold": 5.0,
+          "n_spikes": 24,
+          "n_spikes_capped": 24,
+          "q_rule": 24,
+          "q_rule_grid": 16,
+          "class": "partial"
+        }
+      ],
+      "class_at_k128": {
+        "median": "dont_adapt",
+        "trimmed_mean_lower_half": "dont_adapt"
+      },
+      "class_unchanged": true
+    },
+    "e3_rma": {
+      "rows": [
+        {
+          "bulk": "median",
+          "k": 8,
+          "sigma2": 0.0003192134612526956,
+          "threshold": 23.627416997969522,
+          "n_spikes": 8,
+          "n_spikes_capped": 8,
+          "q_rule": 8,
+          "q_rule_grid": 8,
+          "class": "partial"
+        },
+        {
+          "bulk": "median",
+          "k": 32,
+          "sigma2": 0.0003192134612526956,
+          "threshold": 12.313708498984761,
+          "n_spikes": 27,
+          "n_spikes_capped": 27,
+          "q_rule": 27,
+          "q_rule_grid": 32,
+          "class": "partial"
+        },
+        {
+          "bulk": "median",
+          "k": 64,
+          "sigma2": 0.0003192134612526956,
+          "threshold": 9.0,
+          "n_spikes": 43,
+          "n_spikes_capped": 43,
+          "q_rule": 43,
+          "q_rule_grid": 32,
+          "class": "partial"
+        },
+        {
+          "bulk": "median",
+          "k": 128,
+          "sigma2": 0.0003192134612526956,
+          "threshold": 6.656854249492381,
+          "n_spikes": 57,
+          "n_spikes_capped": 57,
+          "q_rule": 57,
+          "q_rule_grid": 64,
+          "class": "adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 256,
+          "sigma2": 0.0003192134612526956,
+          "threshold": 5.0,
+          "n_spikes": 71,
+          "n_spikes_capped": 71,
+          "q_rule": 71,
+          "q_rule_grid": 64,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 8,
+          "sigma2": 7.037312868124498e-05,
+          "threshold": 23.627416997969522,
+          "n_spikes": 68,
+          "n_spikes_capped": 8,
+          "q_rule": 8,
+          "q_rule_grid": 8,
+          "class": "partial"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 32,
+          "sigma2": 7.037312868124498e-05,
+          "threshold": 12.313708498984761,
+          "n_spikes": 98,
+          "n_spikes_capped": 32,
+          "q_rule": 32,
+          "q_rule_grid": 32,
+          "class": "partial"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 64,
+          "sigma2": 7.037312868124498e-05,
+          "threshold": 9.0,
+          "n_spikes": 110,
+          "n_spikes_capped": 64,
+          "q_rule": 64,
+          "q_rule_grid": 64,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 128,
+          "sigma2": 7.037312868124498e-05,
+          "threshold": 6.656854249492381,
+          "n_spikes": 123,
+          "n_spikes_capped": 123,
+          "q_rule": 123,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 256,
+          "sigma2": 7.037312868124498e-05,
+          "threshold": 5.0,
+          "n_spikes": 136,
+          "n_spikes_capped": 128,
+          "q_rule": 128,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        }
+      ],
+      "class_at_k128": {
+        "median": "adapt",
+        "trimmed_mean_lower_half": "adapt"
+      },
+      "class_unchanged": true
+    },
+    "e4_raymobtime": {
+      "rows": [
+        {
+          "bulk": "median",
+          "k": 8,
+          "sigma2": 3.3959115408249016e-08,
+          "threshold": 23.627416997969522,
+          "n_spikes": 728,
+          "n_spikes_capped": 8,
+          "q_rule": 8,
+          "q_rule_grid": 8,
+          "class": "partial"
+        },
+        {
+          "bulk": "median",
+          "k": 32,
+          "sigma2": 3.3959115408249016e-08,
+          "threshold": 12.313708498984761,
+          "n_spikes": 784,
+          "n_spikes_capped": 32,
+          "q_rule": 32,
+          "q_rule_grid": 32,
+          "class": "partial"
+        },
+        {
+          "bulk": "median",
+          "k": 64,
+          "sigma2": 3.3959115408249016e-08,
+          "threshold": 9.0,
+          "n_spikes": 811,
+          "n_spikes_capped": 64,
+          "q_rule": 64,
+          "q_rule_grid": 64,
+          "class": "adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 128,
+          "sigma2": 3.3959115408249016e-08,
+          "threshold": 6.656854249492381,
+          "n_spikes": 836,
+          "n_spikes_capped": 128,
+          "q_rule": 128,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        },
+        {
+          "bulk": "median",
+          "k": 256,
+          "sigma2": 3.3959115408249016e-08,
+          "threshold": 5.0,
+          "n_spikes": 864,
+          "n_spikes_capped": 128,
+          "q_rule": 128,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 8,
+          "sigma2": 1.0746822915513271e-09,
+          "threshold": 23.627416997969522,
+          "n_spikes": 1039,
+          "n_spikes_capped": 8,
+          "q_rule": 8,
+          "q_rule_grid": 8,
+          "class": "partial"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 32,
+          "sigma2": 1.0746822915513271e-09,
+          "threshold": 12.313708498984761,
+          "n_spikes": 1096,
+          "n_spikes_capped": 32,
+          "q_rule": 32,
+          "q_rule_grid": 32,
+          "class": "partial"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 64,
+          "sigma2": 1.0746822915513271e-09,
+          "threshold": 9.0,
+          "n_spikes": 1124,
+          "n_spikes_capped": 64,
+          "q_rule": 64,
+          "q_rule_grid": 64,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 128,
+          "sigma2": 1.0746822915513271e-09,
+          "threshold": 6.656854249492381,
+          "n_spikes": 1149,
+          "n_spikes_capped": 128,
+          "q_rule": 128,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        },
+        {
+          "bulk": "trimmed_mean_lower_half",
+          "k": 256,
+          "sigma2": 1.0746822915513271e-09,
+          "threshold": 5.0,
+          "n_spikes": 1173,
+          "n_spikes_capped": 128,
+          "q_rule": 128,
+          "q_rule_grid": 128,
+          "class": "adapt"
+        }
+      ],
+      "class_at_k128": {
+        "median": "adapt",
+        "trimmed_mean_lower_half": "adapt"
+      },
+      "class_unchanged": true
+    }
+  },
+  "classification_unchanged": true,
+  "note": "Primary \u03c3\u00b2 = median(\u03bb). Robustness \u03c3\u00b2 = 10%-trimmed mean of the lower half of the residual spectrum. Pass if E2/E3/E4 class at k=128 is identical under both estimators."
+}

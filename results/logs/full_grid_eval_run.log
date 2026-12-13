@@ -1,0 +1,112 @@
+[1/40] nmse_aligned_r32_seed42.pt
+[2/40] nmse_aligned_r32_seed43.pt
+[3/40] nmse_aligned_r32_seed44.pt
+[4/40] nmse_aligned_r32_seed45.pt
+[5/40] nmse_aligned_r32_seed46.pt
+[6/40] nmse_aligned_r128_seed42.pt
+[7/40] nmse_aligned_r128_seed43.pt
+[8/40] nmse_aligned_r128_seed44.pt
+[9/40] nmse_aligned_r128_seed45.pt
+[10/40] nmse_aligned_r128_seed46.pt
+[11/40] nmse_r64_seed42.pt
+[12/40] nmse_r64_seed43.pt
+[13/40] nmse_r64_seed44.pt
+[14/40] nmse_r64_seed45.pt
+[15/40] nmse_r64_seed46.pt
+[16/40] nmse_r256_seed42.pt
+[17/40] nmse_r256_seed43.pt
+[18/40] nmse_r256_seed44.pt
+[19/40] nmse_r256_seed45.pt
+[20/40] nmse_r256_seed46.pt
+[21/40] precoding_aligned_nmsestop_r32_seed42.pt
+[22/40] precoding_aligned_nmsestop_r32_seed43.pt
+[23/40] precoding_aligned_nmsestop_r32_seed44.pt
+[24/40] precoding_aligned_nmsestop_r32_seed45.pt
+[25/40] precoding_aligned_nmsestop_r32_seed46.pt
+[26/40] precoding_aligned_r128_seed42.pt
+[27/40] precoding_aligned_r128_seed43.pt
+[28/40] precoding_aligned_r128_seed44.pt
+[29/40] precoding_aligned_r128_seed45.pt
+[30/40] precoding_aligned_r128_seed46.pt
+[31/40] precoding_r64_seed42.pt
+[32/40] precoding_r64_seed43.pt
+[33/40] precoding_r64_seed44.pt
+[34/40] precoding_r64_seed45.pt
+[35/40] precoding_r64_seed46.pt
+[36/40] precoding_r256_seed42.pt
+[37/40] precoding_r256_seed43.pt
+[38/40] precoding_r256_seed44.pt
+[39/40] precoding_r256_seed45.pt
+[40/40] precoding_r256_seed46.pt
+
+wrote /Users/saad/Desktop/EIEAI-conference-paper/results/logs/full_grid_eval_20260706T105147Z.json
+
+=== Transform NMSE (test, mean ± std over seeds) ===
+loss          r prov             env      transform NMSE
+--------------------------------------------------------
+nmse         32 aligned          E1   0.7573 ± 0.0002
+nmse         32 aligned          E2   0.8082 ± 0.0001
+nmse         32 aligned          E3   0.6033 ± 0.0003
+nmse         32 aligned          E4   1.1877 ± 0.0015
+nmse         64 sweep            E1   0.6486 ± 0.0002
+nmse         64 sweep            E2   0.7195 ± 0.0002
+nmse         64 sweep            E3   0.4847 ± 0.0004
+nmse         64 sweep            E4   1.1526 ± 0.0009
+nmse        128 aligned          E1   0.5017 ± 0.0001
+nmse        128 aligned          E2   0.6049 ± 0.0001
+nmse        128 aligned          E3   0.3799 ± 0.0004
+nmse        128 aligned          E4   1.1111 ± 0.0002
+nmse        256 sweep            E1   0.3327 ± 0.0001
+nmse        256 sweep            E2   0.4583 ± 0.0001
+nmse        256 sweep            E3   0.2720 ± 0.0002
+nmse        256 sweep            E4   0.9923 ± 0.0005
+precoding    32 aligned_nmsestop E1   0.7661 ± 0.0002
+precoding    32 aligned_nmsestop E2   0.8153 ± 0.0003
+precoding    32 aligned_nmsestop E3   0.6113 ± 0.0003
+precoding    32 aligned_nmsestop E4   1.2084 ± 0.0024
+precoding    64 sweep            E1   0.6864 ± 0.0007
+precoding    64 sweep            E2   0.7499 ± 0.0004
+precoding    64 sweep            E3   0.5286 ± 0.0009
+precoding    64 sweep            E4   1.1962 ± 0.0015
+precoding   128 aligned          E1   0.5241 ± 0.0097
+precoding   128 aligned          E2   0.6225 ± 0.0077
+precoding   128 aligned          E3   0.3988 ± 0.0076
+precoding   128 aligned          E4   1.1268 ± 0.0070
+precoding   256 sweep            E1   0.3580 ± 0.0002
+precoding   256 sweep            E2   0.4787 ± 0.0003
+precoding   256 sweep            E3   0.2930 ± 0.0004
+precoding   256 sweep            E4   1.0107 ± 0.0005
+
+=== Grouped SE-loss-% (E1–E3 test, ZF / MRT) ===
+loss          r prov             env             ZF%           MRT%
+-------------------------------------------------------------------
+nmse         32 aligned          E1    92.44 ± 0.01    59.43 ± 0.05
+nmse         32 aligned          E2    93.77 ± 0.00    69.96 ± 0.03
+nmse         32 aligned          E3    85.89 ± 0.01    34.45 ± 0.04
+nmse         64 sweep            E1    90.88 ± 0.01    54.30 ± 0.01
+nmse         64 sweep            E2    92.65 ± 0.01    66.25 ± 0.01
+nmse         64 sweep            E3    83.80 ± 0.01    28.37 ± 0.02
+nmse        128 aligned          E1    87.46 ± 0.01    45.07 ± 0.02
+nmse        128 aligned          E2    90.16 ± 0.01    58.73 ± 0.01
+nmse        128 aligned          E3    80.12 ± 0.01    21.11 ± 0.02
+nmse        256 sweep            E1    81.61 ± 0.01    33.63 ± 0.02
+nmse        256 sweep            E2    85.69 ± 0.01    48.36 ± 0.00
+nmse        256 sweep            E3    74.24 ± 0.01    14.18 ± 0.01
+precoding    32 aligned_nmsestop E1    92.00 ± 0.02    59.14 ± 0.06
+precoding    32 aligned_nmsestop E2    93.53 ± 0.01    69.74 ± 0.04
+precoding    32 aligned_nmsestop E3    85.11 ± 0.02    33.76 ± 0.04
+precoding    64 sweep            E1    90.78 ± 0.01    54.98 ± 0.05
+precoding    64 sweep            E2    92.81 ± 0.01    67.23 ± 0.06
+precoding    64 sweep            E3    84.06 ± 0.04    29.71 ± 0.08
+precoding   128 aligned          E1    87.00 ± 0.03    44.90 ± 0.10
+precoding   128 aligned          E2    89.96 ± 0.02    58.84 ± 0.17
+precoding   128 aligned          E3    79.66 ± 0.06    21.31 ± 0.19
+precoding   256 sweep            E1    82.30 ± 0.01    34.38 ± 0.03
+precoding   256 sweep            E2    86.16 ± 0.01    49.17 ± 0.02
+precoding   256 sweep            E3    75.31 ± 0.02    15.21 ± 0.07
+
+=== E4 four-cell transfer (r=128, test) ===
+method         provenance          transform      antenna
+PCA            pca_baseline           1.0985       0.4314
+nmse AE        aligned                1.1111       0.4314
+precoding AE   aligned                1.1268       0.4331

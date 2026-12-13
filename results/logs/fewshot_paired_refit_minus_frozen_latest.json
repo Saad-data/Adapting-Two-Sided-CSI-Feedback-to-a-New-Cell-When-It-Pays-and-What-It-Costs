@@ -1,0 +1,125 @@
+{
+  "eval_type": "fewshot_paired_bootstrap",
+  "created_at": "2026-07-18T08:59:41.669690+00:00",
+  "env": "e4_raymobtime",
+  "log": "results/logs/fewshot_adaptation_e4_latest.json",
+  "cond_a": "refit",
+  "cond_b": "frozen",
+  "results": [
+    {
+      "k": 8,
+      "cond_a": "refit",
+      "cond_b": "frozen",
+      "point_estimate_mean_a_minus_b": -0.17686520250415508,
+      "bootstrap_95ci": {
+        "lo": -0.25964411720112485,
+        "hi": -0.1093719745475753,
+        "n_boot": 2000,
+        "unit": "episode",
+        "n_units": 8,
+        "block_ids": [
+          7,
+          8,
+          11,
+          14,
+          15,
+          20,
+          28,
+          45
+        ]
+      }
+    },
+    {
+      "k": 32,
+      "cond_a": "refit",
+      "cond_b": "frozen",
+      "point_estimate_mean_a_minus_b": -0.07587404353166945,
+      "bootstrap_95ci": {
+        "lo": -0.10523680060418944,
+        "hi": -0.0499297855079411,
+        "n_boot": 2000,
+        "unit": "episode",
+        "n_units": 8,
+        "block_ids": [
+          7,
+          8,
+          11,
+          14,
+          15,
+          20,
+          28,
+          45
+        ]
+      }
+    },
+    {
+      "k": 128,
+      "cond_a": "refit",
+      "cond_b": "frozen",
+      "point_estimate_mean_a_minus_b": -0.010978816224862692,
+      "bootstrap_95ci": {
+        "lo": -0.0140838312828849,
+        "hi": -0.007354582952346951,
+        "n_boot": 2000,
+        "unit": "episode",
+        "n_units": 8,
+        "block_ids": [
+          7,
+          8,
+          11,
+          14,
+          15,
+          20,
+          28,
+          45
+        ]
+      }
+    },
+    {
+      "k": 512,
+      "cond_a": "refit",
+      "cond_b": "frozen",
+      "point_estimate_mean_a_minus_b": -0.0165690106331774,
+      "bootstrap_95ci": {
+        "lo": -0.019936397026294284,
+        "hi": -0.013495933520915512,
+        "n_boot": 2000,
+        "unit": "episode",
+        "n_units": 8,
+        "block_ids": [
+          7,
+          8,
+          11,
+          14,
+          15,
+          20,
+          28,
+          45
+        ]
+      }
+    },
+    {
+      "k": 1372,
+      "cond_a": "refit",
+      "cond_b": "frozen",
+      "point_estimate_mean_a_minus_b": -0.011727613628032471,
+      "bootstrap_95ci": {
+        "lo": -0.015636322971938434,
+        "hi": -0.007712654776052063,
+        "n_boot": 2000,
+        "unit": "episode",
+        "n_units": 8,
+        "block_ids": [
+          7,
+          8,
+          11,
+          14,
+          15,
+          20,
+          28,
+          45
+        ]
+      }
+    }
+  ]
+}

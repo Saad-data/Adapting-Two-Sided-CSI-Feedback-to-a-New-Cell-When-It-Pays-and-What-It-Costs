@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-07-05T15:52:28.581274+00:00",
+  "mode": "zero-shot",
+  "environments": [
+    "e1_umi",
+    "e2_uma"
+  ],
+  "train_manifest_sha256": "2026-07-05T15:41:44.354407+00:00",
+  "manifest_file_sha256": "15222742f92a5180a0ccc4b88640189e322d734774c27f7d1c14d62adbc77587",
+  "shots": [],
+  "checkpoints": [
+    {
+      "checkpoint": "nmse_seed42.pt",
+      "loss": "nmse",
+      "seed": 42,
+      "checkpoint_manifest_sha256": "15222742f92a5180a0ccc4b88640189e322d734774c27f7d1c14d62adbc77587",
+      "environments": {
+        "e1_umi": {
+          "zero_shot": {
+            "nmse_mean": 1.0001726682527865,
+            "nmse_std": 0.002021544019261543,
+            "num_users": 30,
+            "zf_se_rec": 0.05083838681299165,
+            "zf_se_loss_pct": 96.95011595928499,
+            "mrt_se_rec": 0.048913549295881695,
+            "mrt_se_loss_pct": 93.49350433182056
+          }
+        },
+        "e2_uma": {
+          "zero_shot": {
+            "nmse_mean": 0.9998568592417671,
+            "nmse_std": 0.0009452247381542059,
+            "num_users": 64,
+            "zf_se_rec": 0.023005316521051818,
+            "zf_se_loss_pct": 95.68438692675701,
+            "mrt_se_rec": 0.022670753908681784,
+            "mrt_se_loss_pct": 94.47316265793694
+          }
+        }
+      }
+    }
+  ],
+  "by_loss_env": {
+    "nmse": {
+      "e1_umi/zero_shot": {
+        "nmse_mean": {
+          "mean": 1.0001726682527865,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_rec": {
+          "mean": 0.05083838681299165,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_loss_pct": {
+          "mean": 96.95011595928499,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_rec": {
+          "mean": 0.048913549295881695,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_loss_pct": {
+          "mean": 93.49350433182056,
+          "std": 0.0,
+          "n": 1
+        }
+      },
+      "e2_uma/zero_shot": {
+        "nmse_mean": {
+          "mean": 0.9998568592417671,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_rec": {
+          "mean": 0.023005316521051818,
+          "std": 0.0,
+          "n": 1
+        },
+        "zf_se_loss_pct": {
+          "mean": 95.68438692675701,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_rec": {
+          "mean": 0.022670753908681784,
+          "std": 0.0,
+          "n": 1
+        },
+        "mrt_se_loss_pct": {
+          "mean": 94.47316265793694,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    }
+  },
+  "latex_table": "\\begin{tabular}{llrrrr}\n\\toprule\nLoss & Env/mode & NMSE $\\downarrow$ & ZF SE & ZF loss (\\%) & MRT loss (\\%) \\\\\n\\midrule\nnmse & e1_umi/zero_shot & 1.0002$\\pm$0.0000 & 0.051 & 96.95 & 93.49 \\\\\nnmse & e2_uma/zero_shot & 0.9999$\\pm$0.0000 & 0.023 & 95.68 & 94.47 \\\\\n\\bottomrule\n\\end{tabular}"
+}

@@ -1,0 +1,458 @@
+{
+  "experiment": "e4_fewshot_adaptation",
+  "manifest_hash": "39fce68b8c9b63b3afe8fe0acecaea2ac109b8a78844e1fd6d6cfaeff002df96",
+  "git_commit": "2759f687cacf52ad24d95e905cb30df9c1f8d6e7",
+  "refit_mode": "kshot",
+  "results": [
+    {
+      "k": 8,
+      "seed": 42,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 1.1153404613335927,
+      "epochs_run": 100
+    },
+    {
+      "k": 8,
+      "seed": 42,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k8_seed42",
+      "refit_mode": "kshot",
+      "nmse": 1.0361451307932537,
+      "epochs_run": 100
+    },
+    {
+      "k": 32,
+      "seed": 42,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.6420979102452596,
+      "epochs_run": 144
+    },
+    {
+      "k": 32,
+      "seed": 42,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k32_seed42",
+      "refit_mode": "kshot",
+      "nmse": 0.6120041410128275,
+      "epochs_run": 148
+    },
+    {
+      "k": 128,
+      "seed": 42,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.2581143490970135,
+      "epochs_run": 300
+    },
+    {
+      "k": 128,
+      "seed": 42,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k128_seed42",
+      "refit_mode": "kshot",
+      "nmse": 0.284297339618206,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 42,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.15031616378109902,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 42,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k512_seed42",
+      "refit_mode": "kshot",
+      "nmse": 0.14497472594181696,
+      "epochs_run": 300
+    },
+    {
+      "k": 1372,
+      "seed": 42,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.13389586680568755,
+      "epochs_run": 242
+    },
+    {
+      "k": 1372,
+      "seed": 42,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k1372_seed42",
+      "refit_mode": "kshot",
+      "nmse": 0.12301478705679376,
+      "epochs_run": 250
+    },
+    {
+      "k": 8,
+      "seed": 43,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 1.4249136646588643,
+      "epochs_run": 100
+    },
+    {
+      "k": 8,
+      "seed": 43,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k8_seed43",
+      "refit_mode": "kshot",
+      "nmse": 1.2000936369101207,
+      "epochs_run": 100
+    },
+    {
+      "k": 32,
+      "seed": 43,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.6489618768294653,
+      "epochs_run": 240
+    },
+    {
+      "k": 32,
+      "seed": 43,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k32_seed43",
+      "refit_mode": "kshot",
+      "nmse": 0.6107479805747668,
+      "epochs_run": 179
+    },
+    {
+      "k": 128,
+      "seed": 43,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.2773277829401195,
+      "epochs_run": 300
+    },
+    {
+      "k": 128,
+      "seed": 43,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k128_seed43",
+      "refit_mode": "kshot",
+      "nmse": 0.27175870491191745,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 43,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.1713929350177447,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 43,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k512_seed43",
+      "refit_mode": "kshot",
+      "nmse": 0.16140889438490072,
+      "epochs_run": 300
+    },
+    {
+      "k": 1372,
+      "seed": 43,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.1327161946489165,
+      "epochs_run": 221
+    },
+    {
+      "k": 1372,
+      "seed": 43,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k1372_seed43",
+      "refit_mode": "kshot",
+      "nmse": 0.12024976351919274,
+      "epochs_run": 162
+    },
+    {
+      "k": 8,
+      "seed": 44,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 1.3325520555178325,
+      "epochs_run": 100
+    },
+    {
+      "k": 8,
+      "seed": 44,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k8_seed44",
+      "refit_mode": "kshot",
+      "nmse": 1.1069999535878499,
+      "epochs_run": 100
+    },
+    {
+      "k": 32,
+      "seed": 44,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.8619028727213541,
+      "epochs_run": 104
+    },
+    {
+      "k": 32,
+      "seed": 44,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k32_seed44",
+      "refit_mode": "kshot",
+      "nmse": 0.7307524383068085,
+      "epochs_run": 112
+    },
+    {
+      "k": 128,
+      "seed": 44,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.2527687440936764,
+      "epochs_run": 300
+    },
+    {
+      "k": 128,
+      "seed": 44,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k128_seed44",
+      "refit_mode": "kshot",
+      "nmse": 0.24105058268954357,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 44,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.16717157155896226,
+      "epochs_run": 291
+    },
+    {
+      "k": 512,
+      "seed": 44,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k512_seed44",
+      "refit_mode": "kshot",
+      "nmse": 0.1541147839743644,
+      "epochs_run": 300
+    },
+    {
+      "k": 1372,
+      "seed": 44,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.13180481658006707,
+      "epochs_run": 185
+    },
+    {
+      "k": 1372,
+      "seed": 44,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k1372_seed44",
+      "refit_mode": "kshot",
+      "nmse": 0.12048228294588625,
+      "epochs_run": 300
+    },
+    {
+      "k": 8,
+      "seed": 45,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 1.3284802933533986,
+      "epochs_run": 100
+    },
+    {
+      "k": 8,
+      "seed": 45,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k8_seed45",
+      "refit_mode": "kshot",
+      "nmse": 1.3517793615659077,
+      "epochs_run": 100
+    },
+    {
+      "k": 32,
+      "seed": 45,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.8353177309036255,
+      "epochs_run": 98
+    },
+    {
+      "k": 32,
+      "seed": 45,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k32_seed45",
+      "refit_mode": "kshot",
+      "nmse": 0.7030601302782694,
+      "epochs_run": 134
+    },
+    {
+      "k": 128,
+      "seed": 45,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.2681831040730079,
+      "epochs_run": 300
+    },
+    {
+      "k": 128,
+      "seed": 45,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k128_seed45",
+      "refit_mode": "kshot",
+      "nmse": 0.25303838836650056,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 45,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.15738595183938742,
+      "epochs_run": 169
+    },
+    {
+      "k": 512,
+      "seed": 45,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k512_seed45",
+      "refit_mode": "kshot",
+      "nmse": 0.14841688175996146,
+      "epochs_run": 199
+    },
+    {
+      "k": 1372,
+      "seed": 45,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.13658753906687102,
+      "epochs_run": 216
+    },
+    {
+      "k": 1372,
+      "seed": 45,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k1372_seed45",
+      "refit_mode": "kshot",
+      "nmse": 0.12656977865844965,
+      "epochs_run": 264
+    },
+    {
+      "k": 8,
+      "seed": 46,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 1.2365058759848278,
+      "epochs_run": 100
+    },
+    {
+      "k": 8,
+      "seed": 46,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k8_seed46",
+      "refit_mode": "kshot",
+      "nmse": 0.9871461888154348,
+      "epochs_run": 100
+    },
+    {
+      "k": 32,
+      "seed": 46,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.6253932615121206,
+      "epochs_run": 170
+    },
+    {
+      "k": 32,
+      "seed": 46,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k32_seed46",
+      "refit_mode": "kshot",
+      "nmse": 0.6058231790860494,
+      "epochs_run": 237
+    },
+    {
+      "k": 128,
+      "seed": 46,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.2697799319090943,
+      "epochs_run": 300
+    },
+    {
+      "k": 128,
+      "seed": 46,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k128_seed46",
+      "refit_mode": "kshot",
+      "nmse": 0.2645221871013443,
+      "epochs_run": 300
+    },
+    {
+      "k": 512,
+      "seed": 46,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.16884095966815948,
+      "epochs_run": 167
+    },
+    {
+      "k": 512,
+      "seed": 46,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k512_seed46",
+      "refit_mode": "kshot",
+      "nmse": 0.1563856916812559,
+      "epochs_run": 239
+    },
+    {
+      "k": 1372,
+      "seed": 46,
+      "condition": "frozen",
+      "fit_id": "e1_umi",
+      "refit_mode": null,
+      "nmse": 0.13408269997065267,
+      "epochs_run": 196
+    },
+    {
+      "k": 1372,
+      "seed": 46,
+      "condition": "refit",
+      "fit_id": "e4_raymobtime_k1372_seed46",
+      "refit_mode": "kshot",
+      "nmse": 0.12492330845755835,
+      "epochs_run": 206
+    }
+  ]
+}

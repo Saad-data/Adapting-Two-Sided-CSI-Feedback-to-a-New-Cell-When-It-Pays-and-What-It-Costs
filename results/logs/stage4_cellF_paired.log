@@ -1,0 +1,104 @@
+=== Cell F eval all ranks 2026-07-18T07:41:58Z ===
+
+============================================================
+E4 v2 factorial  r=32  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell F: scale-only  beams=e1_umi  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0624  std=0.0005  n=5
+  merged into existing latest (['A', 'B', 'C', 'D', 'E', 'F'])
+
+wrote results/logs/e4_v2_factorial_transfer_r32_20260718T074202Z.json
+updated results/logs/e4_v2_factorial_transfer_r32_latest.json
+
+--- Factorial summary (r=32, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.2349  +0.0000     0.0%
+B    beam-only-clean                    1.2731  +0.0382    -4.3%
+F    scale-only                         1.0624  -0.1725    19.4%
+C    target-preproc+source-weights      1.0745  -0.1604    18.0%
+D    weight-only                        0.9901  -0.2448    27.5%
+E    full-oracle                        0.3436  -0.8913   100.0%
+
+Total gap A→E: 0.8913
+
+============================================================
+E4 v2 factorial  r=64  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell F: scale-only  beams=e1_umi  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0464  std=0.0003  n=5
+  merged into existing latest (['A', 'B', 'C', 'D', 'E', 'F'])
+
+wrote results/logs/e4_v2_factorial_transfer_r64_20260718T074207Z.json
+updated results/logs/e4_v2_factorial_transfer_r64_latest.json
+
+--- Factorial summary (r=64, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.1929  +0.0000     0.0%
+B    beam-only-clean                    1.2295  +0.0365    -3.8%
+F    scale-only                         1.0464  -0.1466    15.3%
+C    target-preproc+source-weights      1.0608  -0.1321    13.8%
+D    weight-only                        0.9756  -0.2173    22.7%
+E    full-oracle                        0.2369  -0.9560   100.0%
+
+Total gap A→E: 0.9560
+
+============================================================
+E4 v2 factorial  r=128  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell F: scale-only  beams=e1_umi  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=1.0190  std=0.0000  n=5
+  merged into existing latest (['A', 'B', 'C', 'D', 'E', 'F'])
+
+wrote results/logs/e4_v2_factorial_transfer_r128_20260718T074212Z.json
+updated results/logs/e4_v2_factorial_transfer_r128_latest.json
+
+--- Factorial summary (r=128, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.1448  +0.0000     0.0%
+B    beam-only-clean                    1.1915  +0.0467    -4.6%
+F    scale-only                         1.0190  -0.1258    12.5%
+C    target-preproc+source-weights      1.0467  -0.0981     9.7%
+D    weight-only                        0.9231  -0.2217    22.0%
+E    full-oracle                        0.1370  -1.0078   100.0%
+
+Total gap A→E: 1.0078
+
+============================================================
+E4 v2 factorial  r=256  subset=test  users=321
+manifest SHA 39fce68b8c9b63b3...
+
+=== Cell F: scale-only  beams=e1_umi  scale=e4_raymobtime  weights=e1_umi ===
+  NMSE mean=0.9336  std=0.0003  n=5
+  merged into existing latest (['A', 'B', 'C', 'D', 'E', 'F'])
+
+wrote results/logs/e4_v2_factorial_transfer_r256_20260718T074217Z.json
+updated results/logs/e4_v2_factorial_transfer_r256_latest.json
+
+--- Factorial summary (r=256, transform NMSE) ---
+Cell Label                                NMSE   Δ vs A % of gap
+A    zero-shot                          1.0139  +0.0000     0.0%
+B    beam-only-clean                    1.1038  +0.0899    -9.4%
+F    scale-only                         0.9336  -0.0803     8.4%
+C    target-preproc+source-weights      1.0110  -0.0029     0.3%
+D    weight-only                        0.8337  -0.1802    18.8%
+E    full-oracle                        0.0568  -0.9571   100.0%
+
+Total gap A→E: 0.9571
+updated results/logs/e4_v2_factorial_transfer_multi_rank_latest.json
+=== Paired B-A, C-A, D-A r128 ===
+usage: run_paired_bootstrap.py [-h] [--root ROOT] --env ENV --log-a LOG_A
+                               --cell-a CELL_A --log-b LOG_B --cell-b CELL_B
+                               [--n-boot N_BOOT] [--seed SEED] [--out OUT]
+run_paired_bootstrap.py: error: argument --cell-b: expected one argument
+usage: run_paired_bootstrap.py [-h] [--root ROOT] --env ENV --log-a LOG_A
+                               --cell-a CELL_A --log-b LOG_B --cell-b CELL_B
+                               [--n-boot N_BOOT] [--seed SEED] [--out OUT]
+run_paired_bootstrap.py: error: argument --cell-b: expected one argument
+usage: run_paired_bootstrap.py [-h] [--root ROOT] --env ENV --log-a LOG_A
+                               --cell-a CELL_A --log-b LOG_B --cell-b CELL_B
+                               [--n-boot N_BOOT] [--seed SEED] [--out OUT]
+run_paired_bootstrap.py: error: argument --cell-b: expected one argument
+=== batch cellF+paired done 2026-07-18T07:42:25Z ===

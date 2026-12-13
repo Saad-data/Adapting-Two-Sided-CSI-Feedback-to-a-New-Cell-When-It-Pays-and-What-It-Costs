@@ -1,0 +1,7 @@
+{
+  "fit_env": "e4_raymobtime",
+  "num_train_users": 7765,
+  "num_users_total": 12728,
+  "seed_split": 42,
+  "raw_h_sha256": "e8fcc16548598ab9c845b6dcf50bd10d3e75efedb992c766bc5590dc1e5a9f2b"
+}

@@ -1,0 +1,2097 @@
+=== E2 matched oracle train start 2026-07-18T07:43:04Z ===
+loss=nmse  fit_env=e2_uma  aligned=False  linear_only=False  early_stop=loss  device=cpu  manifest=ea6c88f7a85c...
+latent_dim=32
+seed 42
+  PCA@r=32 val NMSE (gate): 0.8527  artifact=ff66d3f9f0e5...
+  t=0 val NMSE (post PCA-init): 0.8527
+  encoder feature std (epoch 1): 0.9956
+  epoch 1: train NMSE 0.704502  val NMSE 0.833632
+  epoch 2: train NMSE 0.705224  val NMSE 0.833398
+  epoch 3: train NMSE 0.703231  val NMSE 0.833100
+  epoch 4: train NMSE 0.703492  val NMSE 0.832968
+  epoch 5: train NMSE 0.708214  val NMSE 0.832404
+  epoch 6: train NMSE 0.698389  val NMSE 0.832067
+  epoch 7: train NMSE 0.703672  val NMSE 0.831781
+  epoch 8: train NMSE 0.700961  val NMSE 0.831251
+  epoch 9: train NMSE 0.703546  val NMSE 0.831151
+  epoch 10: train NMSE 0.702899  val NMSE 0.830853
+  epoch 11: train NMSE 0.696425  val NMSE 0.830607
+  epoch 12: train NMSE 0.706873  val NMSE 0.830348
+  epoch 13: train NMSE 0.702867  val NMSE 0.830461
+  epoch 14: train NMSE 0.701211  val NMSE 0.830338
+  epoch 15: train NMSE 0.704153  val NMSE 0.830541
+  epoch 16: train NMSE 0.699053  val NMSE 0.830669
+  epoch 17: train NMSE 0.701558  val NMSE 0.830724
+  epoch 18: train NMSE 0.705445  val NMSE 0.830960
+  epoch 19: train NMSE 0.703926  val NMSE 0.830851
+  epoch 20: train NMSE 0.705768  val NMSE 0.830722
+  epoch 21: train NMSE 0.702898  val NMSE 0.830834
+  epoch 22: train NMSE 0.698360  val NMSE 0.830866
+  epoch 23: train NMSE 0.699931  val NMSE 0.830835
+  epoch 24: train NMSE 0.701443  val NMSE 0.830632
+  epoch 25: train NMSE 0.702697  val NMSE 0.830728
+  epoch 26: train NMSE 0.702927  val NMSE 0.830874
+  epoch 27: train NMSE 0.706320  val NMSE 0.831060
+  epoch 28: train NMSE 0.698324  val NMSE 0.831209
+  epoch 29: train NMSE 0.705974  val NMSE 0.831486
+  epoch 30: train NMSE 0.703924  val NMSE 0.831487
+  epoch 31: train NMSE 0.702634  val NMSE 0.831579
+  epoch 32: train NMSE 0.700023  val NMSE 0.831320
+  epoch 33: train NMSE 0.700868  val NMSE 0.831811
+  epoch 34: train NMSE 0.705820  val NMSE 0.831417
+  epoch 35: train NMSE 0.699184  val NMSE 0.831308
+  epoch 36: train NMSE 0.697169  val NMSE 0.831285
+  epoch 37: train NMSE 0.697949  val NMSE 0.831242
+  epoch 38: train NMSE 0.698536  val NMSE 0.831141
+  epoch 39: train NMSE 0.703240  val NMSE 0.830615
+  epoch 40: train NMSE 0.699064  val NMSE 0.830411
+  epoch 41: train NMSE 0.701128  val NMSE 0.830686
+  epoch 42: train NMSE 0.698017  val NMSE 0.830791
+  epoch 43: train NMSE 0.696532  val NMSE 0.830943
+  epoch 44: train NMSE 0.703729  val NMSE 0.830868
+  early stop at epoch 44 (best val 0.830338)
+  gate val<=0.854: PASS (0.8303 vs PCA 0.8527)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r32_seed42.pt (best val 0.830338 @ epoch 14, stopped 44)
+seed 43
+  PCA@r=32 val NMSE (gate): 0.8527  artifact=ff66d3f9f0e5...
+  t=0 val NMSE (post PCA-init): 0.8527
+  encoder feature std (epoch 1): 0.9952
+  epoch 1: train NMSE 0.706481  val NMSE 0.833606
+  epoch 2: train NMSE 0.703474  val NMSE 0.833390
+  epoch 3: train NMSE 0.704046  val NMSE 0.832974
+  epoch 4: train NMSE 0.704785  val NMSE 0.832728
+  epoch 5: train NMSE 0.704673  val NMSE 0.832479
+  epoch 6: train NMSE 0.701076  val NMSE 0.832483
+  epoch 7: train NMSE 0.703399  val NMSE 0.832339
+  epoch 8: train NMSE 0.702247  val NMSE 0.832109
+  epoch 9: train NMSE 0.708119  val NMSE 0.832238
+  epoch 10: train NMSE 0.703561  val NMSE 0.832300
+  epoch 11: train NMSE 0.702912  val NMSE 0.832280
+  epoch 12: train NMSE 0.698670  val NMSE 0.832224
+  epoch 13: train NMSE 0.699771  val NMSE 0.832270
+  epoch 14: train NMSE 0.700358  val NMSE 0.832185
+  epoch 15: train NMSE 0.700190  val NMSE 0.831716
+  epoch 16: train NMSE 0.705854  val NMSE 0.832094
+  epoch 17: train NMSE 0.698380  val NMSE 0.832173
+  epoch 18: train NMSE 0.699799  val NMSE 0.832118
+  epoch 19: train NMSE 0.702345  val NMSE 0.832169
+  epoch 20: train NMSE 0.700435  val NMSE 0.832176
+  epoch 21: train NMSE 0.703024  val NMSE 0.831912
+  epoch 22: train NMSE 0.702381  val NMSE 0.831576
+  epoch 23: train NMSE 0.703542  val NMSE 0.831332
+  epoch 24: train NMSE 0.701748  val NMSE 0.831551
+  epoch 25: train NMSE 0.703296  val NMSE 0.831957
+  epoch 26: train NMSE 0.704034  val NMSE 0.832022
+  epoch 27: train NMSE 0.702205  val NMSE 0.832160
+  epoch 28: train NMSE 0.701596  val NMSE 0.832141
+  epoch 29: train NMSE 0.700786  val NMSE 0.831969
+  epoch 30: train NMSE 0.702126  val NMSE 0.831589
+  epoch 31: train NMSE 0.697350  val NMSE 0.831761
+  epoch 32: train NMSE 0.700799  val NMSE 0.831413
+  epoch 33: train NMSE 0.701950  val NMSE 0.831325
+  epoch 34: train NMSE 0.700726  val NMSE 0.831563
+  epoch 35: train NMSE 0.696450  val NMSE 0.831369
+  epoch 36: train NMSE 0.699439  val NMSE 0.831223
+  epoch 37: train NMSE 0.701720  val NMSE 0.831093
+  epoch 38: train NMSE 0.703012  val NMSE 0.830720
+  epoch 39: train NMSE 0.698684  val NMSE 0.830826
+  epoch 40: train NMSE 0.701835  val NMSE 0.830588
+  epoch 41: train NMSE 0.700043  val NMSE 0.830609
+  epoch 42: train NMSE 0.697782  val NMSE 0.830758
+  epoch 43: train NMSE 0.704206  val NMSE 0.830461
+  epoch 44: train NMSE 0.701076  val NMSE 0.830276
+  epoch 45: train NMSE 0.705035  val NMSE 0.830585
+  epoch 46: train NMSE 0.698601  val NMSE 0.831048
+  epoch 47: train NMSE 0.693820  val NMSE 0.831088
+  epoch 48: train NMSE 0.699389  val NMSE 0.831116
+  epoch 49: train NMSE 0.701671  val NMSE 0.831087
+  epoch 50: train NMSE 0.699201  val NMSE 0.831197
+  epoch 51: train NMSE 0.698776  val NMSE 0.831388
+  epoch 52: train NMSE 0.700992  val NMSE 0.831433
+  epoch 53: train NMSE 0.700139  val NMSE 0.831435
+  epoch 54: train NMSE 0.704513  val NMSE 0.831629
+  epoch 55: train NMSE 0.701247  val NMSE 0.831385
+  epoch 56: train NMSE 0.699789  val NMSE 0.831436
+  epoch 57: train NMSE 0.700955  val NMSE 0.831350
+  epoch 58: train NMSE 0.695231  val NMSE 0.831360
+  epoch 59: train NMSE 0.698858  val NMSE 0.830842
+  epoch 60: train NMSE 0.702337  val NMSE 0.830367
+  epoch 61: train NMSE 0.698076  val NMSE 0.830369
+  epoch 62: train NMSE 0.702509  val NMSE 0.830570
+  epoch 63: train NMSE 0.702625  val NMSE 0.830973
+  epoch 64: train NMSE 0.698769  val NMSE 0.831252
+  epoch 65: train NMSE 0.698789  val NMSE 0.831456
+  epoch 66: train NMSE 0.702549  val NMSE 0.831543
+  epoch 67: train NMSE 0.703801  val NMSE 0.831680
+  epoch 68: train NMSE 0.704939  val NMSE 0.831830
+  epoch 69: train NMSE 0.703643  val NMSE 0.831697
+  epoch 70: train NMSE 0.701978  val NMSE 0.831603
+  epoch 71: train NMSE 0.698111  val NMSE 0.831759
+  epoch 72: train NMSE 0.702297  val NMSE 0.831532
+  epoch 73: train NMSE 0.699368  val NMSE 0.831528
+  epoch 74: train NMSE 0.698406  val NMSE 0.831346
+  early stop at epoch 74 (best val 0.830276)
+  gate val<=0.854: PASS (0.8303 vs PCA 0.8527)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r32_seed43.pt (best val 0.830276 @ epoch 44, stopped 74)
+seed 44
+  PCA@r=32 val NMSE (gate): 0.8527  artifact=ff66d3f9f0e5...
+  t=0 val NMSE (post PCA-init): 0.8527
+  encoder feature std (epoch 1): 0.9961
+  epoch 1: train NMSE 0.701675  val NMSE 0.833649
+  epoch 2: train NMSE 0.704860  val NMSE 0.833143
+  epoch 3: train NMSE 0.703551  val NMSE 0.833015
+  epoch 4: train NMSE 0.705255  val NMSE 0.832879
+  epoch 5: train NMSE 0.703407  val NMSE 0.833156
+  epoch 6: train NMSE 0.707107  val NMSE 0.832984
+  epoch 7: train NMSE 0.704095  val NMSE 0.833049
+  epoch 8: train NMSE 0.702667  val NMSE 0.833074
+  epoch 9: train NMSE 0.700603  val NMSE 0.832984
+  epoch 10: train NMSE 0.701748  val NMSE 0.832838
+  epoch 11: train NMSE 0.703305  val NMSE 0.832473
+  epoch 12: train NMSE 0.708660  val NMSE 0.832293
+  epoch 13: train NMSE 0.703683  val NMSE 0.832329
+  epoch 14: train NMSE 0.698930  val NMSE 0.832508
+  epoch 15: train NMSE 0.700475  val NMSE 0.832439
+  epoch 16: train NMSE 0.702364  val NMSE 0.832331
+  epoch 17: train NMSE 0.701240  val NMSE 0.832283
+  epoch 18: train NMSE 0.706927  val NMSE 0.832153
+  epoch 19: train NMSE 0.698821  val NMSE 0.831874
+  epoch 20: train NMSE 0.697733  val NMSE 0.831654
+  epoch 21: train NMSE 0.699390  val NMSE 0.831624
+  epoch 22: train NMSE 0.702108  val NMSE 0.831823
+  epoch 23: train NMSE 0.701380  val NMSE 0.831863
+  epoch 24: train NMSE 0.700763  val NMSE 0.832260
+  epoch 25: train NMSE 0.702136  val NMSE 0.832068
+  epoch 26: train NMSE 0.706425  val NMSE 0.831965
+  epoch 27: train NMSE 0.696986  val NMSE 0.832000
+  epoch 28: train NMSE 0.699607  val NMSE 0.831921
+  epoch 29: train NMSE 0.703113  val NMSE 0.831999
+  epoch 30: train NMSE 0.701750  val NMSE 0.831865
+  epoch 31: train NMSE 0.695864  val NMSE 0.831568
+  epoch 32: train NMSE 0.703147  val NMSE 0.831156
+  epoch 33: train NMSE 0.700389  val NMSE 0.831029
+  epoch 34: train NMSE 0.700612  val NMSE 0.831124
+  epoch 35: train NMSE 0.701291  val NMSE 0.831132
+  epoch 36: train NMSE 0.704893  val NMSE 0.831211
+  epoch 37: train NMSE 0.702887  val NMSE 0.831909
+  epoch 38: train NMSE 0.698257  val NMSE 0.832251
+  epoch 39: train NMSE 0.697809  val NMSE 0.832266
+  epoch 40: train NMSE 0.697912  val NMSE 0.832361
+  epoch 41: train NMSE 0.697440  val NMSE 0.832134
+  epoch 42: train NMSE 0.698506  val NMSE 0.832383
+  epoch 43: train NMSE 0.703971  val NMSE 0.832295
+  epoch 44: train NMSE 0.700617  val NMSE 0.832348
+  epoch 45: train NMSE 0.698992  val NMSE 0.832018
+  epoch 46: train NMSE 0.702447  val NMSE 0.831712
+  epoch 47: train NMSE 0.699203  val NMSE 0.831482
+  epoch 48: train NMSE 0.701136  val NMSE 0.831592
+  epoch 49: train NMSE 0.699826  val NMSE 0.831474
+  epoch 50: train NMSE 0.704371  val NMSE 0.831333
+  epoch 51: train NMSE 0.699822  val NMSE 0.831317
+  epoch 52: train NMSE 0.706645  val NMSE 0.831409
+  epoch 53: train NMSE 0.703444  val NMSE 0.832063
+  epoch 54: train NMSE 0.700243  val NMSE 0.832400
+  epoch 55: train NMSE 0.701912  val NMSE 0.832488
+  epoch 56: train NMSE 0.699364  val NMSE 0.832455
+  epoch 57: train NMSE 0.704263  val NMSE 0.832570
+  epoch 58: train NMSE 0.700246  val NMSE 0.832546
+  epoch 59: train NMSE 0.702844  val NMSE 0.832303
+  epoch 60: train NMSE 0.702833  val NMSE 0.832010
+  epoch 61: train NMSE 0.700267  val NMSE 0.832009
+  epoch 62: train NMSE 0.704287  val NMSE 0.832051
+  epoch 63: train NMSE 0.697349  val NMSE 0.832296
+  early stop at epoch 63 (best val 0.831029)
+  gate val<=0.854: PASS (0.8310 vs PCA 0.8527)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r32_seed44.pt (best val 0.831029 @ epoch 33, stopped 63)
+seed 45
+  PCA@r=32 val NMSE (gate): 0.8527  artifact=ff66d3f9f0e5...
+  t=0 val NMSE (post PCA-init): 0.8527
+  encoder feature std (epoch 1): 0.9958
+  epoch 1: train NMSE 0.704489  val NMSE 0.833677
+  epoch 2: train NMSE 0.701690  val NMSE 0.833501
+  epoch 3: train NMSE 0.702005  val NMSE 0.833139
+  epoch 4: train NMSE 0.706428  val NMSE 0.832654
+  epoch 5: train NMSE 0.704491  val NMSE 0.832794
+  epoch 6: train NMSE 0.703219  val NMSE 0.832582
+  epoch 7: train NMSE 0.701616  val NMSE 0.832531
+  epoch 8: train NMSE 0.702470  val NMSE 0.832416
+  epoch 9: train NMSE 0.705034  val NMSE 0.832370
+  epoch 10: train NMSE 0.697571  val NMSE 0.832231
+  epoch 11: train NMSE 0.703874  val NMSE 0.832047
+  epoch 12: train NMSE 0.703183  val NMSE 0.832100
+  epoch 13: train NMSE 0.703842  val NMSE 0.832349
+  epoch 14: train NMSE 0.700106  val NMSE 0.832180
+  epoch 15: train NMSE 0.705736  val NMSE 0.832142
+  epoch 16: train NMSE 0.702168  val NMSE 0.832047
+  epoch 17: train NMSE 0.703093  val NMSE 0.832186
+  epoch 18: train NMSE 0.700837  val NMSE 0.832373
+  epoch 19: train NMSE 0.703256  val NMSE 0.832853
+  epoch 20: train NMSE 0.700351  val NMSE 0.832892
+  epoch 21: train NMSE 0.702383  val NMSE 0.833043
+  epoch 22: train NMSE 0.701729  val NMSE 0.832846
+  epoch 23: train NMSE 0.703524  val NMSE 0.832565
+  epoch 24: train NMSE 0.700456  val NMSE 0.832487
+  epoch 25: train NMSE 0.706234  val NMSE 0.832137
+  epoch 26: train NMSE 0.704322  val NMSE 0.831946
+  epoch 27: train NMSE 0.703391  val NMSE 0.831867
+  epoch 28: train NMSE 0.703722  val NMSE 0.831895
+  epoch 29: train NMSE 0.700629  val NMSE 0.831735
+  epoch 30: train NMSE 0.701574  val NMSE 0.832005
+  epoch 31: train NMSE 0.695804  val NMSE 0.832107
+  epoch 32: train NMSE 0.701912  val NMSE 0.831899
+  epoch 33: train NMSE 0.701688  val NMSE 0.831950
+  epoch 34: train NMSE 0.704269  val NMSE 0.832017
+  epoch 35: train NMSE 0.697528  val NMSE 0.832270
+  epoch 36: train NMSE 0.700764  val NMSE 0.831946
+  epoch 37: train NMSE 0.702342  val NMSE 0.831666
+  epoch 38: train NMSE 0.695751  val NMSE 0.831369
+  epoch 39: train NMSE 0.701248  val NMSE 0.830925
+  epoch 40: train NMSE 0.701010  val NMSE 0.830943
+  epoch 41: train NMSE 0.699119  val NMSE 0.831214
+  epoch 42: train NMSE 0.696206  val NMSE 0.830834
+  epoch 43: train NMSE 0.704025  val NMSE 0.830359
+  epoch 44: train NMSE 0.700461  val NMSE 0.830350
+  epoch 45: train NMSE 0.699653  val NMSE 0.830712
+  epoch 46: train NMSE 0.700046  val NMSE 0.830777
+  epoch 47: train NMSE 0.699275  val NMSE 0.831016
+  epoch 48: train NMSE 0.697507  val NMSE 0.831430
+  epoch 49: train NMSE 0.699759  val NMSE 0.831491
+  epoch 50: train NMSE 0.701521  val NMSE 0.831807
+  epoch 51: train NMSE 0.699605  val NMSE 0.832042
+  epoch 52: train NMSE 0.697836  val NMSE 0.832119
+  epoch 53: train NMSE 0.698211  val NMSE 0.831946
+  epoch 54: train NMSE 0.705606  val NMSE 0.831759
+  epoch 55: train NMSE 0.700164  val NMSE 0.831796
+  epoch 56: train NMSE 0.700667  val NMSE 0.831493
+  epoch 57: train NMSE 0.700968  val NMSE 0.831295
+  epoch 58: train NMSE 0.704047  val NMSE 0.831607
+  epoch 59: train NMSE 0.703522  val NMSE 0.831642
+  epoch 60: train NMSE 0.700307  val NMSE 0.831738
+  epoch 61: train NMSE 0.703629  val NMSE 0.831915
+  epoch 62: train NMSE 0.701721  val NMSE 0.832255
+  epoch 63: train NMSE 0.699811  val NMSE 0.832384
+  epoch 64: train NMSE 0.703797  val NMSE 0.832011
+  epoch 65: train NMSE 0.706619  val NMSE 0.831891
+  epoch 66: train NMSE 0.695724  val NMSE 0.832093
+  epoch 67: train NMSE 0.697711  val NMSE 0.832032
+  epoch 68: train NMSE 0.699586  val NMSE 0.831840
+  epoch 69: train NMSE 0.701963  val NMSE 0.831806
+  epoch 70: train NMSE 0.702265  val NMSE 0.832326
+  epoch 71: train NMSE 0.698876  val NMSE 0.832627
+  epoch 72: train NMSE 0.699073  val NMSE 0.832907
+  epoch 73: train NMSE 0.702582  val NMSE 0.832870
+  epoch 74: train NMSE 0.701702  val NMSE 0.832816
+  early stop at epoch 74 (best val 0.830350)
+  gate val<=0.854: PASS (0.8303 vs PCA 0.8527)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r32_seed45.pt (best val 0.830350 @ epoch 44, stopped 74)
+seed 46
+  PCA@r=32 val NMSE (gate): 0.8527  artifact=ff66d3f9f0e5...
+  t=0 val NMSE (post PCA-init): 0.8527
+  encoder feature std (epoch 1): 0.9951
+  epoch 1: train NMSE 0.702122  val NMSE 0.833655
+  epoch 2: train NMSE 0.708347  val NMSE 0.833111
+  epoch 3: train NMSE 0.702224  val NMSE 0.832890
+  epoch 4: train NMSE 0.702737  val NMSE 0.832687
+  epoch 5: train NMSE 0.700853  val NMSE 0.832916
+  epoch 6: train NMSE 0.701952  val NMSE 0.832668
+  epoch 7: train NMSE 0.705188  val NMSE 0.832189
+  epoch 8: train NMSE 0.702116  val NMSE 0.831989
+  epoch 9: train NMSE 0.700696  val NMSE 0.832512
+  epoch 10: train NMSE 0.700312  val NMSE 0.832297
+  epoch 11: train NMSE 0.702313  val NMSE 0.831876
+  epoch 12: train NMSE 0.696772  val NMSE 0.831789
+  epoch 13: train NMSE 0.701519  val NMSE 0.831742
+  epoch 14: train NMSE 0.702420  val NMSE 0.831326
+  epoch 15: train NMSE 0.700595  val NMSE 0.831380
+  epoch 16: train NMSE 0.705637  val NMSE 0.831695
+  epoch 17: train NMSE 0.697526  val NMSE 0.831730
+  epoch 18: train NMSE 0.700120  val NMSE 0.831583
+  epoch 19: train NMSE 0.702357  val NMSE 0.831693
+  epoch 20: train NMSE 0.698517  val NMSE 0.831458
+  epoch 21: train NMSE 0.703642  val NMSE 0.831318
+  epoch 22: train NMSE 0.701047  val NMSE 0.831357
+  epoch 23: train NMSE 0.699748  val NMSE 0.831331
+  epoch 24: train NMSE 0.701560  val NMSE 0.831365
+  epoch 25: train NMSE 0.702560  val NMSE 0.831377
+  epoch 26: train NMSE 0.707326  val NMSE 0.831012
+  epoch 27: train NMSE 0.706903  val NMSE 0.831177
+  epoch 28: train NMSE 0.704519  val NMSE 0.831591
+  epoch 29: train NMSE 0.701009  val NMSE 0.831827
+  epoch 30: train NMSE 0.699655  val NMSE 0.831606
+  epoch 31: train NMSE 0.704950  val NMSE 0.831381
+  epoch 32: train NMSE 0.703687  val NMSE 0.831403
+  epoch 33: train NMSE 0.704061  val NMSE 0.831542
+  epoch 34: train NMSE 0.698808  val NMSE 0.831779
+  epoch 35: train NMSE 0.700510  val NMSE 0.831804
+  epoch 36: train NMSE 0.698717  val NMSE 0.831687
+  epoch 37: train NMSE 0.705371  val NMSE 0.831761
+  epoch 38: train NMSE 0.700551  val NMSE 0.832174
+  epoch 39: train NMSE 0.703511  val NMSE 0.832232
+  epoch 40: train NMSE 0.706834  val NMSE 0.832078
+  epoch 41: train NMSE 0.702493  val NMSE 0.832293
+  epoch 42: train NMSE 0.705887  val NMSE 0.832127
+  epoch 43: train NMSE 0.702555  val NMSE 0.832071
+  epoch 44: train NMSE 0.695956  val NMSE 0.831707
+  epoch 45: train NMSE 0.699526  val NMSE 0.831479
+  epoch 46: train NMSE 0.701475  val NMSE 0.831391
+  epoch 47: train NMSE 0.698154  val NMSE 0.831537
+  epoch 48: train NMSE 0.705060  val NMSE 0.831597
+  epoch 49: train NMSE 0.700066  val NMSE 0.831630
+  epoch 50: train NMSE 0.695593  val NMSE 0.831883
+  epoch 51: train NMSE 0.701291  val NMSE 0.831715
+  epoch 52: train NMSE 0.693207  val NMSE 0.831435
+  epoch 53: train NMSE 0.698945  val NMSE 0.831339
+  epoch 54: train NMSE 0.703227  val NMSE 0.831064
+  epoch 55: train NMSE 0.698022  val NMSE 0.831192
+  epoch 56: train NMSE 0.702341  val NMSE 0.830641
+  epoch 57: train NMSE 0.696881  val NMSE 0.830743
+  epoch 58: train NMSE 0.702265  val NMSE 0.830845
+  epoch 59: train NMSE 0.704396  val NMSE 0.831070
+  epoch 60: train NMSE 0.697219  val NMSE 0.831783
+  epoch 61: train NMSE 0.704979  val NMSE 0.832139
+  epoch 62: train NMSE 0.698720  val NMSE 0.831980
+  epoch 63: train NMSE 0.702328  val NMSE 0.831696
+  epoch 64: train NMSE 0.701933  val NMSE 0.831480
+  epoch 65: train NMSE 0.700428  val NMSE 0.831388
+  epoch 66: train NMSE 0.696735  val NMSE 0.831724
+  epoch 67: train NMSE 0.702332  val NMSE 0.831083
+  epoch 68: train NMSE 0.701089  val NMSE 0.830931
+  epoch 69: train NMSE 0.702573  val NMSE 0.830940
+  epoch 70: train NMSE 0.697414  val NMSE 0.830867
+  epoch 71: train NMSE 0.702430  val NMSE 0.830293
+  epoch 72: train NMSE 0.706237  val NMSE 0.830401
+  epoch 73: train NMSE 0.702632  val NMSE 0.830371
+  epoch 74: train NMSE 0.704141  val NMSE 0.830887
+  epoch 75: train NMSE 0.697338  val NMSE 0.830783
+  epoch 76: train NMSE 0.701591  val NMSE 0.830959
+  epoch 77: train NMSE 0.700750  val NMSE 0.830834
+  epoch 78: train NMSE 0.697938  val NMSE 0.830732
+  epoch 79: train NMSE 0.702450  val NMSE 0.830621
+  epoch 80: train NMSE 0.704542  val NMSE 0.830849
+  epoch 81: train NMSE 0.698225  val NMSE 0.831460
+  epoch 82: train NMSE 0.704977  val NMSE 0.831750
+  epoch 83: train NMSE 0.700904  val NMSE 0.831921
+  epoch 84: train NMSE 0.698485  val NMSE 0.832232
+  epoch 85: train NMSE 0.697583  val NMSE 0.832174
+  epoch 86: train NMSE 0.701208  val NMSE 0.831980
+  epoch 87: train NMSE 0.700360  val NMSE 0.831990
+  epoch 88: train NMSE 0.700401  val NMSE 0.831691
+  epoch 89: train NMSE 0.698106  val NMSE 0.831646
+  epoch 90: train NMSE 0.697867  val NMSE 0.831911
+  epoch 91: train NMSE 0.703444  val NMSE 0.831930
+  epoch 92: train NMSE 0.701137  val NMSE 0.832093
+  epoch 93: train NMSE 0.700342  val NMSE 0.832150
+  epoch 94: train NMSE 0.701458  val NMSE 0.832274
+  epoch 95: train NMSE 0.698980  val NMSE 0.832204
+  epoch 96: train NMSE 0.699874  val NMSE 0.832293
+  epoch 97: train NMSE 0.700646  val NMSE 0.832081
+  epoch 98: train NMSE 0.702962  val NMSE 0.831947
+  epoch 99: train NMSE 0.701059  val NMSE 0.832132
+  epoch 100: train NMSE 0.694825  val NMSE 0.832226
+  epoch 101: train NMSE 0.700286  val NMSE 0.831586
+  early stop at epoch 101 (best val 0.830293)
+  gate val<=0.854: PASS (0.8303 vs PCA 0.8527)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r32_seed46.pt (best val 0.830293 @ epoch 71, stopped 101)
+latent_dim=64
+seed 42
+  PCA@r=64 val NMSE (gate): 0.7834  artifact=b211328a23e5...
+  t=0 val NMSE (post PCA-init): 0.7834
+  encoder feature std (epoch 1): 0.9950
+  epoch 1: train NMSE 0.540511  val NMSE 0.752485
+  epoch 2: train NMSE 0.540868  val NMSE 0.752024
+  epoch 3: train NMSE 0.538631  val NMSE 0.751661
+  epoch 4: train NMSE 0.540385  val NMSE 0.751297
+  epoch 5: train NMSE 0.532356  val NMSE 0.751136
+  epoch 6: train NMSE 0.537357  val NMSE 0.751312
+  epoch 7: train NMSE 0.533530  val NMSE 0.750751
+  epoch 8: train NMSE 0.539121  val NMSE 0.750874
+  epoch 9: train NMSE 0.535723  val NMSE 0.750219
+  epoch 10: train NMSE 0.532477  val NMSE 0.749931
+  epoch 11: train NMSE 0.538477  val NMSE 0.749684
+  epoch 12: train NMSE 0.536423  val NMSE 0.749820
+  epoch 13: train NMSE 0.533873  val NMSE 0.749634
+  epoch 14: train NMSE 0.537527  val NMSE 0.749326
+  epoch 15: train NMSE 0.537084  val NMSE 0.749209
+  epoch 16: train NMSE 0.535799  val NMSE 0.749291
+  epoch 17: train NMSE 0.539859  val NMSE 0.749484
+  epoch 18: train NMSE 0.535167  val NMSE 0.749886
+  epoch 19: train NMSE 0.538906  val NMSE 0.749813
+  epoch 20: train NMSE 0.534233  val NMSE 0.750152
+  epoch 21: train NMSE 0.532785  val NMSE 0.750210
+  epoch 22: train NMSE 0.536701  val NMSE 0.749771
+  epoch 23: train NMSE 0.534459  val NMSE 0.749788
+  epoch 24: train NMSE 0.531411  val NMSE 0.750250
+  epoch 25: train NMSE 0.534926  val NMSE 0.750076
+  epoch 26: train NMSE 0.532002  val NMSE 0.750070
+  epoch 27: train NMSE 0.532869  val NMSE 0.750209
+  epoch 28: train NMSE 0.536349  val NMSE 0.750029
+  epoch 29: train NMSE 0.530603  val NMSE 0.750609
+  epoch 30: train NMSE 0.534220  val NMSE 0.750452
+  epoch 31: train NMSE 0.531323  val NMSE 0.750568
+  epoch 32: train NMSE 0.536122  val NMSE 0.750344
+  epoch 33: train NMSE 0.534948  val NMSE 0.750266
+  epoch 34: train NMSE 0.535872  val NMSE 0.750183
+  epoch 35: train NMSE 0.536209  val NMSE 0.750088
+  epoch 36: train NMSE 0.535231  val NMSE 0.749971
+  epoch 37: train NMSE 0.534479  val NMSE 0.749986
+  epoch 38: train NMSE 0.531589  val NMSE 0.749841
+  epoch 39: train NMSE 0.533056  val NMSE 0.749299
+  epoch 40: train NMSE 0.535520  val NMSE 0.749394
+  epoch 41: train NMSE 0.534404  val NMSE 0.749682
+  epoch 42: train NMSE 0.531920  val NMSE 0.749825
+  epoch 43: train NMSE 0.531702  val NMSE 0.750364
+  epoch 44: train NMSE 0.531189  val NMSE 0.750095
+  epoch 45: train NMSE 0.537206  val NMSE 0.750112
+  early stop at epoch 45 (best val 0.749209)
+  gate val<=0.784: PASS (0.7492 vs PCA 0.7834)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r64_seed42.pt (best val 0.749209 @ epoch 15, stopped 45)
+seed 43
+  PCA@r=64 val NMSE (gate): 0.7834  artifact=b211328a23e5...
+  t=0 val NMSE (post PCA-init): 0.7834
+  encoder feature std (epoch 1): 0.9942
+  epoch 1: train NMSE 0.543476  val NMSE 0.752272
+  epoch 2: train NMSE 0.534867  val NMSE 0.752187
+  epoch 3: train NMSE 0.533611  val NMSE 0.752070
+  epoch 4: train NMSE 0.538947  val NMSE 0.751285
+  epoch 5: train NMSE 0.537001  val NMSE 0.750884
+  epoch 6: train NMSE 0.537727  val NMSE 0.750678
+  epoch 7: train NMSE 0.534470  val NMSE 0.750481
+  epoch 8: train NMSE 0.536045  val NMSE 0.750165
+  epoch 9: train NMSE 0.539620  val NMSE 0.749996
+  epoch 10: train NMSE 0.537787  val NMSE 0.750103
+  epoch 11: train NMSE 0.537270  val NMSE 0.749793
+  epoch 12: train NMSE 0.538972  val NMSE 0.749788
+  epoch 13: train NMSE 0.531921  val NMSE 0.750180
+  epoch 14: train NMSE 0.533977  val NMSE 0.750008
+  epoch 15: train NMSE 0.537424  val NMSE 0.749939
+  epoch 16: train NMSE 0.536720  val NMSE 0.749663
+  epoch 17: train NMSE 0.531848  val NMSE 0.749681
+  epoch 18: train NMSE 0.533254  val NMSE 0.749290
+  epoch 19: train NMSE 0.534138  val NMSE 0.749542
+  epoch 20: train NMSE 0.537124  val NMSE 0.749187
+  epoch 21: train NMSE 0.533800  val NMSE 0.749098
+  epoch 22: train NMSE 0.532190  val NMSE 0.749463
+  epoch 23: train NMSE 0.530909  val NMSE 0.749533
+  epoch 24: train NMSE 0.534632  val NMSE 0.749146
+  epoch 25: train NMSE 0.535919  val NMSE 0.748876
+  epoch 26: train NMSE 0.539410  val NMSE 0.748834
+  epoch 27: train NMSE 0.534348  val NMSE 0.749281
+  epoch 28: train NMSE 0.536914  val NMSE 0.749506
+  epoch 29: train NMSE 0.535486  val NMSE 0.749982
+  epoch 30: train NMSE 0.532964  val NMSE 0.750203
+  epoch 31: train NMSE 0.536605  val NMSE 0.750246
+  epoch 32: train NMSE 0.535586  val NMSE 0.750278
+  epoch 33: train NMSE 0.533577  val NMSE 0.750558
+  epoch 34: train NMSE 0.535239  val NMSE 0.750680
+  epoch 35: train NMSE 0.532107  val NMSE 0.750974
+  epoch 36: train NMSE 0.533111  val NMSE 0.750721
+  epoch 37: train NMSE 0.531853  val NMSE 0.750614
+  epoch 38: train NMSE 0.533855  val NMSE 0.750319
+  epoch 39: train NMSE 0.534829  val NMSE 0.750311
+  epoch 40: train NMSE 0.533230  val NMSE 0.750192
+  epoch 41: train NMSE 0.534945  val NMSE 0.750336
+  epoch 42: train NMSE 0.530898  val NMSE 0.750341
+  epoch 43: train NMSE 0.531510  val NMSE 0.750659
+  epoch 44: train NMSE 0.536211  val NMSE 0.750655
+  epoch 45: train NMSE 0.534018  val NMSE 0.750447
+  epoch 46: train NMSE 0.532893  val NMSE 0.750594
+  epoch 47: train NMSE 0.530953  val NMSE 0.750667
+  epoch 48: train NMSE 0.532954  val NMSE 0.750376
+  epoch 49: train NMSE 0.532258  val NMSE 0.750792
+  epoch 50: train NMSE 0.535799  val NMSE 0.750723
+  epoch 51: train NMSE 0.534346  val NMSE 0.751202
+  epoch 52: train NMSE 0.533489  val NMSE 0.751473
+  epoch 53: train NMSE 0.535361  val NMSE 0.751820
+  epoch 54: train NMSE 0.536149  val NMSE 0.751868
+  epoch 55: train NMSE 0.533471  val NMSE 0.751339
+  epoch 56: train NMSE 0.532720  val NMSE 0.751665
+  early stop at epoch 56 (best val 0.748834)
+  gate val<=0.784: PASS (0.7488 vs PCA 0.7834)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r64_seed43.pt (best val 0.748834 @ epoch 26, stopped 56)
+seed 44
+  PCA@r=64 val NMSE (gate): 0.7834  artifact=b211328a23e5...
+  t=0 val NMSE (post PCA-init): 0.7834
+  encoder feature std (epoch 1): 0.9955
+  epoch 1: train NMSE 0.539085  val NMSE 0.752788
+  epoch 2: train NMSE 0.538389  val NMSE 0.752140
+  epoch 3: train NMSE 0.539304  val NMSE 0.751853
+  epoch 4: train NMSE 0.534659  val NMSE 0.751337
+  epoch 5: train NMSE 0.536873  val NMSE 0.750828
+  epoch 6: train NMSE 0.536573  val NMSE 0.750308
+  epoch 7: train NMSE 0.539916  val NMSE 0.750073
+  epoch 8: train NMSE 0.540337  val NMSE 0.749965
+  epoch 9: train NMSE 0.533697  val NMSE 0.749960
+  epoch 10: train NMSE 0.538542  val NMSE 0.749888
+  epoch 11: train NMSE 0.540981  val NMSE 0.750037
+  epoch 12: train NMSE 0.533514  val NMSE 0.750193
+  epoch 13: train NMSE 0.532599  val NMSE 0.749963
+  epoch 14: train NMSE 0.537705  val NMSE 0.749807
+  epoch 15: train NMSE 0.537536  val NMSE 0.749770
+  epoch 16: train NMSE 0.537722  val NMSE 0.749802
+  epoch 17: train NMSE 0.533772  val NMSE 0.750019
+  epoch 18: train NMSE 0.534931  val NMSE 0.749991
+  epoch 19: train NMSE 0.532607  val NMSE 0.749946
+  epoch 20: train NMSE 0.538103  val NMSE 0.749684
+  epoch 21: train NMSE 0.534688  val NMSE 0.750118
+  epoch 22: train NMSE 0.535181  val NMSE 0.750149
+  epoch 23: train NMSE 0.531629  val NMSE 0.749912
+  epoch 24: train NMSE 0.533357  val NMSE 0.749659
+  epoch 25: train NMSE 0.535859  val NMSE 0.749501
+  epoch 26: train NMSE 0.528688  val NMSE 0.749665
+  epoch 27: train NMSE 0.533280  val NMSE 0.749438
+  epoch 28: train NMSE 0.535615  val NMSE 0.749447
+  epoch 29: train NMSE 0.533271  val NMSE 0.749765
+  epoch 30: train NMSE 0.531202  val NMSE 0.749865
+  epoch 31: train NMSE 0.533198  val NMSE 0.749752
+  epoch 32: train NMSE 0.534367  val NMSE 0.749965
+  epoch 33: train NMSE 0.536984  val NMSE 0.750039
+  epoch 34: train NMSE 0.529385  val NMSE 0.750389
+  epoch 35: train NMSE 0.533783  val NMSE 0.750369
+  epoch 36: train NMSE 0.538002  val NMSE 0.750267
+  epoch 37: train NMSE 0.532257  val NMSE 0.750285
+  epoch 38: train NMSE 0.531114  val NMSE 0.750436
+  epoch 39: train NMSE 0.534762  val NMSE 0.750450
+  epoch 40: train NMSE 0.532607  val NMSE 0.750537
+  epoch 41: train NMSE 0.531487  val NMSE 0.750291
+  epoch 42: train NMSE 0.533205  val NMSE 0.749744
+  epoch 43: train NMSE 0.535825  val NMSE 0.749770
+  epoch 44: train NMSE 0.535449  val NMSE 0.749181
+  epoch 45: train NMSE 0.536248  val NMSE 0.749816
+  epoch 46: train NMSE 0.533461  val NMSE 0.750234
+  epoch 47: train NMSE 0.536163  val NMSE 0.750300
+  epoch 48: train NMSE 0.532096  val NMSE 0.750328
+  epoch 49: train NMSE 0.533241  val NMSE 0.750511
+  epoch 50: train NMSE 0.534952  val NMSE 0.750435
+  epoch 51: train NMSE 0.531896  val NMSE 0.750184
+  epoch 52: train NMSE 0.532127  val NMSE 0.750357
+  epoch 53: train NMSE 0.537283  val NMSE 0.750089
+  epoch 54: train NMSE 0.540683  val NMSE 0.750177
+  epoch 55: train NMSE 0.536390  val NMSE 0.750641
+  epoch 56: train NMSE 0.536463  val NMSE 0.751257
+  epoch 57: train NMSE 0.533382  val NMSE 0.751286
+  epoch 58: train NMSE 0.533525  val NMSE 0.751444
+  epoch 59: train NMSE 0.533757  val NMSE 0.751128
+  epoch 60: train NMSE 0.535323  val NMSE 0.751098
+  epoch 61: train NMSE 0.531688  val NMSE 0.750991
+  epoch 62: train NMSE 0.533538  val NMSE 0.751027
+  epoch 63: train NMSE 0.532938  val NMSE 0.751388
+  epoch 64: train NMSE 0.532238  val NMSE 0.751340
+  epoch 65: train NMSE 0.535190  val NMSE 0.751055
+  epoch 66: train NMSE 0.532779  val NMSE 0.751140
+  epoch 67: train NMSE 0.534454  val NMSE 0.751068
+  epoch 68: train NMSE 0.536104  val NMSE 0.751187
+  epoch 69: train NMSE 0.532708  val NMSE 0.751226
+  epoch 70: train NMSE 0.532973  val NMSE 0.751364
+  epoch 71: train NMSE 0.534857  val NMSE 0.751290
+  epoch 72: train NMSE 0.536209  val NMSE 0.751124
+  epoch 73: train NMSE 0.534048  val NMSE 0.751229
+  epoch 74: train NMSE 0.532664  val NMSE 0.751169
+  early stop at epoch 74 (best val 0.749181)
+  gate val<=0.784: PASS (0.7492 vs PCA 0.7834)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r64_seed44.pt (best val 0.749181 @ epoch 44, stopped 74)
+seed 45
+  PCA@r=64 val NMSE (gate): 0.7834  artifact=b211328a23e5...
+  t=0 val NMSE (post PCA-init): 0.7834
+  encoder feature std (epoch 1): 0.9947
+  epoch 1: train NMSE 0.538191  val NMSE 0.752552
+  epoch 2: train NMSE 0.535851  val NMSE 0.752327
+  epoch 3: train NMSE 0.535815  val NMSE 0.751720
+  epoch 4: train NMSE 0.535757  val NMSE 0.751260
+  epoch 5: train NMSE 0.542282  val NMSE 0.750938
+  epoch 6: train NMSE 0.542559  val NMSE 0.750960
+  epoch 7: train NMSE 0.537722  val NMSE 0.751359
+  epoch 8: train NMSE 0.534926  val NMSE 0.751319
+  epoch 9: train NMSE 0.533689  val NMSE 0.751387
+  epoch 10: train NMSE 0.535055  val NMSE 0.750968
+  epoch 11: train NMSE 0.532371  val NMSE 0.750638
+  epoch 12: train NMSE 0.537750  val NMSE 0.750304
+  epoch 13: train NMSE 0.539387  val NMSE 0.749953
+  epoch 14: train NMSE 0.532992  val NMSE 0.750121
+  epoch 15: train NMSE 0.533592  val NMSE 0.750107
+  epoch 16: train NMSE 0.540374  val NMSE 0.749875
+  epoch 17: train NMSE 0.535604  val NMSE 0.749845
+  epoch 18: train NMSE 0.535525  val NMSE 0.750007
+  epoch 19: train NMSE 0.534734  val NMSE 0.750355
+  epoch 20: train NMSE 0.535150  val NMSE 0.750472
+  epoch 21: train NMSE 0.535929  val NMSE 0.750476
+  epoch 22: train NMSE 0.534807  val NMSE 0.750821
+  epoch 23: train NMSE 0.532525  val NMSE 0.750774
+  epoch 24: train NMSE 0.536922  val NMSE 0.750517
+  epoch 25: train NMSE 0.530879  val NMSE 0.750512
+  epoch 26: train NMSE 0.535100  val NMSE 0.750422
+  epoch 27: train NMSE 0.533860  val NMSE 0.750317
+  epoch 28: train NMSE 0.536274  val NMSE 0.750388
+  epoch 29: train NMSE 0.530694  val NMSE 0.750632
+  epoch 30: train NMSE 0.533341  val NMSE 0.750334
+  epoch 31: train NMSE 0.535414  val NMSE 0.750102
+  epoch 32: train NMSE 0.528988  val NMSE 0.749669
+  epoch 33: train NMSE 0.533545  val NMSE 0.748910
+  epoch 34: train NMSE 0.533897  val NMSE 0.747997
+  epoch 35: train NMSE 0.531313  val NMSE 0.747790
+  epoch 36: train NMSE 0.536456  val NMSE 0.747893
+  epoch 37: train NMSE 0.534746  val NMSE 0.747856
+  epoch 38: train NMSE 0.533449  val NMSE 0.748221
+  epoch 39: train NMSE 0.533406  val NMSE 0.748467
+  epoch 40: train NMSE 0.534135  val NMSE 0.748992
+  epoch 41: train NMSE 0.533746  val NMSE 0.749275
+  epoch 42: train NMSE 0.534714  val NMSE 0.749473
+  epoch 43: train NMSE 0.534434  val NMSE 0.749478
+  epoch 44: train NMSE 0.530283  val NMSE 0.750087
+  epoch 45: train NMSE 0.534083  val NMSE 0.749878
+  epoch 46: train NMSE 0.529354  val NMSE 0.750025
+  epoch 47: train NMSE 0.532690  val NMSE 0.750137
+  epoch 48: train NMSE 0.532701  val NMSE 0.750284
+  epoch 49: train NMSE 0.537023  val NMSE 0.749953
+  epoch 50: train NMSE 0.533834  val NMSE 0.750078
+  epoch 51: train NMSE 0.537754  val NMSE 0.749781
+  epoch 52: train NMSE 0.531026  val NMSE 0.749857
+  epoch 53: train NMSE 0.529507  val NMSE 0.749891
+  epoch 54: train NMSE 0.533671  val NMSE 0.750251
+  epoch 55: train NMSE 0.532871  val NMSE 0.750202
+  epoch 56: train NMSE 0.533068  val NMSE 0.749970
+  epoch 57: train NMSE 0.534131  val NMSE 0.750216
+  epoch 58: train NMSE 0.532341  val NMSE 0.750578
+  epoch 59: train NMSE 0.534796  val NMSE 0.750216
+  epoch 60: train NMSE 0.533102  val NMSE 0.750210
+  epoch 61: train NMSE 0.539089  val NMSE 0.750632
+  epoch 62: train NMSE 0.534695  val NMSE 0.750709
+  epoch 63: train NMSE 0.529677  val NMSE 0.750658
+  epoch 64: train NMSE 0.534152  val NMSE 0.750485
+  epoch 65: train NMSE 0.536011  val NMSE 0.750527
+  early stop at epoch 65 (best val 0.747790)
+  gate val<=0.784: PASS (0.7478 vs PCA 0.7834)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r64_seed45.pt (best val 0.747790 @ epoch 35, stopped 65)
+seed 46
+  PCA@r=64 val NMSE (gate): 0.7834  artifact=b211328a23e5...
+  t=0 val NMSE (post PCA-init): 0.7834
+  encoder feature std (epoch 1): 0.9942
+  epoch 1: train NMSE 0.541007  val NMSE 0.752534
+  epoch 2: train NMSE 0.533640  val NMSE 0.752137
+  epoch 3: train NMSE 0.538678  val NMSE 0.751488
+  epoch 4: train NMSE 0.537127  val NMSE 0.750814
+  epoch 5: train NMSE 0.537031  val NMSE 0.750269
+  epoch 6: train NMSE 0.541517  val NMSE 0.750077
+  epoch 7: train NMSE 0.534204  val NMSE 0.749868
+  epoch 8: train NMSE 0.537875  val NMSE 0.749176
+  epoch 9: train NMSE 0.531753  val NMSE 0.749303
+  epoch 10: train NMSE 0.535711  val NMSE 0.749253
+  epoch 11: train NMSE 0.536537  val NMSE 0.749166
+  epoch 12: train NMSE 0.533812  val NMSE 0.748819
+  epoch 13: train NMSE 0.537475  val NMSE 0.749015
+  epoch 14: train NMSE 0.539482  val NMSE 0.748970
+  epoch 15: train NMSE 0.538130  val NMSE 0.749522
+  epoch 16: train NMSE 0.540239  val NMSE 0.749773
+  epoch 17: train NMSE 0.534775  val NMSE 0.749759
+  epoch 18: train NMSE 0.534039  val NMSE 0.750470
+  epoch 19: train NMSE 0.534677  val NMSE 0.750690
+  epoch 20: train NMSE 0.532560  val NMSE 0.751085
+  epoch 21: train NMSE 0.535323  val NMSE 0.750738
+  epoch 22: train NMSE 0.535907  val NMSE 0.750754
+  epoch 23: train NMSE 0.534982  val NMSE 0.750622
+  epoch 24: train NMSE 0.538193  val NMSE 0.750762
+  epoch 25: train NMSE 0.533464  val NMSE 0.750991
+  epoch 26: train NMSE 0.532617  val NMSE 0.750982
+  epoch 27: train NMSE 0.535132  val NMSE 0.750791
+  epoch 28: train NMSE 0.528269  val NMSE 0.750318
+  epoch 29: train NMSE 0.532795  val NMSE 0.750270
+  epoch 30: train NMSE 0.536256  val NMSE 0.750379
+  epoch 31: train NMSE 0.529172  val NMSE 0.750268
+  epoch 32: train NMSE 0.534118  val NMSE 0.750176
+  epoch 33: train NMSE 0.533001  val NMSE 0.749963
+  epoch 34: train NMSE 0.536875  val NMSE 0.749770
+  epoch 35: train NMSE 0.538158  val NMSE 0.749712
+  epoch 36: train NMSE 0.534169  val NMSE 0.750153
+  epoch 37: train NMSE 0.531432  val NMSE 0.750197
+  epoch 38: train NMSE 0.534916  val NMSE 0.749888
+  epoch 39: train NMSE 0.538163  val NMSE 0.750095
+  epoch 40: train NMSE 0.536274  val NMSE 0.750057
+  epoch 41: train NMSE 0.532837  val NMSE 0.750075
+  epoch 42: train NMSE 0.532233  val NMSE 0.750062
+  early stop at epoch 42 (best val 0.748819)
+  gate val<=0.784: PASS (0.7488 vs PCA 0.7834)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r64_seed46.pt (best val 0.748819 @ epoch 12, stopped 42)
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.6945  artifact=c406bf68a066...
+  t=0 val NMSE (post PCA-init): 0.6945
+  encoder feature std (epoch 1): 0.9950
+  epoch 1: train NMSE 0.316510  val NMSE 0.659483
+  epoch 2: train NMSE 0.315922  val NMSE 0.658914
+  epoch 3: train NMSE 0.316882  val NMSE 0.658013
+  epoch 4: train NMSE 0.315219  val NMSE 0.657545
+  epoch 5: train NMSE 0.314837  val NMSE 0.656847
+  epoch 6: train NMSE 0.312257  val NMSE 0.657203
+  epoch 7: train NMSE 0.313533  val NMSE 0.657177
+  epoch 8: train NMSE 0.312387  val NMSE 0.656921
+  epoch 9: train NMSE 0.313407  val NMSE 0.656777
+  epoch 10: train NMSE 0.311909  val NMSE 0.656529
+  epoch 11: train NMSE 0.310272  val NMSE 0.656583
+  epoch 12: train NMSE 0.312364  val NMSE 0.656477
+  epoch 13: train NMSE 0.313114  val NMSE 0.655978
+  epoch 14: train NMSE 0.310959  val NMSE 0.656358
+  epoch 15: train NMSE 0.311530  val NMSE 0.656111
+  epoch 16: train NMSE 0.309601  val NMSE 0.656106
+  epoch 17: train NMSE 0.311145  val NMSE 0.656250
+  epoch 18: train NMSE 0.310039  val NMSE 0.656497
+  epoch 19: train NMSE 0.310925  val NMSE 0.656554
+  epoch 20: train NMSE 0.308833  val NMSE 0.656710
+  epoch 21: train NMSE 0.309959  val NMSE 0.656874
+  epoch 22: train NMSE 0.308369  val NMSE 0.656715
+  epoch 23: train NMSE 0.309736  val NMSE 0.656528
+  epoch 24: train NMSE 0.310561  val NMSE 0.656709
+  epoch 25: train NMSE 0.309146  val NMSE 0.656943
+  epoch 26: train NMSE 0.312059  val NMSE 0.656518
+  epoch 27: train NMSE 0.311110  val NMSE 0.656872
+  epoch 28: train NMSE 0.310470  val NMSE 0.656762
+  epoch 29: train NMSE 0.310183  val NMSE 0.656949
+  epoch 30: train NMSE 0.309478  val NMSE 0.656687
+  epoch 31: train NMSE 0.311409  val NMSE 0.656152
+  epoch 32: train NMSE 0.310975  val NMSE 0.656279
+  epoch 33: train NMSE 0.308684  val NMSE 0.656598
+  epoch 34: train NMSE 0.308195  val NMSE 0.656369
+  epoch 35: train NMSE 0.308424  val NMSE 0.656473
+  epoch 36: train NMSE 0.307799  val NMSE 0.656631
+  epoch 37: train NMSE 0.308122  val NMSE 0.656772
+  epoch 38: train NMSE 0.308901  val NMSE 0.656876
+  epoch 39: train NMSE 0.310202  val NMSE 0.657650
+  epoch 40: train NMSE 0.308457  val NMSE 0.658273
+  epoch 41: train NMSE 0.307470  val NMSE 0.658365
+  epoch 42: train NMSE 0.308511  val NMSE 0.657421
+  epoch 43: train NMSE 0.305978  val NMSE 0.657777
+  early stop at epoch 43 (best val 0.655978)
+  gate val<=0.695: PASS (0.6560 vs PCA 0.6945)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r128_seed42.pt (best val 0.655978 @ epoch 13, stopped 43)
+seed 43
+  PCA@r=128 val NMSE (gate): 0.6945  artifact=c406bf68a066...
+  t=0 val NMSE (post PCA-init): 0.6945
+  encoder feature std (epoch 1): 0.9939
+  epoch 1: train NMSE 0.317928  val NMSE 0.659512
+  epoch 2: train NMSE 0.318213  val NMSE 0.659244
+  epoch 3: train NMSE 0.314655  val NMSE 0.658510
+  epoch 4: train NMSE 0.319263  val NMSE 0.657592
+  epoch 5: train NMSE 0.315649  val NMSE 0.657863
+  epoch 6: train NMSE 0.313711  val NMSE 0.657772
+  epoch 7: train NMSE 0.313727  val NMSE 0.657709
+  epoch 8: train NMSE 0.313928  val NMSE 0.657593
+  epoch 9: train NMSE 0.313371  val NMSE 0.657459
+  epoch 10: train NMSE 0.312917  val NMSE 0.657603
+  epoch 11: train NMSE 0.310739  val NMSE 0.657468
+  epoch 12: train NMSE 0.314411  val NMSE 0.657106
+  epoch 13: train NMSE 0.309330  val NMSE 0.657420
+  epoch 14: train NMSE 0.310122  val NMSE 0.657160
+  epoch 15: train NMSE 0.310288  val NMSE 0.657103
+  epoch 16: train NMSE 0.310746  val NMSE 0.656949
+  epoch 17: train NMSE 0.309524  val NMSE 0.657553
+  epoch 18: train NMSE 0.308378  val NMSE 0.658171
+  epoch 19: train NMSE 0.310653  val NMSE 0.657646
+  epoch 20: train NMSE 0.309525  val NMSE 0.657189
+  epoch 21: train NMSE 0.311482  val NMSE 0.656751
+  epoch 22: train NMSE 0.308026  val NMSE 0.657255
+  epoch 23: train NMSE 0.311029  val NMSE 0.657220
+  epoch 24: train NMSE 0.310355  val NMSE 0.657631
+  epoch 25: train NMSE 0.310025  val NMSE 0.658118
+  epoch 26: train NMSE 0.309090  val NMSE 0.657727
+  epoch 27: train NMSE 0.307280  val NMSE 0.657187
+  epoch 28: train NMSE 0.310233  val NMSE 0.656575
+  epoch 29: train NMSE 0.308615  val NMSE 0.656519
+  epoch 30: train NMSE 0.309180  val NMSE 0.656586
+  epoch 31: train NMSE 0.308103  val NMSE 0.656547
+  epoch 32: train NMSE 0.310865  val NMSE 0.656271
+  epoch 33: train NMSE 0.308102  val NMSE 0.656488
+  epoch 34: train NMSE 0.308481  val NMSE 0.657495
+  epoch 35: train NMSE 0.308852  val NMSE 0.657753
+  epoch 36: train NMSE 0.310653  val NMSE 0.657841
+  epoch 37: train NMSE 0.308324  val NMSE 0.657650
+  epoch 38: train NMSE 0.308965  val NMSE 0.657528
+  epoch 39: train NMSE 0.307109  val NMSE 0.657679
+  epoch 40: train NMSE 0.308595  val NMSE 0.657728
+  epoch 41: train NMSE 0.311168  val NMSE 0.657814
+  epoch 42: train NMSE 0.310310  val NMSE 0.657594
+  epoch 43: train NMSE 0.309646  val NMSE 0.657153
+  epoch 44: train NMSE 0.310304  val NMSE 0.657268
+  epoch 45: train NMSE 0.309028  val NMSE 0.657462
+  epoch 46: train NMSE 0.309026  val NMSE 0.657712
+  epoch 47: train NMSE 0.308083  val NMSE 0.657761
+  epoch 48: train NMSE 0.308697  val NMSE 0.657661
+  epoch 49: train NMSE 0.307935  val NMSE 0.657683
+  epoch 50: train NMSE 0.306940  val NMSE 0.656851
+  epoch 51: train NMSE 0.308358  val NMSE 0.656550
+  epoch 52: train NMSE 0.308058  val NMSE 0.655708
+  epoch 53: train NMSE 0.308804  val NMSE 0.655828
+  epoch 54: train NMSE 0.309336  val NMSE 0.655694
+  epoch 55: train NMSE 0.307478  val NMSE 0.656394
+  epoch 56: train NMSE 0.310978  val NMSE 0.656398
+  epoch 57: train NMSE 0.306440  val NMSE 0.656849
+  epoch 58: train NMSE 0.308691  val NMSE 0.657073
+  epoch 59: train NMSE 0.308056  val NMSE 0.657672
+  epoch 60: train NMSE 0.307691  val NMSE 0.657115
+  epoch 61: train NMSE 0.310787  val NMSE 0.657586
+  epoch 62: train NMSE 0.305959  val NMSE 0.657569
+  epoch 63: train NMSE 0.307134  val NMSE 0.657689
+  epoch 64: train NMSE 0.307669  val NMSE 0.657611
+  epoch 65: train NMSE 0.308973  val NMSE 0.658240
+  epoch 66: train NMSE 0.307280  val NMSE 0.657804
+  epoch 67: train NMSE 0.307666  val NMSE 0.658210
+  epoch 68: train NMSE 0.307138  val NMSE 0.657432
+  epoch 69: train NMSE 0.309598  val NMSE 0.657813
+  epoch 70: train NMSE 0.308666  val NMSE 0.657398
+  epoch 71: train NMSE 0.308309  val NMSE 0.657917
+  epoch 72: train NMSE 0.308325  val NMSE 0.657629
+  epoch 73: train NMSE 0.307228  val NMSE 0.658185
+  epoch 74: train NMSE 0.308748  val NMSE 0.657893
+  epoch 75: train NMSE 0.309593  val NMSE 0.658056
+  epoch 76: train NMSE 0.306922  val NMSE 0.657797
+  epoch 77: train NMSE 0.308400  val NMSE 0.657935
+  epoch 78: train NMSE 0.307014  val NMSE 0.658362
+  epoch 79: train NMSE 0.306157  val NMSE 0.658100
+  epoch 80: train NMSE 0.306926  val NMSE 0.657524
+  epoch 81: train NMSE 0.306112  val NMSE 0.656821
+  epoch 82: train NMSE 0.305563  val NMSE 0.656877
+  epoch 83: train NMSE 0.309518  val NMSE 0.656623
+  epoch 84: train NMSE 0.306785  val NMSE 0.657118
+  early stop at epoch 84 (best val 0.655694)
+  gate val<=0.695: PASS (0.6557 vs PCA 0.6945)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r128_seed43.pt (best val 0.655694 @ epoch 54, stopped 84)
+seed 44
+  PCA@r=128 val NMSE (gate): 0.6945  artifact=c406bf68a066...
+  t=0 val NMSE (post PCA-init): 0.6945
+  encoder feature std (epoch 1): 0.9951
+  epoch 1: train NMSE 0.314532  val NMSE 0.659636
+  epoch 2: train NMSE 0.318978  val NMSE 0.659117
+  epoch 3: train NMSE 0.311788  val NMSE 0.658462
+  epoch 4: train NMSE 0.316519  val NMSE 0.657406
+  epoch 5: train NMSE 0.315356  val NMSE 0.656963
+  epoch 6: train NMSE 0.317434  val NMSE 0.656716
+  epoch 7: train NMSE 0.314829  val NMSE 0.656217
+  epoch 8: train NMSE 0.312777  val NMSE 0.656051
+  epoch 9: train NMSE 0.311681  val NMSE 0.656028
+  epoch 10: train NMSE 0.313662  val NMSE 0.655869
+  epoch 11: train NMSE 0.308821  val NMSE 0.656100
+  epoch 12: train NMSE 0.312186  val NMSE 0.656030
+  epoch 13: train NMSE 0.312153  val NMSE 0.656568
+  epoch 14: train NMSE 0.311939  val NMSE 0.656621
+  epoch 15: train NMSE 0.310546  val NMSE 0.656074
+  epoch 16: train NMSE 0.313179  val NMSE 0.655788
+  epoch 17: train NMSE 0.311908  val NMSE 0.656234
+  epoch 18: train NMSE 0.310924  val NMSE 0.656637
+  epoch 19: train NMSE 0.310681  val NMSE 0.656696
+  epoch 20: train NMSE 0.310491  val NMSE 0.656787
+  epoch 21: train NMSE 0.308528  val NMSE 0.657102
+  epoch 22: train NMSE 0.309945  val NMSE 0.656450
+  epoch 23: train NMSE 0.310106  val NMSE 0.657251
+  epoch 24: train NMSE 0.309685  val NMSE 0.657324
+  epoch 25: train NMSE 0.310535  val NMSE 0.657089
+  epoch 26: train NMSE 0.308824  val NMSE 0.657226
+  epoch 27: train NMSE 0.310232  val NMSE 0.657781
+  epoch 28: train NMSE 0.309281  val NMSE 0.658379
+  epoch 29: train NMSE 0.308875  val NMSE 0.658135
+  epoch 30: train NMSE 0.310115  val NMSE 0.657927
+  epoch 31: train NMSE 0.308309  val NMSE 0.657602
+  epoch 32: train NMSE 0.309977  val NMSE 0.657152
+  epoch 33: train NMSE 0.309552  val NMSE 0.656895
+  epoch 34: train NMSE 0.308254  val NMSE 0.657043
+  epoch 35: train NMSE 0.307964  val NMSE 0.657637
+  epoch 36: train NMSE 0.308486  val NMSE 0.657868
+  epoch 37: train NMSE 0.308069  val NMSE 0.657804
+  epoch 38: train NMSE 0.307180  val NMSE 0.657404
+  epoch 39: train NMSE 0.308860  val NMSE 0.656846
+  epoch 40: train NMSE 0.308647  val NMSE 0.656522
+  epoch 41: train NMSE 0.307171  val NMSE 0.656793
+  epoch 42: train NMSE 0.309249  val NMSE 0.656922
+  epoch 43: train NMSE 0.309392  val NMSE 0.657058
+  epoch 44: train NMSE 0.306412  val NMSE 0.656864
+  epoch 45: train NMSE 0.309315  val NMSE 0.656692
+  epoch 46: train NMSE 0.308850  val NMSE 0.656460
+  early stop at epoch 46 (best val 0.655788)
+  gate val<=0.695: PASS (0.6558 vs PCA 0.6945)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r128_seed44.pt (best val 0.655788 @ epoch 16, stopped 46)
+seed 45
+  PCA@r=128 val NMSE (gate): 0.6945  artifact=c406bf68a066...
+  t=0 val NMSE (post PCA-init): 0.6945
+  encoder feature std (epoch 1): 0.9947
+  epoch 1: train NMSE 0.320276  val NMSE 0.659714
+  epoch 2: train NMSE 0.313077  val NMSE 0.658801
+  epoch 3: train NMSE 0.311536  val NMSE 0.658324
+  epoch 4: train NMSE 0.315054  val NMSE 0.657135
+  epoch 5: train NMSE 0.315877  val NMSE 0.656941
+  epoch 6: train NMSE 0.315366  val NMSE 0.657086
+  epoch 7: train NMSE 0.318330  val NMSE 0.657087
+  epoch 8: train NMSE 0.313071  val NMSE 0.656963
+  epoch 9: train NMSE 0.313720  val NMSE 0.656746
+  epoch 10: train NMSE 0.311674  val NMSE 0.657283
+  epoch 11: train NMSE 0.311700  val NMSE 0.657147
+  epoch 12: train NMSE 0.310447  val NMSE 0.656764
+  epoch 13: train NMSE 0.311233  val NMSE 0.656656
+  epoch 14: train NMSE 0.311296  val NMSE 0.656335
+  epoch 15: train NMSE 0.309648  val NMSE 0.656121
+  epoch 16: train NMSE 0.310870  val NMSE 0.656450
+  epoch 17: train NMSE 0.312174  val NMSE 0.656539
+  epoch 18: train NMSE 0.310650  val NMSE 0.656838
+  epoch 19: train NMSE 0.311832  val NMSE 0.656738
+  epoch 20: train NMSE 0.311185  val NMSE 0.656318
+  epoch 21: train NMSE 0.307973  val NMSE 0.656147
+  epoch 22: train NMSE 0.308165  val NMSE 0.655797
+  epoch 23: train NMSE 0.307072  val NMSE 0.655254
+  epoch 24: train NMSE 0.310031  val NMSE 0.654983
+  epoch 25: train NMSE 0.307777  val NMSE 0.655284
+  epoch 26: train NMSE 0.307219  val NMSE 0.655506
+  epoch 27: train NMSE 0.311910  val NMSE 0.655913
+  epoch 28: train NMSE 0.310875  val NMSE 0.656267
+  epoch 29: train NMSE 0.307787  val NMSE 0.656236
+  epoch 30: train NMSE 0.308629  val NMSE 0.656302
+  epoch 31: train NMSE 0.308561  val NMSE 0.656120
+  epoch 32: train NMSE 0.307291  val NMSE 0.655917
+  epoch 33: train NMSE 0.308659  val NMSE 0.655749
+  epoch 34: train NMSE 0.307031  val NMSE 0.655683
+  epoch 35: train NMSE 0.308766  val NMSE 0.655722
+  epoch 36: train NMSE 0.310085  val NMSE 0.655964
+  epoch 37: train NMSE 0.310042  val NMSE 0.656102
+  epoch 38: train NMSE 0.310038  val NMSE 0.656060
+  epoch 39: train NMSE 0.310134  val NMSE 0.655667
+  epoch 40: train NMSE 0.307329  val NMSE 0.655903
+  epoch 41: train NMSE 0.308870  val NMSE 0.655498
+  epoch 42: train NMSE 0.307674  val NMSE 0.655587
+  epoch 43: train NMSE 0.308185  val NMSE 0.655558
+  epoch 44: train NMSE 0.308934  val NMSE 0.655629
+  epoch 45: train NMSE 0.309992  val NMSE 0.656084
+  epoch 46: train NMSE 0.309512  val NMSE 0.656961
+  epoch 47: train NMSE 0.306684  val NMSE 0.657032
+  epoch 48: train NMSE 0.308605  val NMSE 0.657335
+  epoch 49: train NMSE 0.309293  val NMSE 0.657354
+  epoch 50: train NMSE 0.308681  val NMSE 0.657405
+  epoch 51: train NMSE 0.310480  val NMSE 0.657140
+  epoch 52: train NMSE 0.307901  val NMSE 0.657813
+  epoch 53: train NMSE 0.307589  val NMSE 0.657597
+  epoch 54: train NMSE 0.310005  val NMSE 0.657663
+  early stop at epoch 54 (best val 0.654983)
+  gate val<=0.695: PASS (0.6550 vs PCA 0.6945)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r128_seed45.pt (best val 0.654983 @ epoch 24, stopped 54)
+seed 46
+  PCA@r=128 val NMSE (gate): 0.6945  artifact=c406bf68a066...
+  t=0 val NMSE (post PCA-init): 0.6945
+  encoder feature std (epoch 1): 0.9938
+  epoch 1: train NMSE 0.318299  val NMSE 0.659697
+  epoch 2: train NMSE 0.316715  val NMSE 0.658860
+  epoch 3: train NMSE 0.314210  val NMSE 0.658255
+  epoch 4: train NMSE 0.315254  val NMSE 0.658107
+  epoch 5: train NMSE 0.316364  val NMSE 0.658083
+  epoch 6: train NMSE 0.316978  val NMSE 0.658090
+  epoch 7: train NMSE 0.314737  val NMSE 0.657935
+  epoch 8: train NMSE 0.313227  val NMSE 0.657928
+  epoch 9: train NMSE 0.311147  val NMSE 0.657662
+  epoch 10: train NMSE 0.312443  val NMSE 0.657535
+  epoch 11: train NMSE 0.310608  val NMSE 0.656995
+  epoch 12: train NMSE 0.314164  val NMSE 0.656915
+  epoch 13: train NMSE 0.312047  val NMSE 0.657240
+  epoch 14: train NMSE 0.313765  val NMSE 0.657813
+  epoch 15: train NMSE 0.312728  val NMSE 0.657948
+  epoch 16: train NMSE 0.310855  val NMSE 0.658081
+  epoch 17: train NMSE 0.311712  val NMSE 0.657666
+  epoch 18: train NMSE 0.310635  val NMSE 0.657173
+  epoch 19: train NMSE 0.309570  val NMSE 0.656977
+  epoch 20: train NMSE 0.309217  val NMSE 0.656590
+  epoch 21: train NMSE 0.310748  val NMSE 0.656370
+  epoch 22: train NMSE 0.309756  val NMSE 0.656375
+  epoch 23: train NMSE 0.310752  val NMSE 0.655751
+  epoch 24: train NMSE 0.310651  val NMSE 0.655797
+  epoch 25: train NMSE 0.308754  val NMSE 0.655869
+  epoch 26: train NMSE 0.310486  val NMSE 0.656017
+  epoch 27: train NMSE 0.307863  val NMSE 0.656053
+  epoch 28: train NMSE 0.309331  val NMSE 0.656441
+  epoch 29: train NMSE 0.310173  val NMSE 0.656575
+  epoch 30: train NMSE 0.312543  val NMSE 0.656855
+  epoch 31: train NMSE 0.307937  val NMSE 0.657388
+  epoch 32: train NMSE 0.306435  val NMSE 0.657189
+  epoch 33: train NMSE 0.306619  val NMSE 0.657226
+  epoch 34: train NMSE 0.309194  val NMSE 0.657281
+  epoch 35: train NMSE 0.309176  val NMSE 0.656808
+  epoch 36: train NMSE 0.311046  val NMSE 0.656497
+  epoch 37: train NMSE 0.309842  val NMSE 0.656887
+  epoch 38: train NMSE 0.306912  val NMSE 0.657097
+  epoch 39: train NMSE 0.309508  val NMSE 0.656860
+  epoch 40: train NMSE 0.308220  val NMSE 0.656968
+  epoch 41: train NMSE 0.309643  val NMSE 0.657064
+  epoch 42: train NMSE 0.310318  val NMSE 0.657284
+  epoch 43: train NMSE 0.307454  val NMSE 0.657340
+  epoch 44: train NMSE 0.309885  val NMSE 0.657620
+  epoch 45: train NMSE 0.308885  val NMSE 0.657256
+  epoch 46: train NMSE 0.307882  val NMSE 0.657736
+  epoch 47: train NMSE 0.310634  val NMSE 0.657687
+  epoch 48: train NMSE 0.308898  val NMSE 0.658188
+  epoch 49: train NMSE 0.306779  val NMSE 0.657991
+  epoch 50: train NMSE 0.307729  val NMSE 0.657805
+  epoch 51: train NMSE 0.309578  val NMSE 0.657179
+  epoch 52: train NMSE 0.307980  val NMSE 0.657572
+  epoch 53: train NMSE 0.308679  val NMSE 0.657377
+  early stop at epoch 53 (best val 0.655751)
+  gate val<=0.695: PASS (0.6558 vs PCA 0.6945)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r128_seed46.pt (best val 0.655751 @ epoch 23, stopped 53)
+latent_dim=256
+seed 42
+  PCA@r=256 val NMSE (gate): 0.5728  artifact=97bb325f255d...
+  t=0 val NMSE (post PCA-init): 0.5728
+  encoder feature std (epoch 1): 0.9972
+  epoch 1: train NMSE 0.080595  val NMSE 0.537716
+  epoch 2: train NMSE 0.076668  val NMSE 0.537020
+  epoch 3: train NMSE 0.075343  val NMSE 0.536479
+  epoch 4: train NMSE 0.073760  val NMSE 0.536229
+  epoch 5: train NMSE 0.075099  val NMSE 0.536524
+  epoch 6: train NMSE 0.074430  val NMSE 0.536142
+  epoch 7: train NMSE 0.074428  val NMSE 0.536846
+  epoch 8: train NMSE 0.075184  val NMSE 0.537203
+  epoch 9: train NMSE 0.076280  val NMSE 0.537427
+  epoch 10: train NMSE 0.073777  val NMSE 0.536818
+  epoch 11: train NMSE 0.074171  val NMSE 0.537234
+  epoch 12: train NMSE 0.073009  val NMSE 0.537356
+  epoch 13: train NMSE 0.073768  val NMSE 0.537775
+  epoch 14: train NMSE 0.072778  val NMSE 0.536777
+  epoch 15: train NMSE 0.071011  val NMSE 0.536978
+  epoch 16: train NMSE 0.071059  val NMSE 0.537335
+  epoch 17: train NMSE 0.070063  val NMSE 0.537862
+  epoch 18: train NMSE 0.072843  val NMSE 0.538580
+  epoch 19: train NMSE 0.070787  val NMSE 0.538179
+  epoch 20: train NMSE 0.071186  val NMSE 0.537954
+  epoch 21: train NMSE 0.071407  val NMSE 0.537899
+  epoch 22: train NMSE 0.070832  val NMSE 0.537938
+  epoch 23: train NMSE 0.071192  val NMSE 0.538317
+  epoch 24: train NMSE 0.069697  val NMSE 0.538060
+  epoch 25: train NMSE 0.069508  val NMSE 0.538062
+  epoch 26: train NMSE 0.069857  val NMSE 0.537773
+  epoch 27: train NMSE 0.069334  val NMSE 0.538172
+  epoch 28: train NMSE 0.070136  val NMSE 0.538563
+  epoch 29: train NMSE 0.070172  val NMSE 0.538682
+  epoch 30: train NMSE 0.069982  val NMSE 0.538894
+  epoch 31: train NMSE 0.069916  val NMSE 0.538692
+  epoch 32: train NMSE 0.068053  val NMSE 0.537868
+  epoch 33: train NMSE 0.068705  val NMSE 0.537917
+  epoch 34: train NMSE 0.069884  val NMSE 0.538032
+  epoch 35: train NMSE 0.069308  val NMSE 0.537882
+  epoch 36: train NMSE 0.068473  val NMSE 0.538229
+  early stop at epoch 36 (best val 0.536142)
+  gate val<=0.573: PASS (0.5361 vs PCA 0.5728)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r256_seed42.pt (best val 0.536142 @ epoch 6, stopped 36)
+seed 43
+  PCA@r=256 val NMSE (gate): 0.5728  artifact=97bb325f255d...
+  t=0 val NMSE (post PCA-init): 0.5728
+  encoder feature std (epoch 1): 0.9974
+  epoch 1: train NMSE 0.079626  val NMSE 0.537330
+  epoch 2: train NMSE 0.076403  val NMSE 0.536709
+  epoch 3: train NMSE 0.075586  val NMSE 0.536542
+  epoch 4: train NMSE 0.076743  val NMSE 0.536300
+  epoch 5: train NMSE 0.075343  val NMSE 0.537316
+  epoch 6: train NMSE 0.076335  val NMSE 0.537572
+  epoch 7: train NMSE 0.077627  val NMSE 0.537375
+  epoch 8: train NMSE 0.076032  val NMSE 0.537402
+  epoch 9: train NMSE 0.075402  val NMSE 0.537157
+  epoch 10: train NMSE 0.076652  val NMSE 0.536824
+  epoch 11: train NMSE 0.073752  val NMSE 0.536642
+  epoch 12: train NMSE 0.072769  val NMSE 0.536885
+  epoch 13: train NMSE 0.071428  val NMSE 0.536646
+  epoch 14: train NMSE 0.070821  val NMSE 0.536751
+  epoch 15: train NMSE 0.072454  val NMSE 0.537091
+  epoch 16: train NMSE 0.071563  val NMSE 0.537522
+  epoch 17: train NMSE 0.071895  val NMSE 0.537372
+  epoch 18: train NMSE 0.070365  val NMSE 0.537369
+  epoch 19: train NMSE 0.071469  val NMSE 0.537742
+  epoch 20: train NMSE 0.070073  val NMSE 0.537971
+  epoch 21: train NMSE 0.071232  val NMSE 0.538603
+  epoch 22: train NMSE 0.069919  val NMSE 0.538476
+  epoch 23: train NMSE 0.070326  val NMSE 0.538227
+  epoch 24: train NMSE 0.069751  val NMSE 0.537970
+  epoch 25: train NMSE 0.069787  val NMSE 0.537352
+  epoch 26: train NMSE 0.069195  val NMSE 0.537614
+  epoch 27: train NMSE 0.070226  val NMSE 0.538176
+  epoch 28: train NMSE 0.069721  val NMSE 0.538483
+  epoch 29: train NMSE 0.069789  val NMSE 0.538529
+  epoch 30: train NMSE 0.070343  val NMSE 0.538536
+  epoch 31: train NMSE 0.069084  val NMSE 0.538665
+  epoch 32: train NMSE 0.069869  val NMSE 0.538733
+  epoch 33: train NMSE 0.069583  val NMSE 0.538302
+  epoch 34: train NMSE 0.069989  val NMSE 0.538907
+  early stop at epoch 34 (best val 0.536300)
+  gate val<=0.573: PASS (0.5363 vs PCA 0.5728)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r256_seed43.pt (best val 0.536300 @ epoch 4, stopped 34)
+seed 44
+  PCA@r=256 val NMSE (gate): 0.5728  artifact=97bb325f255d...
+  t=0 val NMSE (post PCA-init): 0.5728
+  encoder feature std (epoch 1): 0.9973
+  epoch 1: train NMSE 0.082675  val NMSE 0.538171
+  epoch 2: train NMSE 0.077330  val NMSE 0.536724
+  epoch 3: train NMSE 0.077524  val NMSE 0.536283
+  epoch 4: train NMSE 0.075267  val NMSE 0.536134
+  epoch 5: train NMSE 0.075462  val NMSE 0.537476
+  epoch 6: train NMSE 0.077197  val NMSE 0.537389
+  epoch 7: train NMSE 0.074764  val NMSE 0.537535
+  epoch 8: train NMSE 0.077030  val NMSE 0.537880
+  epoch 9: train NMSE 0.073360  val NMSE 0.538381
+  epoch 10: train NMSE 0.074997  val NMSE 0.538235
+  epoch 11: train NMSE 0.074120  val NMSE 0.537830
+  epoch 12: train NMSE 0.073289  val NMSE 0.537674
+  epoch 13: train NMSE 0.072620  val NMSE 0.537185
+  epoch 14: train NMSE 0.072174  val NMSE 0.538161
+  epoch 15: train NMSE 0.072158  val NMSE 0.538283
+  epoch 16: train NMSE 0.072046  val NMSE 0.538302
+  epoch 17: train NMSE 0.071415  val NMSE 0.538442
+  epoch 18: train NMSE 0.071227  val NMSE 0.538374
+  epoch 19: train NMSE 0.070888  val NMSE 0.538562
+  epoch 20: train NMSE 0.071653  val NMSE 0.538617
+  epoch 21: train NMSE 0.072829  val NMSE 0.538262
+  epoch 22: train NMSE 0.069986  val NMSE 0.537938
+  epoch 23: train NMSE 0.070871  val NMSE 0.538631
+  epoch 24: train NMSE 0.071054  val NMSE 0.538706
+  epoch 25: train NMSE 0.070326  val NMSE 0.538870
+  epoch 26: train NMSE 0.070129  val NMSE 0.539171
+  epoch 27: train NMSE 0.070407  val NMSE 0.539418
+  epoch 28: train NMSE 0.068881  val NMSE 0.538923
+  epoch 29: train NMSE 0.069036  val NMSE 0.538699
+  epoch 30: train NMSE 0.070481  val NMSE 0.538278
+  epoch 31: train NMSE 0.069622  val NMSE 0.538387
+  epoch 32: train NMSE 0.069577  val NMSE 0.538488
+  epoch 33: train NMSE 0.069504  val NMSE 0.539000
+  epoch 34: train NMSE 0.069144  val NMSE 0.539367
+  early stop at epoch 34 (best val 0.536134)
+  gate val<=0.573: PASS (0.5361 vs PCA 0.5728)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r256_seed44.pt (best val 0.536134 @ epoch 4, stopped 34)
+seed 45
+  PCA@r=256 val NMSE (gate): 0.5728  artifact=97bb325f255d...
+  t=0 val NMSE (post PCA-init): 0.5728
+  encoder feature std (epoch 1): 0.9977
+  epoch 1: train NMSE 0.079393  val NMSE 0.537905
+  epoch 2: train NMSE 0.076533  val NMSE 0.536778
+  epoch 3: train NMSE 0.074199  val NMSE 0.536698
+  epoch 4: train NMSE 0.073857  val NMSE 0.536759
+  epoch 5: train NMSE 0.075369  val NMSE 0.537313
+  epoch 6: train NMSE 0.075518  val NMSE 0.537206
+  epoch 7: train NMSE 0.078603  val NMSE 0.537674
+  epoch 8: train NMSE 0.075892  val NMSE 0.537620
+  epoch 9: train NMSE 0.075091  val NMSE 0.537809
+  epoch 10: train NMSE 0.076112  val NMSE 0.537898
+  epoch 11: train NMSE 0.073248  val NMSE 0.538018
+  epoch 12: train NMSE 0.072627  val NMSE 0.537366
+  epoch 13: train NMSE 0.073399  val NMSE 0.536664
+  epoch 14: train NMSE 0.071977  val NMSE 0.537133
+  epoch 15: train NMSE 0.071767  val NMSE 0.536804
+  epoch 16: train NMSE 0.070727  val NMSE 0.536840
+  epoch 17: train NMSE 0.070528  val NMSE 0.537068
+  epoch 18: train NMSE 0.071860  val NMSE 0.537393
+  epoch 19: train NMSE 0.071123  val NMSE 0.538015
+  epoch 20: train NMSE 0.069800  val NMSE 0.537919
+  epoch 21: train NMSE 0.071565  val NMSE 0.537747
+  epoch 22: train NMSE 0.070845  val NMSE 0.537567
+  epoch 23: train NMSE 0.070139  val NMSE 0.537656
+  epoch 24: train NMSE 0.070627  val NMSE 0.537750
+  epoch 25: train NMSE 0.070497  val NMSE 0.538133
+  epoch 26: train NMSE 0.069908  val NMSE 0.538091
+  epoch 27: train NMSE 0.069867  val NMSE 0.538856
+  epoch 28: train NMSE 0.070507  val NMSE 0.538914
+  epoch 29: train NMSE 0.070106  val NMSE 0.538868
+  epoch 30: train NMSE 0.068911  val NMSE 0.538312
+  epoch 31: train NMSE 0.069593  val NMSE 0.537910
+  epoch 32: train NMSE 0.070038  val NMSE 0.538641
+  epoch 33: train NMSE 0.068833  val NMSE 0.538862
+  epoch 34: train NMSE 0.069241  val NMSE 0.538316
+  epoch 35: train NMSE 0.069415  val NMSE 0.537636
+  epoch 36: train NMSE 0.069504  val NMSE 0.537731
+  epoch 37: train NMSE 0.068827  val NMSE 0.538325
+  epoch 38: train NMSE 0.068946  val NMSE 0.538943
+  epoch 39: train NMSE 0.070129  val NMSE 0.539423
+  epoch 40: train NMSE 0.069154  val NMSE 0.539482
+  epoch 41: train NMSE 0.069459  val NMSE 0.538468
+  epoch 42: train NMSE 0.068351  val NMSE 0.538152
+  epoch 43: train NMSE 0.067980  val NMSE 0.537690
+  early stop at epoch 43 (best val 0.536664)
+  gate val<=0.573: PASS (0.5367 vs PCA 0.5728)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r256_seed45.pt (best val 0.536664 @ epoch 13, stopped 43)
+seed 46
+  PCA@r=256 val NMSE (gate): 0.5728  artifact=97bb325f255d...
+  t=0 val NMSE (post PCA-init): 0.5728
+  encoder feature std (epoch 1): 0.9978
+  epoch 1: train NMSE 0.079566  val NMSE 0.537959
+  epoch 2: train NMSE 0.077787  val NMSE 0.536780
+  epoch 3: train NMSE 0.077496  val NMSE 0.536510
+  epoch 4: train NMSE 0.075436  val NMSE 0.536440
+  epoch 5: train NMSE 0.074150  val NMSE 0.536625
+  epoch 6: train NMSE 0.075194  val NMSE 0.537038
+  epoch 7: train NMSE 0.075969  val NMSE 0.537881
+  epoch 8: train NMSE 0.075667  val NMSE 0.537254
+  epoch 9: train NMSE 0.074331  val NMSE 0.537016
+  epoch 10: train NMSE 0.074147  val NMSE 0.537418
+  epoch 11: train NMSE 0.072432  val NMSE 0.538179
+  epoch 12: train NMSE 0.072121  val NMSE 0.538108
+  epoch 13: train NMSE 0.073462  val NMSE 0.538100
+  epoch 14: train NMSE 0.072725  val NMSE 0.538141
+  epoch 15: train NMSE 0.072040  val NMSE 0.538193
+  epoch 16: train NMSE 0.071888  val NMSE 0.538865
+  epoch 17: train NMSE 0.072962  val NMSE 0.538870
+  epoch 18: train NMSE 0.072106  val NMSE 0.538814
+  epoch 19: train NMSE 0.070982  val NMSE 0.538918
+  epoch 20: train NMSE 0.070332  val NMSE 0.538539
+  epoch 21: train NMSE 0.070806  val NMSE 0.537915
+  epoch 22: train NMSE 0.069612  val NMSE 0.537603
+  epoch 23: train NMSE 0.070554  val NMSE 0.537870
+  epoch 24: train NMSE 0.070517  val NMSE 0.537595
+  epoch 25: train NMSE 0.069317  val NMSE 0.537790
+  epoch 26: train NMSE 0.069452  val NMSE 0.537860
+  epoch 27: train NMSE 0.069629  val NMSE 0.537635
+  epoch 28: train NMSE 0.070194  val NMSE 0.537393
+  epoch 29: train NMSE 0.070595  val NMSE 0.537313
+  epoch 30: train NMSE 0.068376  val NMSE 0.537322
+  epoch 31: train NMSE 0.069412  val NMSE 0.537576
+  epoch 32: train NMSE 0.068971  val NMSE 0.537793
+  epoch 33: train NMSE 0.068212  val NMSE 0.537501
+  epoch 34: train NMSE 0.069461  val NMSE 0.538072
+  early stop at epoch 34 (best val 0.536440)
+  gate val<=0.573: PASS (0.5364 vs PCA 0.5728)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e2_uma_r256_seed46.pt (best val 0.536440 @ epoch 4, stopped 34)
+=== E3 matched oracle train start 2026-07-18T07:49:45Z ===
+loss=nmse  fit_env=e3_rma  aligned=False  linear_only=False  early_stop=loss  device=cpu  manifest=4bbbb51372f0...
+latent_dim=32
+seed 42
+  PCA@r=32 val NMSE (gate): 0.4559  artifact=9f5a12ff32ba...
+  t=0 val NMSE (post PCA-init): 0.4559
+  encoder feature std (epoch 1): 0.9960
+  epoch 1: train NMSE 0.356266  val NMSE 0.424444
+  epoch 2: train NMSE 0.357227  val NMSE 0.424320
+  epoch 3: train NMSE 0.357364  val NMSE 0.424530
+  epoch 4: train NMSE 0.361056  val NMSE 0.424490
+  epoch 5: train NMSE 0.356187  val NMSE 0.424578
+  epoch 6: train NMSE 0.356505  val NMSE 0.424862
+  epoch 7: train NMSE 0.365319  val NMSE 0.424863
+  epoch 8: train NMSE 0.360363  val NMSE 0.424406
+  epoch 9: train NMSE 0.364793  val NMSE 0.424557
+  epoch 10: train NMSE 0.360689  val NMSE 0.424611
+  epoch 11: train NMSE 0.358964  val NMSE 0.424472
+  epoch 12: train NMSE 0.364338  val NMSE 0.424546
+  epoch 13: train NMSE 0.364380  val NMSE 0.424370
+  epoch 14: train NMSE 0.362491  val NMSE 0.424458
+  epoch 15: train NMSE 0.360095  val NMSE 0.424604
+  epoch 16: train NMSE 0.361273  val NMSE 0.424730
+  epoch 17: train NMSE 0.361900  val NMSE 0.424699
+  epoch 18: train NMSE 0.361729  val NMSE 0.424516
+  epoch 19: train NMSE 0.361481  val NMSE 0.424791
+  epoch 20: train NMSE 0.361020  val NMSE 0.425025
+  epoch 21: train NMSE 0.363968  val NMSE 0.425108
+  epoch 22: train NMSE 0.363577  val NMSE 0.425074
+  epoch 23: train NMSE 0.355472  val NMSE 0.424819
+  epoch 24: train NMSE 0.360025  val NMSE 0.424549
+  epoch 25: train NMSE 0.363815  val NMSE 0.424174
+  epoch 26: train NMSE 0.360124  val NMSE 0.424384
+  epoch 27: train NMSE 0.362004  val NMSE 0.424505
+  epoch 28: train NMSE 0.364325  val NMSE 0.424641
+  epoch 29: train NMSE 0.361582  val NMSE 0.424912
+  epoch 30: train NMSE 0.362526  val NMSE 0.425206
+  epoch 31: train NMSE 0.359505  val NMSE 0.425202
+  epoch 32: train NMSE 0.358919  val NMSE 0.425149
+  epoch 33: train NMSE 0.359971  val NMSE 0.424950
+  epoch 34: train NMSE 0.364499  val NMSE 0.425272
+  epoch 35: train NMSE 0.354296  val NMSE 0.425228
+  epoch 36: train NMSE 0.363563  val NMSE 0.424865
+  epoch 37: train NMSE 0.357496  val NMSE 0.424794
+  epoch 38: train NMSE 0.358579  val NMSE 0.424466
+  epoch 39: train NMSE 0.367509  val NMSE 0.424086
+  epoch 40: train NMSE 0.364944  val NMSE 0.424162
+  epoch 41: train NMSE 0.357346  val NMSE 0.424281
+  epoch 42: train NMSE 0.363883  val NMSE 0.424030
+  epoch 43: train NMSE 0.365509  val NMSE 0.424457
+  epoch 44: train NMSE 0.359533  val NMSE 0.424445
+  epoch 45: train NMSE 0.360958  val NMSE 0.424272
+  epoch 46: train NMSE 0.359599  val NMSE 0.424159
+  epoch 47: train NMSE 0.359943  val NMSE 0.424236
+  epoch 48: train NMSE 0.368112  val NMSE 0.424352
+  epoch 49: train NMSE 0.362481  val NMSE 0.424815
+  epoch 50: train NMSE 0.361997  val NMSE 0.425138
+  epoch 51: train NMSE 0.365383  val NMSE 0.424969
+  epoch 52: train NMSE 0.354799  val NMSE 0.425405
+  epoch 53: train NMSE 0.357519  val NMSE 0.425175
+  epoch 54: train NMSE 0.359659  val NMSE 0.425151
+  epoch 55: train NMSE 0.363814  val NMSE 0.425152
+  epoch 56: train NMSE 0.361501  val NMSE 0.425108
+  epoch 57: train NMSE 0.358729  val NMSE 0.425166
+  epoch 58: train NMSE 0.369428  val NMSE 0.425055
+  epoch 59: train NMSE 0.363255  val NMSE 0.425300
+  epoch 60: train NMSE 0.361986  val NMSE 0.425350
+  epoch 61: train NMSE 0.360768  val NMSE 0.425432
+  epoch 62: train NMSE 0.358730  val NMSE 0.425534
+  epoch 63: train NMSE 0.357923  val NMSE 0.425576
+  epoch 64: train NMSE 0.358743  val NMSE 0.425334
+  epoch 65: train NMSE 0.360151  val NMSE 0.425471
+  epoch 66: train NMSE 0.352577  val NMSE 0.425398
+  epoch 67: train NMSE 0.358723  val NMSE 0.425180
+  epoch 68: train NMSE 0.359278  val NMSE 0.425064
+  epoch 69: train NMSE 0.361743  val NMSE 0.425395
+  epoch 70: train NMSE 0.359924  val NMSE 0.425205
+  epoch 71: train NMSE 0.367953  val NMSE 0.425262
+  epoch 72: train NMSE 0.359528  val NMSE 0.425167
+  early stop at epoch 72 (best val 0.424030)
+  gate val<=0.456: PASS (0.4240 vs PCA 0.4559)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r32_seed42.pt (best val 0.424030 @ epoch 42, stopped 72)
+seed 43
+  PCA@r=32 val NMSE (gate): 0.4559  artifact=9f5a12ff32ba...
+  t=0 val NMSE (post PCA-init): 0.4559
+  encoder feature std (epoch 1): 0.9962
+  epoch 1: train NMSE 0.363553  val NMSE 0.424320
+  epoch 2: train NMSE 0.368565  val NMSE 0.424330
+  epoch 3: train NMSE 0.366813  val NMSE 0.424364
+  epoch 4: train NMSE 0.358613  val NMSE 0.424538
+  epoch 5: train NMSE 0.356353  val NMSE 0.424691
+  epoch 6: train NMSE 0.358987  val NMSE 0.424764
+  epoch 7: train NMSE 0.357369  val NMSE 0.425067
+  epoch 8: train NMSE 0.362397  val NMSE 0.424915
+  epoch 9: train NMSE 0.365400  val NMSE 0.425041
+  epoch 10: train NMSE 0.355405  val NMSE 0.425114
+  epoch 11: train NMSE 0.366737  val NMSE 0.424998
+  epoch 12: train NMSE 0.362334  val NMSE 0.424744
+  epoch 13: train NMSE 0.361159  val NMSE 0.424843
+  epoch 14: train NMSE 0.362251  val NMSE 0.424802
+  epoch 15: train NMSE 0.357823  val NMSE 0.424932
+  epoch 16: train NMSE 0.365267  val NMSE 0.424805
+  epoch 17: train NMSE 0.361970  val NMSE 0.424890
+  epoch 18: train NMSE 0.365068  val NMSE 0.425038
+  epoch 19: train NMSE 0.362962  val NMSE 0.425332
+  epoch 20: train NMSE 0.361563  val NMSE 0.425147
+  epoch 21: train NMSE 0.359697  val NMSE 0.424932
+  epoch 22: train NMSE 0.358248  val NMSE 0.424950
+  epoch 23: train NMSE 0.360907  val NMSE 0.425070
+  epoch 24: train NMSE 0.362251  val NMSE 0.424958
+  epoch 25: train NMSE 0.363613  val NMSE 0.424743
+  epoch 26: train NMSE 0.354709  val NMSE 0.424673
+  epoch 27: train NMSE 0.356549  val NMSE 0.424283
+  epoch 28: train NMSE 0.361379  val NMSE 0.424241
+  epoch 29: train NMSE 0.363960  val NMSE 0.424530
+  epoch 30: train NMSE 0.357106  val NMSE 0.424609
+  epoch 31: train NMSE 0.363705  val NMSE 0.424913
+  epoch 32: train NMSE 0.365795  val NMSE 0.424846
+  epoch 33: train NMSE 0.361373  val NMSE 0.425082
+  epoch 34: train NMSE 0.361372  val NMSE 0.425107
+  epoch 35: train NMSE 0.355801  val NMSE 0.425117
+  epoch 36: train NMSE 0.355582  val NMSE 0.425166
+  epoch 37: train NMSE 0.362069  val NMSE 0.424904
+  epoch 38: train NMSE 0.360187  val NMSE 0.424613
+  epoch 39: train NMSE 0.364007  val NMSE 0.424956
+  epoch 40: train NMSE 0.359425  val NMSE 0.425372
+  epoch 41: train NMSE 0.357628  val NMSE 0.425642
+  epoch 42: train NMSE 0.358843  val NMSE 0.425534
+  epoch 43: train NMSE 0.363715  val NMSE 0.424876
+  epoch 44: train NMSE 0.359805  val NMSE 0.424917
+  epoch 45: train NMSE 0.360560  val NMSE 0.424902
+  epoch 46: train NMSE 0.362931  val NMSE 0.424982
+  epoch 47: train NMSE 0.359144  val NMSE 0.425278
+  epoch 48: train NMSE 0.359341  val NMSE 0.425225
+  epoch 49: train NMSE 0.357682  val NMSE 0.425354
+  epoch 50: train NMSE 0.364661  val NMSE 0.425101
+  epoch 51: train NMSE 0.358741  val NMSE 0.425097
+  epoch 52: train NMSE 0.367810  val NMSE 0.424763
+  epoch 53: train NMSE 0.362007  val NMSE 0.424723
+  epoch 54: train NMSE 0.363967  val NMSE 0.424860
+  epoch 55: train NMSE 0.360002  val NMSE 0.424823
+  epoch 56: train NMSE 0.364433  val NMSE 0.424845
+  epoch 57: train NMSE 0.362168  val NMSE 0.424913
+  epoch 58: train NMSE 0.360996  val NMSE 0.425093
+  early stop at epoch 58 (best val 0.424241)
+  gate val<=0.456: PASS (0.4242 vs PCA 0.4559)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r32_seed43.pt (best val 0.424241 @ epoch 28, stopped 58)
+seed 44
+  PCA@r=32 val NMSE (gate): 0.4559  artifact=9f5a12ff32ba...
+  t=0 val NMSE (post PCA-init): 0.4559
+  encoder feature std (epoch 1): 0.9949
+  epoch 1: train NMSE 0.356962  val NMSE 0.424217
+  epoch 2: train NMSE 0.363134  val NMSE 0.424234
+  epoch 3: train NMSE 0.357259  val NMSE 0.424243
+  epoch 4: train NMSE 0.357261  val NMSE 0.424670
+  epoch 5: train NMSE 0.357212  val NMSE 0.425022
+  epoch 6: train NMSE 0.360567  val NMSE 0.425206
+  epoch 7: train NMSE 0.361426  val NMSE 0.425016
+  epoch 8: train NMSE 0.361242  val NMSE 0.424812
+  epoch 9: train NMSE 0.359594  val NMSE 0.425108
+  epoch 10: train NMSE 0.363856  val NMSE 0.425138
+  epoch 11: train NMSE 0.367180  val NMSE 0.425284
+  epoch 12: train NMSE 0.353191  val NMSE 0.425781
+  epoch 13: train NMSE 0.361777  val NMSE 0.425790
+  epoch 14: train NMSE 0.362614  val NMSE 0.425463
+  epoch 15: train NMSE 0.359197  val NMSE 0.425705
+  epoch 16: train NMSE 0.356001  val NMSE 0.425815
+  epoch 17: train NMSE 0.365612  val NMSE 0.425333
+  epoch 18: train NMSE 0.362197  val NMSE 0.425670
+  epoch 19: train NMSE 0.358380  val NMSE 0.425646
+  epoch 20: train NMSE 0.366199  val NMSE 0.425114
+  epoch 21: train NMSE 0.358678  val NMSE 0.425111
+  epoch 22: train NMSE 0.360121  val NMSE 0.425150
+  epoch 23: train NMSE 0.362045  val NMSE 0.425168
+  epoch 24: train NMSE 0.360258  val NMSE 0.425425
+  epoch 25: train NMSE 0.360505  val NMSE 0.425432
+  epoch 26: train NMSE 0.363926  val NMSE 0.425335
+  epoch 27: train NMSE 0.369557  val NMSE 0.425014
+  epoch 28: train NMSE 0.364973  val NMSE 0.425562
+  epoch 29: train NMSE 0.363064  val NMSE 0.425992
+  epoch 30: train NMSE 0.364558  val NMSE 0.425899
+  epoch 31: train NMSE 0.360328  val NMSE 0.425689
+  early stop at epoch 31 (best val 0.424217)
+  gate val<=0.456: PASS (0.4242 vs PCA 0.4559)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r32_seed44.pt (best val 0.424217 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=32 val NMSE (gate): 0.4559  artifact=9f5a12ff32ba...
+  t=0 val NMSE (post PCA-init): 0.4559
+  encoder feature std (epoch 1): 0.9953
+  epoch 1: train NMSE 0.362575  val NMSE 0.424642
+  epoch 2: train NMSE 0.364288  val NMSE 0.424363
+  epoch 3: train NMSE 0.360994  val NMSE 0.424349
+  epoch 4: train NMSE 0.361227  val NMSE 0.424464
+  epoch 5: train NMSE 0.366636  val NMSE 0.424707
+  epoch 6: train NMSE 0.356195  val NMSE 0.424670
+  epoch 7: train NMSE 0.363310  val NMSE 0.424552
+  epoch 8: train NMSE 0.362647  val NMSE 0.424755
+  epoch 9: train NMSE 0.361911  val NMSE 0.424852
+  epoch 10: train NMSE 0.362027  val NMSE 0.424986
+  epoch 11: train NMSE 0.360666  val NMSE 0.425283
+  epoch 12: train NMSE 0.357805  val NMSE 0.424820
+  epoch 13: train NMSE 0.362166  val NMSE 0.424916
+  epoch 14: train NMSE 0.363237  val NMSE 0.424694
+  epoch 15: train NMSE 0.365844  val NMSE 0.424665
+  epoch 16: train NMSE 0.362061  val NMSE 0.424665
+  epoch 17: train NMSE 0.367697  val NMSE 0.424589
+  epoch 18: train NMSE 0.360277  val NMSE 0.424567
+  epoch 19: train NMSE 0.362699  val NMSE 0.424444
+  epoch 20: train NMSE 0.361230  val NMSE 0.424680
+  epoch 21: train NMSE 0.359323  val NMSE 0.424640
+  epoch 22: train NMSE 0.358951  val NMSE 0.424409
+  epoch 23: train NMSE 0.360808  val NMSE 0.424489
+  epoch 24: train NMSE 0.357577  val NMSE 0.424606
+  epoch 25: train NMSE 0.362433  val NMSE 0.424786
+  epoch 26: train NMSE 0.360988  val NMSE 0.424899
+  epoch 27: train NMSE 0.366822  val NMSE 0.424909
+  epoch 28: train NMSE 0.359685  val NMSE 0.424842
+  epoch 29: train NMSE 0.358117  val NMSE 0.424563
+  epoch 30: train NMSE 0.366489  val NMSE 0.424525
+  epoch 31: train NMSE 0.367456  val NMSE 0.424448
+  epoch 32: train NMSE 0.365060  val NMSE 0.424692
+  epoch 33: train NMSE 0.363829  val NMSE 0.425244
+  early stop at epoch 33 (best val 0.424349)
+  gate val<=0.456: PASS (0.4243 vs PCA 0.4559)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r32_seed45.pt (best val 0.424349 @ epoch 3, stopped 33)
+seed 46
+  PCA@r=32 val NMSE (gate): 0.4559  artifact=9f5a12ff32ba...
+  t=0 val NMSE (post PCA-init): 0.4559
+  encoder feature std (epoch 1): 0.9949
+  epoch 1: train NMSE 0.362121  val NMSE 0.424150
+  epoch 2: train NMSE 0.359767  val NMSE 0.424461
+  epoch 3: train NMSE 0.361188  val NMSE 0.424674
+  epoch 4: train NMSE 0.357866  val NMSE 0.424812
+  epoch 5: train NMSE 0.365956  val NMSE 0.425302
+  epoch 6: train NMSE 0.358757  val NMSE 0.425700
+  epoch 7: train NMSE 0.362355  val NMSE 0.426073
+  epoch 8: train NMSE 0.359830  val NMSE 0.425702
+  epoch 9: train NMSE 0.359596  val NMSE 0.425588
+  epoch 10: train NMSE 0.368210  val NMSE 0.425507
+  epoch 11: train NMSE 0.364599  val NMSE 0.425690
+  epoch 12: train NMSE 0.364437  val NMSE 0.425907
+  epoch 13: train NMSE 0.361454  val NMSE 0.425403
+  epoch 14: train NMSE 0.359849  val NMSE 0.425038
+  epoch 15: train NMSE 0.363931  val NMSE 0.425085
+  epoch 16: train NMSE 0.362210  val NMSE 0.424888
+  epoch 17: train NMSE 0.358367  val NMSE 0.425111
+  epoch 18: train NMSE 0.359997  val NMSE 0.424824
+  epoch 19: train NMSE 0.364377  val NMSE 0.424830
+  epoch 20: train NMSE 0.359089  val NMSE 0.424796
+  epoch 21: train NMSE 0.366496  val NMSE 0.424847
+  epoch 22: train NMSE 0.361057  val NMSE 0.425073
+  epoch 23: train NMSE 0.362147  val NMSE 0.425097
+  epoch 24: train NMSE 0.363066  val NMSE 0.425093
+  epoch 25: train NMSE 0.359821  val NMSE 0.424904
+  epoch 26: train NMSE 0.358333  val NMSE 0.424940
+  epoch 27: train NMSE 0.359143  val NMSE 0.424913
+  epoch 28: train NMSE 0.357896  val NMSE 0.425223
+  epoch 29: train NMSE 0.364242  val NMSE 0.425142
+  epoch 30: train NMSE 0.356348  val NMSE 0.424864
+  epoch 31: train NMSE 0.366680  val NMSE 0.424844
+  early stop at epoch 31 (best val 0.424150)
+  gate val<=0.456: PASS (0.4241 vs PCA 0.4559)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r32_seed46.pt (best val 0.424150 @ epoch 1, stopped 31)
+latent_dim=64
+seed 42
+  PCA@r=64 val NMSE (gate): 0.2932  artifact=b7eee06d5358...
+  t=0 val NMSE (post PCA-init): 0.2932
+  encoder feature std (epoch 1): 0.9952
+  epoch 1: train NMSE 0.180280  val NMSE 0.276765
+  epoch 2: train NMSE 0.177926  val NMSE 0.277363
+  epoch 3: train NMSE 0.175730  val NMSE 0.277500
+  epoch 4: train NMSE 0.176974  val NMSE 0.277815
+  epoch 5: train NMSE 0.174046  val NMSE 0.277732
+  epoch 6: train NMSE 0.178741  val NMSE 0.277792
+  epoch 7: train NMSE 0.179055  val NMSE 0.277769
+  epoch 8: train NMSE 0.175434  val NMSE 0.278029
+  epoch 9: train NMSE 0.175266  val NMSE 0.278055
+  epoch 10: train NMSE 0.180341  val NMSE 0.277393
+  epoch 11: train NMSE 0.176042  val NMSE 0.277698
+  epoch 12: train NMSE 0.177152  val NMSE 0.277928
+  epoch 13: train NMSE 0.175922  val NMSE 0.278986
+  epoch 14: train NMSE 0.179831  val NMSE 0.278791
+  epoch 15: train NMSE 0.174557  val NMSE 0.278910
+  epoch 16: train NMSE 0.177989  val NMSE 0.278127
+  epoch 17: train NMSE 0.175993  val NMSE 0.277954
+  epoch 18: train NMSE 0.175111  val NMSE 0.277852
+  epoch 19: train NMSE 0.176056  val NMSE 0.277864
+  epoch 20: train NMSE 0.178475  val NMSE 0.278049
+  epoch 21: train NMSE 0.175008  val NMSE 0.278522
+  epoch 22: train NMSE 0.176610  val NMSE 0.278591
+  epoch 23: train NMSE 0.173887  val NMSE 0.278241
+  epoch 24: train NMSE 0.182275  val NMSE 0.278049
+  epoch 25: train NMSE 0.177362  val NMSE 0.278053
+  epoch 26: train NMSE 0.177526  val NMSE 0.278176
+  epoch 27: train NMSE 0.176242  val NMSE 0.278594
+  epoch 28: train NMSE 0.173898  val NMSE 0.278792
+  epoch 29: train NMSE 0.177150  val NMSE 0.278698
+  epoch 30: train NMSE 0.177894  val NMSE 0.278693
+  epoch 31: train NMSE 0.175593  val NMSE 0.278380
+  early stop at epoch 31 (best val 0.276765)
+  gate val<=0.293: PASS (0.2768 vs PCA 0.2932)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r64_seed42.pt (best val 0.276765 @ epoch 1, stopped 31)
+seed 43
+  PCA@r=64 val NMSE (gate): 0.2932  artifact=b7eee06d5358...
+  t=0 val NMSE (post PCA-init): 0.2932
+  encoder feature std (epoch 1): 0.9955
+  epoch 1: train NMSE 0.175170  val NMSE 0.277539
+  epoch 2: train NMSE 0.173152  val NMSE 0.277501
+  epoch 3: train NMSE 0.175629  val NMSE 0.277187
+  epoch 4: train NMSE 0.173951  val NMSE 0.276865
+  epoch 5: train NMSE 0.180191  val NMSE 0.276965
+  epoch 6: train NMSE 0.176948  val NMSE 0.277536
+  epoch 7: train NMSE 0.176062  val NMSE 0.277725
+  epoch 8: train NMSE 0.176095  val NMSE 0.277812
+  epoch 9: train NMSE 0.177574  val NMSE 0.277933
+  epoch 10: train NMSE 0.179371  val NMSE 0.278479
+  epoch 11: train NMSE 0.179128  val NMSE 0.278197
+  epoch 12: train NMSE 0.177075  val NMSE 0.277921
+  epoch 13: train NMSE 0.177270  val NMSE 0.278207
+  epoch 14: train NMSE 0.180153  val NMSE 0.278242
+  epoch 15: train NMSE 0.176453  val NMSE 0.278340
+  epoch 16: train NMSE 0.174153  val NMSE 0.278125
+  epoch 17: train NMSE 0.177641  val NMSE 0.278449
+  epoch 18: train NMSE 0.178059  val NMSE 0.278542
+  epoch 19: train NMSE 0.176750  val NMSE 0.278415
+  epoch 20: train NMSE 0.174449  val NMSE 0.278394
+  epoch 21: train NMSE 0.177274  val NMSE 0.277579
+  epoch 22: train NMSE 0.178789  val NMSE 0.277708
+  epoch 23: train NMSE 0.178587  val NMSE 0.278325
+  epoch 24: train NMSE 0.180872  val NMSE 0.278293
+  epoch 25: train NMSE 0.177917  val NMSE 0.278607
+  epoch 26: train NMSE 0.175296  val NMSE 0.279304
+  epoch 27: train NMSE 0.177996  val NMSE 0.279110
+  epoch 28: train NMSE 0.175901  val NMSE 0.278341
+  epoch 29: train NMSE 0.174952  val NMSE 0.278240
+  epoch 30: train NMSE 0.175499  val NMSE 0.277974
+  epoch 31: train NMSE 0.178192  val NMSE 0.277849
+  epoch 32: train NMSE 0.180096  val NMSE 0.277966
+  epoch 33: train NMSE 0.177261  val NMSE 0.278619
+  epoch 34: train NMSE 0.175774  val NMSE 0.278539
+  early stop at epoch 34 (best val 0.276865)
+  gate val<=0.293: PASS (0.2769 vs PCA 0.2932)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r64_seed43.pt (best val 0.276865 @ epoch 4, stopped 34)
+seed 44
+  PCA@r=64 val NMSE (gate): 0.2932  artifact=b7eee06d5358...
+  t=0 val NMSE (post PCA-init): 0.2932
+  encoder feature std (epoch 1): 0.9955
+  epoch 1: train NMSE 0.176980  val NMSE 0.277237
+  epoch 2: train NMSE 0.176696  val NMSE 0.277350
+  epoch 3: train NMSE 0.176106  val NMSE 0.277587
+  epoch 4: train NMSE 0.176768  val NMSE 0.278270
+  epoch 5: train NMSE 0.178552  val NMSE 0.278669
+  epoch 6: train NMSE 0.173293  val NMSE 0.278402
+  epoch 7: train NMSE 0.179533  val NMSE 0.277865
+  epoch 8: train NMSE 0.178510  val NMSE 0.277886
+  epoch 9: train NMSE 0.182461  val NMSE 0.278005
+  epoch 10: train NMSE 0.181550  val NMSE 0.278104
+  epoch 11: train NMSE 0.176358  val NMSE 0.278020
+  epoch 12: train NMSE 0.178996  val NMSE 0.277490
+  epoch 13: train NMSE 0.172333  val NMSE 0.277963
+  epoch 14: train NMSE 0.179327  val NMSE 0.277816
+  epoch 15: train NMSE 0.174960  val NMSE 0.277728
+  epoch 16: train NMSE 0.173143  val NMSE 0.277386
+  epoch 17: train NMSE 0.176231  val NMSE 0.277399
+  epoch 18: train NMSE 0.179012  val NMSE 0.277251
+  epoch 19: train NMSE 0.180686  val NMSE 0.277405
+  epoch 20: train NMSE 0.176386  val NMSE 0.278037
+  epoch 21: train NMSE 0.173874  val NMSE 0.278178
+  epoch 22: train NMSE 0.175370  val NMSE 0.278102
+  epoch 23: train NMSE 0.175834  val NMSE 0.278215
+  epoch 24: train NMSE 0.177902  val NMSE 0.278285
+  epoch 25: train NMSE 0.177071  val NMSE 0.278082
+  epoch 26: train NMSE 0.173420  val NMSE 0.278015
+  epoch 27: train NMSE 0.176302  val NMSE 0.277873
+  epoch 28: train NMSE 0.175019  val NMSE 0.277808
+  epoch 29: train NMSE 0.177488  val NMSE 0.277678
+  epoch 30: train NMSE 0.178357  val NMSE 0.278062
+  epoch 31: train NMSE 0.180848  val NMSE 0.278054
+  early stop at epoch 31 (best val 0.277237)
+  gate val<=0.293: PASS (0.2772 vs PCA 0.2932)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r64_seed44.pt (best val 0.277237 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=64 val NMSE (gate): 0.2932  artifact=b7eee06d5358...
+  t=0 val NMSE (post PCA-init): 0.2932
+  encoder feature std (epoch 1): 0.9948
+  epoch 1: train NMSE 0.173469  val NMSE 0.277197
+  epoch 2: train NMSE 0.178423  val NMSE 0.276982
+  epoch 3: train NMSE 0.175423  val NMSE 0.277136
+  epoch 4: train NMSE 0.178830  val NMSE 0.277743
+  epoch 5: train NMSE 0.173957  val NMSE 0.278540
+  epoch 6: train NMSE 0.178214  val NMSE 0.279018
+  epoch 7: train NMSE 0.179722  val NMSE 0.278860
+  epoch 8: train NMSE 0.179338  val NMSE 0.279076
+  epoch 9: train NMSE 0.177384  val NMSE 0.278941
+  epoch 10: train NMSE 0.180684  val NMSE 0.278672
+  epoch 11: train NMSE 0.179712  val NMSE 0.278655
+  epoch 12: train NMSE 0.175587  val NMSE 0.278971
+  epoch 13: train NMSE 0.176792  val NMSE 0.279137
+  epoch 14: train NMSE 0.175979  val NMSE 0.279103
+  epoch 15: train NMSE 0.176094  val NMSE 0.278676
+  epoch 16: train NMSE 0.174908  val NMSE 0.278392
+  epoch 17: train NMSE 0.173231  val NMSE 0.278311
+  epoch 18: train NMSE 0.178451  val NMSE 0.277907
+  epoch 19: train NMSE 0.178616  val NMSE 0.277553
+  epoch 20: train NMSE 0.172741  val NMSE 0.277867
+  epoch 21: train NMSE 0.175984  val NMSE 0.277678
+  epoch 22: train NMSE 0.175796  val NMSE 0.277808
+  epoch 23: train NMSE 0.175640  val NMSE 0.277648
+  epoch 24: train NMSE 0.180520  val NMSE 0.277603
+  epoch 25: train NMSE 0.176329  val NMSE 0.277936
+  epoch 26: train NMSE 0.173645  val NMSE 0.278124
+  epoch 27: train NMSE 0.175582  val NMSE 0.277880
+  epoch 28: train NMSE 0.174874  val NMSE 0.277727
+  epoch 29: train NMSE 0.180916  val NMSE 0.277599
+  epoch 30: train NMSE 0.176614  val NMSE 0.278049
+  epoch 31: train NMSE 0.178029  val NMSE 0.278268
+  epoch 32: train NMSE 0.177382  val NMSE 0.278263
+  early stop at epoch 32 (best val 0.276982)
+  gate val<=0.293: PASS (0.2770 vs PCA 0.2932)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r64_seed45.pt (best val 0.276982 @ epoch 2, stopped 32)
+seed 46
+  PCA@r=64 val NMSE (gate): 0.2932  artifact=b7eee06d5358...
+  t=0 val NMSE (post PCA-init): 0.2932
+  encoder feature std (epoch 1): 0.9955
+  epoch 1: train NMSE 0.171839  val NMSE 0.277082
+  epoch 2: train NMSE 0.176423  val NMSE 0.277271
+  epoch 3: train NMSE 0.172488  val NMSE 0.277252
+  epoch 4: train NMSE 0.178336  val NMSE 0.277122
+  epoch 5: train NMSE 0.177522  val NMSE 0.277548
+  epoch 6: train NMSE 0.177026  val NMSE 0.277611
+  epoch 7: train NMSE 0.178928  val NMSE 0.277394
+  epoch 8: train NMSE 0.173612  val NMSE 0.277265
+  epoch 9: train NMSE 0.177128  val NMSE 0.277235
+  epoch 10: train NMSE 0.175790  val NMSE 0.276992
+  epoch 11: train NMSE 0.175181  val NMSE 0.277303
+  epoch 12: train NMSE 0.175908  val NMSE 0.277447
+  epoch 13: train NMSE 0.179573  val NMSE 0.277292
+  epoch 14: train NMSE 0.175577  val NMSE 0.277547
+  epoch 15: train NMSE 0.175788  val NMSE 0.278052
+  epoch 16: train NMSE 0.175828  val NMSE 0.278460
+  epoch 17: train NMSE 0.175110  val NMSE 0.278330
+  epoch 18: train NMSE 0.181427  val NMSE 0.278203
+  epoch 19: train NMSE 0.177592  val NMSE 0.278009
+  epoch 20: train NMSE 0.177965  val NMSE 0.277969
+  epoch 21: train NMSE 0.179085  val NMSE 0.278163
+  epoch 22: train NMSE 0.178412  val NMSE 0.278007
+  epoch 23: train NMSE 0.179502  val NMSE 0.278484
+  epoch 24: train NMSE 0.175387  val NMSE 0.278714
+  epoch 25: train NMSE 0.176032  val NMSE 0.278624
+  epoch 26: train NMSE 0.178156  val NMSE 0.278123
+  epoch 27: train NMSE 0.176754  val NMSE 0.278166
+  epoch 28: train NMSE 0.172836  val NMSE 0.278229
+  epoch 29: train NMSE 0.176473  val NMSE 0.277916
+  epoch 30: train NMSE 0.180424  val NMSE 0.277769
+  epoch 31: train NMSE 0.177166  val NMSE 0.278174
+  epoch 32: train NMSE 0.175855  val NMSE 0.278211
+  epoch 33: train NMSE 0.180616  val NMSE 0.278135
+  epoch 34: train NMSE 0.173674  val NMSE 0.278507
+  epoch 35: train NMSE 0.179413  val NMSE 0.277998
+  epoch 36: train NMSE 0.173134  val NMSE 0.277947
+  epoch 37: train NMSE 0.179849  val NMSE 0.277798
+  epoch 38: train NMSE 0.175751  val NMSE 0.277610
+  epoch 39: train NMSE 0.179691  val NMSE 0.277442
+  epoch 40: train NMSE 0.174301  val NMSE 0.277571
+  early stop at epoch 40 (best val 0.276992)
+  gate val<=0.293: PASS (0.2770 vs PCA 0.2932)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r64_seed46.pt (best val 0.276992 @ epoch 10, stopped 40)
+latent_dim=128
+seed 42
+  PCA@r=128 val NMSE (gate): 0.1850  artifact=e8bee3030b98...
+  t=0 val NMSE (post PCA-init): 0.1850
+  encoder feature std (epoch 1): 0.9951
+  epoch 1: train NMSE 0.046691  val NMSE 0.175330
+  epoch 2: train NMSE 0.045690  val NMSE 0.175787
+  epoch 3: train NMSE 0.046452  val NMSE 0.176154
+  epoch 4: train NMSE 0.046918  val NMSE 0.177040
+  epoch 5: train NMSE 0.047226  val NMSE 0.177466
+  epoch 6: train NMSE 0.048143  val NMSE 0.176820
+  epoch 7: train NMSE 0.047506  val NMSE 0.176451
+  epoch 8: train NMSE 0.047266  val NMSE 0.176839
+  epoch 9: train NMSE 0.048283  val NMSE 0.177043
+  epoch 10: train NMSE 0.047565  val NMSE 0.177196
+  epoch 11: train NMSE 0.048059  val NMSE 0.176975
+  epoch 12: train NMSE 0.047768  val NMSE 0.177050
+  epoch 13: train NMSE 0.046845  val NMSE 0.177460
+  epoch 14: train NMSE 0.047811  val NMSE 0.177239
+  epoch 15: train NMSE 0.046604  val NMSE 0.177129
+  epoch 16: train NMSE 0.047171  val NMSE 0.176847
+  epoch 17: train NMSE 0.048078  val NMSE 0.176866
+  epoch 18: train NMSE 0.047184  val NMSE 0.177008
+  epoch 19: train NMSE 0.047563  val NMSE 0.176530
+  epoch 20: train NMSE 0.047452  val NMSE 0.176671
+  epoch 21: train NMSE 0.046854  val NMSE 0.177088
+  epoch 22: train NMSE 0.046886  val NMSE 0.176690
+  epoch 23: train NMSE 0.046718  val NMSE 0.176992
+  epoch 24: train NMSE 0.047448  val NMSE 0.176873
+  epoch 25: train NMSE 0.047505  val NMSE 0.177114
+  epoch 26: train NMSE 0.046493  val NMSE 0.177500
+  epoch 27: train NMSE 0.046430  val NMSE 0.177123
+  epoch 28: train NMSE 0.047215  val NMSE 0.176729
+  epoch 29: train NMSE 0.046556  val NMSE 0.176690
+  epoch 30: train NMSE 0.047073  val NMSE 0.176582
+  epoch 31: train NMSE 0.046838  val NMSE 0.176840
+  early stop at epoch 31 (best val 0.175330)
+  gate val<=0.185: PASS (0.1753 vs PCA 0.1850)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r128_seed42.pt (best val 0.175330 @ epoch 1, stopped 31)
+seed 43
+  PCA@r=128 val NMSE (gate): 0.1850  artifact=e8bee3030b98...
+  t=0 val NMSE (post PCA-init): 0.1850
+  encoder feature std (epoch 1): 0.9948
+  epoch 1: train NMSE 0.046243  val NMSE 0.175483
+  epoch 2: train NMSE 0.045819  val NMSE 0.175723
+  epoch 3: train NMSE 0.046298  val NMSE 0.175858
+  epoch 4: train NMSE 0.046090  val NMSE 0.176048
+  epoch 5: train NMSE 0.046888  val NMSE 0.175981
+  epoch 6: train NMSE 0.048313  val NMSE 0.175906
+  epoch 7: train NMSE 0.047778  val NMSE 0.176162
+  epoch 8: train NMSE 0.047753  val NMSE 0.176347
+  epoch 9: train NMSE 0.047467  val NMSE 0.176170
+  epoch 10: train NMSE 0.047101  val NMSE 0.176199
+  epoch 11: train NMSE 0.047578  val NMSE 0.176466
+  epoch 12: train NMSE 0.047145  val NMSE 0.176609
+  epoch 13: train NMSE 0.048076  val NMSE 0.176562
+  epoch 14: train NMSE 0.047039  val NMSE 0.176809
+  epoch 15: train NMSE 0.048042  val NMSE 0.176917
+  epoch 16: train NMSE 0.047952  val NMSE 0.176735
+  epoch 17: train NMSE 0.046959  val NMSE 0.176614
+  epoch 18: train NMSE 0.046360  val NMSE 0.176487
+  epoch 19: train NMSE 0.046217  val NMSE 0.176574
+  epoch 20: train NMSE 0.047163  val NMSE 0.176332
+  epoch 21: train NMSE 0.046924  val NMSE 0.176156
+  epoch 22: train NMSE 0.046620  val NMSE 0.176099
+  epoch 23: train NMSE 0.046270  val NMSE 0.176274
+  epoch 24: train NMSE 0.046537  val NMSE 0.176110
+  epoch 25: train NMSE 0.047223  val NMSE 0.176102
+  epoch 26: train NMSE 0.046617  val NMSE 0.176176
+  epoch 27: train NMSE 0.046906  val NMSE 0.176284
+  epoch 28: train NMSE 0.046862  val NMSE 0.176469
+  epoch 29: train NMSE 0.047039  val NMSE 0.176528
+  epoch 30: train NMSE 0.047336  val NMSE 0.176613
+  epoch 31: train NMSE 0.046764  val NMSE 0.177277
+  early stop at epoch 31 (best val 0.175483)
+  gate val<=0.185: PASS (0.1755 vs PCA 0.1850)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r128_seed43.pt (best val 0.175483 @ epoch 1, stopped 31)
+seed 44
+  PCA@r=128 val NMSE (gate): 0.1850  artifact=e8bee3030b98...
+  t=0 val NMSE (post PCA-init): 0.1850
+  encoder feature std (epoch 1): 0.9946
+  epoch 1: train NMSE 0.046840  val NMSE 0.175563
+  epoch 2: train NMSE 0.046004  val NMSE 0.175684
+  epoch 3: train NMSE 0.046223  val NMSE 0.175865
+  epoch 4: train NMSE 0.047177  val NMSE 0.176215
+  epoch 5: train NMSE 0.046860  val NMSE 0.176679
+  epoch 6: train NMSE 0.048485  val NMSE 0.176432
+  epoch 7: train NMSE 0.047173  val NMSE 0.176260
+  epoch 8: train NMSE 0.047449  val NMSE 0.176161
+  epoch 9: train NMSE 0.047259  val NMSE 0.176147
+  epoch 10: train NMSE 0.047999  val NMSE 0.176277
+  epoch 11: train NMSE 0.047844  val NMSE 0.176397
+  epoch 12: train NMSE 0.047862  val NMSE 0.177005
+  epoch 13: train NMSE 0.048382  val NMSE 0.176891
+  epoch 14: train NMSE 0.047933  val NMSE 0.177299
+  epoch 15: train NMSE 0.047381  val NMSE 0.177854
+  epoch 16: train NMSE 0.046784  val NMSE 0.177665
+  epoch 17: train NMSE 0.047872  val NMSE 0.176834
+  epoch 18: train NMSE 0.047726  val NMSE 0.176832
+  epoch 19: train NMSE 0.046820  val NMSE 0.176848
+  epoch 20: train NMSE 0.047770  val NMSE 0.176788
+  epoch 21: train NMSE 0.047707  val NMSE 0.177175
+  epoch 22: train NMSE 0.047688  val NMSE 0.177352
+  epoch 23: train NMSE 0.047613  val NMSE 0.177295
+  epoch 24: train NMSE 0.047094  val NMSE 0.177307
+  epoch 25: train NMSE 0.047013  val NMSE 0.176864
+  epoch 26: train NMSE 0.046335  val NMSE 0.177063
+  epoch 27: train NMSE 0.046928  val NMSE 0.176783
+  epoch 28: train NMSE 0.046606  val NMSE 0.176780
+  epoch 29: train NMSE 0.047163  val NMSE 0.176695
+  epoch 30: train NMSE 0.047281  val NMSE 0.176433
+  epoch 31: train NMSE 0.046361  val NMSE 0.176718
+  early stop at epoch 31 (best val 0.175563)
+  gate val<=0.185: PASS (0.1756 vs PCA 0.1850)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r128_seed44.pt (best val 0.175563 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=128 val NMSE (gate): 0.1850  artifact=e8bee3030b98...
+  t=0 val NMSE (post PCA-init): 0.1850
+  encoder feature std (epoch 1): 0.9954
+  epoch 1: train NMSE 0.046790  val NMSE 0.175407
+  epoch 2: train NMSE 0.045110  val NMSE 0.175813
+  epoch 3: train NMSE 0.046415  val NMSE 0.175917
+  epoch 4: train NMSE 0.046728  val NMSE 0.176363
+  epoch 5: train NMSE 0.047619  val NMSE 0.176463
+  epoch 6: train NMSE 0.047423  val NMSE 0.176256
+  epoch 7: train NMSE 0.047295  val NMSE 0.176351
+  epoch 8: train NMSE 0.047509  val NMSE 0.176847
+  epoch 9: train NMSE 0.047030  val NMSE 0.176766
+  epoch 10: train NMSE 0.047440  val NMSE 0.176687
+  epoch 11: train NMSE 0.047551  val NMSE 0.176638
+  epoch 12: train NMSE 0.047738  val NMSE 0.176633
+  epoch 13: train NMSE 0.047079  val NMSE 0.177146
+  epoch 14: train NMSE 0.047123  val NMSE 0.177193
+  epoch 15: train NMSE 0.047751  val NMSE 0.177171
+  epoch 16: train NMSE 0.048036  val NMSE 0.176859
+  epoch 17: train NMSE 0.047535  val NMSE 0.176965
+  epoch 18: train NMSE 0.047073  val NMSE 0.176809
+  epoch 19: train NMSE 0.047476  val NMSE 0.176894
+  epoch 20: train NMSE 0.047075  val NMSE 0.176604
+  epoch 21: train NMSE 0.045989  val NMSE 0.176440
+  epoch 22: train NMSE 0.046669  val NMSE 0.176246
+  epoch 23: train NMSE 0.046931  val NMSE 0.175963
+  epoch 24: train NMSE 0.046885  val NMSE 0.176464
+  epoch 25: train NMSE 0.046881  val NMSE 0.176463
+  epoch 26: train NMSE 0.046732  val NMSE 0.176802
+  epoch 27: train NMSE 0.047633  val NMSE 0.177249
+  epoch 28: train NMSE 0.048066  val NMSE 0.177190
+  epoch 29: train NMSE 0.047269  val NMSE 0.176947
+  epoch 30: train NMSE 0.047556  val NMSE 0.177214
+  epoch 31: train NMSE 0.047429  val NMSE 0.177227
+  early stop at epoch 31 (best val 0.175407)
+  gate val<=0.185: PASS (0.1754 vs PCA 0.1850)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r128_seed45.pt (best val 0.175407 @ epoch 1, stopped 31)
+seed 46
+  PCA@r=128 val NMSE (gate): 0.1850  artifact=e8bee3030b98...
+  t=0 val NMSE (post PCA-init): 0.1850
+  encoder feature std (epoch 1): 0.9951
+  epoch 1: train NMSE 0.045828  val NMSE 0.175763
+  epoch 2: train NMSE 0.045745  val NMSE 0.175473
+  epoch 3: train NMSE 0.046045  val NMSE 0.175809
+  epoch 4: train NMSE 0.046665  val NMSE 0.176179
+  epoch 5: train NMSE 0.047477  val NMSE 0.176432
+  epoch 6: train NMSE 0.047637  val NMSE 0.176869
+  epoch 7: train NMSE 0.047892  val NMSE 0.176982
+  epoch 8: train NMSE 0.047953  val NMSE 0.177002
+  epoch 9: train NMSE 0.047746  val NMSE 0.176850
+  epoch 10: train NMSE 0.047862  val NMSE 0.177162
+  epoch 11: train NMSE 0.047696  val NMSE 0.177353
+  epoch 12: train NMSE 0.047895  val NMSE 0.177592
+  epoch 13: train NMSE 0.047257  val NMSE 0.177552
+  epoch 14: train NMSE 0.047506  val NMSE 0.176724
+  epoch 15: train NMSE 0.047702  val NMSE 0.176822
+  epoch 16: train NMSE 0.047492  val NMSE 0.176750
+  epoch 17: train NMSE 0.047304  val NMSE 0.176959
+  epoch 18: train NMSE 0.047125  val NMSE 0.177181
+  epoch 19: train NMSE 0.046612  val NMSE 0.176912
+  epoch 20: train NMSE 0.046890  val NMSE 0.176664
+  epoch 21: train NMSE 0.046577  val NMSE 0.176401
+  epoch 22: train NMSE 0.046636  val NMSE 0.176599
+  epoch 23: train NMSE 0.046874  val NMSE 0.176748
+  epoch 24: train NMSE 0.046472  val NMSE 0.176693
+  epoch 25: train NMSE 0.046938  val NMSE 0.176555
+  epoch 26: train NMSE 0.046673  val NMSE 0.176697
+  epoch 27: train NMSE 0.047054  val NMSE 0.176576
+  epoch 28: train NMSE 0.047538  val NMSE 0.176628
+  epoch 29: train NMSE 0.047084  val NMSE 0.176500
+  epoch 30: train NMSE 0.047114  val NMSE 0.176605
+  epoch 31: train NMSE 0.047194  val NMSE 0.176846
+  epoch 32: train NMSE 0.046303  val NMSE 0.176865
+  early stop at epoch 32 (best val 0.175473)
+  gate val<=0.185: PASS (0.1755 vs PCA 0.1850)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r128_seed46.pt (best val 0.175473 @ epoch 2, stopped 32)
+latent_dim=256
+seed 42
+  PCA@r=256 val NMSE (gate): 0.0980  artifact=cfba3018c999...
+  t=0 val NMSE (post PCA-init): 0.0980
+  encoder feature std (epoch 1): 0.9968
+  epoch 1: train NMSE 0.002431  val NMSE 0.094404
+  epoch 2: train NMSE 0.002474  val NMSE 0.094206
+  epoch 3: train NMSE 0.003221  val NMSE 0.094536
+  epoch 4: train NMSE 0.003834  val NMSE 0.094804
+  epoch 5: train NMSE 0.004238  val NMSE 0.095491
+  epoch 6: train NMSE 0.005236  val NMSE 0.095793
+  epoch 7: train NMSE 0.005126  val NMSE 0.096046
+  epoch 8: train NMSE 0.004944  val NMSE 0.095825
+  epoch 9: train NMSE 0.004861  val NMSE 0.095635
+  epoch 10: train NMSE 0.004900  val NMSE 0.095507
+  epoch 11: train NMSE 0.004523  val NMSE 0.095645
+  epoch 12: train NMSE 0.004752  val NMSE 0.095910
+  epoch 13: train NMSE 0.004351  val NMSE 0.095699
+  epoch 14: train NMSE 0.004531  val NMSE 0.095429
+  epoch 15: train NMSE 0.004105  val NMSE 0.095523
+  epoch 16: train NMSE 0.003797  val NMSE 0.095622
+  epoch 17: train NMSE 0.004165  val NMSE 0.095705
+  epoch 18: train NMSE 0.004150  val NMSE 0.095348
+  epoch 19: train NMSE 0.003945  val NMSE 0.095367
+  epoch 20: train NMSE 0.003997  val NMSE 0.095305
+  epoch 21: train NMSE 0.003651  val NMSE 0.095058
+  epoch 22: train NMSE 0.003579  val NMSE 0.095117
+  epoch 23: train NMSE 0.003515  val NMSE 0.095220
+  epoch 24: train NMSE 0.003522  val NMSE 0.095065
+  epoch 25: train NMSE 0.003318  val NMSE 0.095021
+  epoch 26: train NMSE 0.003682  val NMSE 0.094955
+  epoch 27: train NMSE 0.003600  val NMSE 0.095032
+  epoch 28: train NMSE 0.003616  val NMSE 0.095103
+  epoch 29: train NMSE 0.003494  val NMSE 0.095330
+  epoch 30: train NMSE 0.003529  val NMSE 0.095231
+  epoch 31: train NMSE 0.003744  val NMSE 0.095320
+  epoch 32: train NMSE 0.003708  val NMSE 0.095053
+  early stop at epoch 32 (best val 0.094206)
+  gate val<=0.098: PASS (0.0942 vs PCA 0.0980)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r256_seed42.pt (best val 0.094206 @ epoch 2, stopped 32)
+seed 43
+  PCA@r=256 val NMSE (gate): 0.0980  artifact=cfba3018c999...
+  t=0 val NMSE (post PCA-init): 0.0980
+  encoder feature std (epoch 1): 0.9968
+  epoch 1: train NMSE 0.002387  val NMSE 0.094206
+  epoch 2: train NMSE 0.002482  val NMSE 0.094442
+  epoch 3: train NMSE 0.003142  val NMSE 0.094753
+  epoch 4: train NMSE 0.003742  val NMSE 0.095143
+  epoch 5: train NMSE 0.004979  val NMSE 0.095978
+  epoch 6: train NMSE 0.006018  val NMSE 0.096237
+  epoch 7: train NMSE 0.006154  val NMSE 0.096424
+  epoch 8: train NMSE 0.006101  val NMSE 0.096265
+  epoch 9: train NMSE 0.005877  val NMSE 0.096636
+  epoch 10: train NMSE 0.005260  val NMSE 0.096377
+  epoch 11: train NMSE 0.004554  val NMSE 0.096099
+  epoch 12: train NMSE 0.004259  val NMSE 0.095745
+  epoch 13: train NMSE 0.004130  val NMSE 0.095606
+  epoch 14: train NMSE 0.003760  val NMSE 0.095397
+  epoch 15: train NMSE 0.003854  val NMSE 0.095402
+  epoch 16: train NMSE 0.003605  val NMSE 0.095468
+  epoch 17: train NMSE 0.003532  val NMSE 0.095347
+  epoch 18: train NMSE 0.003405  val NMSE 0.095207
+  epoch 19: train NMSE 0.003355  val NMSE 0.095161
+  epoch 20: train NMSE 0.003304  val NMSE 0.095120
+  epoch 21: train NMSE 0.003336  val NMSE 0.095015
+  epoch 22: train NMSE 0.003168  val NMSE 0.094943
+  epoch 23: train NMSE 0.003065  val NMSE 0.094902
+  epoch 24: train NMSE 0.003242  val NMSE 0.095047
+  epoch 25: train NMSE 0.003083  val NMSE 0.095227
+  epoch 26: train NMSE 0.003138  val NMSE 0.095096
+  epoch 27: train NMSE 0.003158  val NMSE 0.095175
+  epoch 28: train NMSE 0.003301  val NMSE 0.095173
+  epoch 29: train NMSE 0.003279  val NMSE 0.095205
+  epoch 30: train NMSE 0.003368  val NMSE 0.095035
+  epoch 31: train NMSE 0.003291  val NMSE 0.095184
+  early stop at epoch 31 (best val 0.094206)
+  gate val<=0.098: PASS (0.0942 vs PCA 0.0980)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r256_seed43.pt (best val 0.094206 @ epoch 1, stopped 31)
+seed 44
+  PCA@r=256 val NMSE (gate): 0.0980  artifact=cfba3018c999...
+  t=0 val NMSE (post PCA-init): 0.0980
+  encoder feature std (epoch 1): 0.9966
+  epoch 1: train NMSE 0.002412  val NMSE 0.094257
+  epoch 2: train NMSE 0.002579  val NMSE 0.094515
+  epoch 3: train NMSE 0.003128  val NMSE 0.094716
+  epoch 4: train NMSE 0.003745  val NMSE 0.094898
+  epoch 5: train NMSE 0.004577  val NMSE 0.095653
+  epoch 6: train NMSE 0.005697  val NMSE 0.095900
+  epoch 7: train NMSE 0.005755  val NMSE 0.096069
+  epoch 8: train NMSE 0.005148  val NMSE 0.095881
+  epoch 9: train NMSE 0.004775  val NMSE 0.095640
+  epoch 10: train NMSE 0.005074  val NMSE 0.096145
+  epoch 11: train NMSE 0.005093  val NMSE 0.096017
+  epoch 12: train NMSE 0.004730  val NMSE 0.095891
+  epoch 13: train NMSE 0.004807  val NMSE 0.095774
+  epoch 14: train NMSE 0.004197  val NMSE 0.095902
+  epoch 15: train NMSE 0.004383  val NMSE 0.095865
+  epoch 16: train NMSE 0.003989  val NMSE 0.095815
+  epoch 17: train NMSE 0.003880  val NMSE 0.095444
+  epoch 18: train NMSE 0.004405  val NMSE 0.095332
+  epoch 19: train NMSE 0.003751  val NMSE 0.095731
+  epoch 20: train NMSE 0.004673  val NMSE 0.095533
+  epoch 21: train NMSE 0.004055  val NMSE 0.096020
+  epoch 22: train NMSE 0.003744  val NMSE 0.095753
+  epoch 23: train NMSE 0.003786  val NMSE 0.095858
+  epoch 24: train NMSE 0.003622  val NMSE 0.095721
+  epoch 25: train NMSE 0.003694  val NMSE 0.095651
+  epoch 26: train NMSE 0.003357  val NMSE 0.095525
+  epoch 27: train NMSE 0.003597  val NMSE 0.095649
+  epoch 28: train NMSE 0.003271  val NMSE 0.095297
+  epoch 29: train NMSE 0.003455  val NMSE 0.095230
+  epoch 30: train NMSE 0.003182  val NMSE 0.095428
+  epoch 31: train NMSE 0.003170  val NMSE 0.095521
+  early stop at epoch 31 (best val 0.094257)
+  gate val<=0.098: PASS (0.0943 vs PCA 0.0980)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r256_seed44.pt (best val 0.094257 @ epoch 1, stopped 31)
+seed 45
+  PCA@r=256 val NMSE (gate): 0.0980  artifact=cfba3018c999...
+  t=0 val NMSE (post PCA-init): 0.0980
+  encoder feature std (epoch 1): 0.9967
+  epoch 1: train NMSE 0.002389  val NMSE 0.094246
+  epoch 2: train NMSE 0.002531  val NMSE 0.094383
+  epoch 3: train NMSE 0.003159  val NMSE 0.094586
+  epoch 4: train NMSE 0.004004  val NMSE 0.095234
+  epoch 5: train NMSE 0.005010  val NMSE 0.095842
+  epoch 6: train NMSE 0.005493  val NMSE 0.096103
+  epoch 7: train NMSE 0.005897  val NMSE 0.096238
+  epoch 8: train NMSE 0.005424  val NMSE 0.096374
+  epoch 9: train NMSE 0.006236  val NMSE 0.096204
+  epoch 10: train NMSE 0.005171  val NMSE 0.096250
+  epoch 11: train NMSE 0.005156  val NMSE 0.096137
+  epoch 12: train NMSE 0.005267  val NMSE 0.096104
+  epoch 13: train NMSE 0.004867  val NMSE 0.096142
+  epoch 14: train NMSE 0.004999  val NMSE 0.096059
+  epoch 15: train NMSE 0.004852  val NMSE 0.095862
+  epoch 16: train NMSE 0.004234  val NMSE 0.095748
+  epoch 17: train NMSE 0.004189  val NMSE 0.095660
+  epoch 18: train NMSE 0.003917  val NMSE 0.095427
+  epoch 19: train NMSE 0.003675  val NMSE 0.095613
+  epoch 20: train NMSE 0.003458  val NMSE 0.095427
+  epoch 21: train NMSE 0.003361  val NMSE 0.095303
+  epoch 22: train NMSE 0.003330  val NMSE 0.095014
+  epoch 23: train NMSE 0.003208  val NMSE 0.095249
+  epoch 24: train NMSE 0.003259  val NMSE 0.095378
+  epoch 25: train NMSE 0.003246  val NMSE 0.095276
+  epoch 26: train NMSE 0.003262  val NMSE 0.095233
+  epoch 27: train NMSE 0.003160  val NMSE 0.095213
+  epoch 28: train NMSE 0.003488  val NMSE 0.095141
+  epoch 29: train NMSE 0.003293  val NMSE 0.095172
+  epoch 30: train NMSE 0.003646  val NMSE 0.095080
+  epoch 31: train NMSE 0.003252  val NMSE 0.095037
+  early stop at epoch 31 (best val 0.094246)
+  gate val<=0.098: PASS (0.0942 vs PCA 0.0980)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r256_seed45.pt (best val 0.094246 @ epoch 1, stopped 31)
+seed 46
+  PCA@r=256 val NMSE (gate): 0.0980  artifact=cfba3018c999...
+  t=0 val NMSE (post PCA-init): 0.0980
+  encoder feature std (epoch 1): 0.9966
+  epoch 1: train NMSE 0.002442  val NMSE 0.094299
+  epoch 2: train NMSE 0.002558  val NMSE 0.094464
+  epoch 3: train NMSE 0.003074  val NMSE 0.094668
+  epoch 4: train NMSE 0.003821  val NMSE 0.094947
+  epoch 5: train NMSE 0.004465  val NMSE 0.095440
+  epoch 6: train NMSE 0.005371  val NMSE 0.095838
+  epoch 7: train NMSE 0.005503  val NMSE 0.096167
+  epoch 8: train NMSE 0.005635  val NMSE 0.096240
+  epoch 9: train NMSE 0.005098  val NMSE 0.096252
+  epoch 10: train NMSE 0.004927  val NMSE 0.096131
+  epoch 11: train NMSE 0.004926  val NMSE 0.096135
+  epoch 12: train NMSE 0.004598  val NMSE 0.096071
+  epoch 13: train NMSE 0.004353  val NMSE 0.095820
+  epoch 14: train NMSE 0.004448  val NMSE 0.095784
+  epoch 15: train NMSE 0.004191  val NMSE 0.095671
+  epoch 16: train NMSE 0.003825  val NMSE 0.095521
+  epoch 17: train NMSE 0.003612  val NMSE 0.095577
+  epoch 18: train NMSE 0.003950  val NMSE 0.095421
+  epoch 19: train NMSE 0.003811  val NMSE 0.095636
+  epoch 20: train NMSE 0.003756  val NMSE 0.095379
+  epoch 21: train NMSE 0.003708  val NMSE 0.095433
+  epoch 22: train NMSE 0.003858  val NMSE 0.095185
+  epoch 23: train NMSE 0.003556  val NMSE 0.095192
+  epoch 24: train NMSE 0.003768  val NMSE 0.095486
+  epoch 25: train NMSE 0.003580  val NMSE 0.095454
+  epoch 26: train NMSE 0.003518  val NMSE 0.095465
+  epoch 27: train NMSE 0.003476  val NMSE 0.095066
+  epoch 28: train NMSE 0.003561  val NMSE 0.095123
+  epoch 29: train NMSE 0.003562  val NMSE 0.095237
+  epoch 30: train NMSE 0.003621  val NMSE 0.095162
+  epoch 31: train NMSE 0.003541  val NMSE 0.095310
+  early stop at epoch 31 (best val 0.094299)
+  gate val<=0.098: PASS (0.0943 vs PCA 0.0980)
+  saved /Users/saad/Desktop/EIEAI-conference-paper/results/checkpoints/nmse_e3_rma_r256_seed46.pt (best val 0.094299 @ epoch 1, stopped 31)
+=== E2/E3 matched train done 2026-07-18T07:53:49Z ===

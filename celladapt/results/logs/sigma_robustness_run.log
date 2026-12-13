@@ -1,0 +1,49 @@
+e2_uma bulk=median                       k=   8: σ²=1.775e-03 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=median                       k=  32: σ²=1.775e-03 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=median                       k=  64: σ²=1.775e-03 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=median                       k= 128: σ²=1.775e-03 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=median                       k= 256: σ²=1.775e-03 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=trimmed_mean_lower_half      k=   8: σ²=9.318e-04 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=trimmed_mean_lower_half      k=  32: σ²=9.318e-04 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=trimmed_mean_lower_half      k=  64: σ²=9.318e-04 spikes=   0 capped=  0 q_rule_grid=0
+e2_uma bulk=trimmed_mean_lower_half      k= 128: σ²=9.318e-04 spikes=   4 capped=  4 q_rule_grid=4
+e2_uma bulk=trimmed_mean_lower_half      k= 256: σ²=9.318e-04 spikes=  24 capped= 24 q_rule_grid=16
+e3_rma bulk=median                       k=   8: σ²=3.192e-04 spikes=   8 capped=  8 q_rule_grid=8
+e3_rma bulk=median                       k=  32: σ²=3.192e-04 spikes=  27 capped= 27 q_rule_grid=32
+e3_rma bulk=median                       k=  64: σ²=3.192e-04 spikes=  43 capped= 43 q_rule_grid=32
+e3_rma bulk=median                       k= 128: σ²=3.192e-04 spikes=  57 capped= 57 q_rule_grid=64
+e3_rma bulk=median                       k= 256: σ²=3.192e-04 spikes=  71 capped= 71 q_rule_grid=64
+e3_rma bulk=trimmed_mean_lower_half      k=   8: σ²=7.037e-05 spikes=  68 capped=  8 q_rule_grid=8
+e3_rma bulk=trimmed_mean_lower_half      k=  32: σ²=7.037e-05 spikes=  98 capped= 32 q_rule_grid=32
+e3_rma bulk=trimmed_mean_lower_half      k=  64: σ²=7.037e-05 spikes= 110 capped= 64 q_rule_grid=64
+e3_rma bulk=trimmed_mean_lower_half      k= 128: σ²=7.037e-05 spikes= 123 capped=123 q_rule_grid=128
+e3_rma bulk=trimmed_mean_lower_half      k= 256: σ²=7.037e-05 spikes= 136 capped=128 q_rule_grid=128
+e4_raymobtime bulk=median                       k=   8: σ²=3.396e-08 spikes= 728 capped=  8 q_rule_grid=8
+e4_raymobtime bulk=median                       k=  32: σ²=3.396e-08 spikes= 784 capped= 32 q_rule_grid=32
+e4_raymobtime bulk=median                       k=  64: σ²=3.396e-08 spikes= 811 capped= 64 q_rule_grid=64
+e4_raymobtime bulk=median                       k= 128: σ²=3.396e-08 spikes= 836 capped=128 q_rule_grid=128
+e4_raymobtime bulk=median                       k= 256: σ²=3.396e-08 spikes= 864 capped=128 q_rule_grid=128
+e4_raymobtime bulk=trimmed_mean_lower_half      k=   8: σ²=1.075e-09 spikes=1039 capped=  8 q_rule_grid=8
+e4_raymobtime bulk=trimmed_mean_lower_half      k=  32: σ²=1.075e-09 spikes=1096 capped= 32 q_rule_grid=32
+e4_raymobtime bulk=trimmed_mean_lower_half      k=  64: σ²=1.075e-09 spikes=1124 capped= 64 q_rule_grid=64
+e4_raymobtime bulk=trimmed_mean_lower_half      k= 128: σ²=1.075e-09 spikes=1149 capped=128 q_rule_grid=128
+e4_raymobtime bulk=trimmed_mean_lower_half      k= 256: σ²=1.075e-09 spikes=1173 capped=128 q_rule_grid=128
+{
+  "classification_unchanged": false,
+  "classes": {
+    "e2_uma": {
+      "median": "no_spikes_dont_adapt",
+      "trimmed_mean_lower_half": "spikes_unexpected"
+    },
+    "e3_rma": {
+      "median": "structured_adapt",
+      "trimmed_mean_lower_half": "structured_adapt"
+    },
+    "e4_raymobtime": {
+      "median": "structured_adapt",
+      "trimmed_mean_lower_half": "structured_adapt"
+    }
+  }
+}
+wrote new_implementation/results/logs/sigma_robustness_latest.json
+wrote new_implementation/results/tables/sigma_robustness.md

@@ -1,0 +1,1850 @@
+{
+ "eval_type": "review_quant",
+ "created_at": "2026-10-09T01:03:47",
+ "env": "e4_raymobtime",
+ "rows": [
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 0.8100269664737982,
+   "ant": 0.5303112353044503,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 0.8100269664737982,
+   "ant": 0.525419501627784,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.19804278520246688,
+   "ant": 0.5221998742196107,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.19804278520246688,
+   "ant": 0.521862512434223,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.042601986472164274,
+   "ant": 0.5199446275530913,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.042601986472164274,
+   "ant": 0.5199280764270541,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0025814282446610408,
+   "ant": 0.5196260772125972,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0025814282446610408,
+   "ant": 0.5196260247090411,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00016235413447954412,
+   "ant": 0.5196241350817027,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00016235413447954412,
+   "ant": 0.5196241348552482,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 4.3141694875693726e-14,
+   "ant": 0.5196240491189019,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 100,
+   "q": 8,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 4.3141694875693726e-14,
+   "ant": 0.5196240491189019,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 0.6892041790289193,
+   "ant": 0.5495219494980692,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 0.6892041790289193,
+   "ant": 0.546891125599073,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.15795606406501245,
+   "ant": 0.5414313638603424,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.15795606406501245,
+   "ant": 0.5412867343102598,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.03787559785410794,
+   "ant": 0.5399810545536838,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.03787559785410794,
+   "ant": 0.5399724801473598,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.002229436565072217,
+   "ant": 0.5398395876687476,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.002229436565072217,
+   "ant": 0.5398395588770244,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.0001390307481183546,
+   "ant": 0.539837673887144,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.0001390307481183546,
+   "ant": 0.5398376737699773,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 4.2689389505234375e-14,
+   "ant": 0.5398377031732013,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 101,
+   "q": 8,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 4.2689389505234375e-14,
+   "ant": 0.5398377031732013,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 0.4650981820938186,
+   "ant": 0.5428405768116105,
+   "broadcast_bits": 65564
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 0.4650981820938186,
+   "ant": 0.5417924412599248,
+   "broadcast_bits": 65564
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.1355385991090397,
+   "ant": 0.5397910191854102,
+   "broadcast_bits": 98332
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.1355385991090397,
+   "ant": 0.5396839580673025,
+   "broadcast_bits": 98332
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.03555950001438058,
+   "ant": 0.5391499778242737,
+   "broadcast_bits": 131100
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.03555950001438058,
+   "ant": 0.5391424777418982,
+   "broadcast_bits": 131100
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0021197385521796643,
+   "ant": 0.5390958342529955,
+   "broadcast_bits": 196636
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0021197385521796643,
+   "ant": 0.5390958079222438,
+   "broadcast_bits": 196636
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00013702371980465862,
+   "ant": 0.5390949094059844,
+   "broadcast_bits": 262172
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00013702371980465862,
+   "ant": 0.5390949092874622,
+   "broadcast_bits": 262172
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 4.371376714135432e-14,
+   "ant": 0.5390948480063109,
+   "broadcast_bits": 524316
+  },
+  {
+   "k": 8,
+   "subset_seed": 102,
+   "q": 4,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 4.371376714135432e-14,
+   "ant": 0.5390948480063107,
+   "broadcast_bits": 524316
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 0.7148244013300914,
+   "ant": 0.535349760120767,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 0.7148244013300914,
+   "ant": 0.5326107559523576,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.20522216229168133,
+   "ant": 0.5297497720133808,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.20522216229168133,
+   "ant": 0.5295100191394109,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.04968136886675721,
+   "ant": 0.528532830588029,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.04968136886675721,
+   "ant": 0.5285189184792987,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.002934532181629668,
+   "ant": 0.5283851491843308,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.002934532181629668,
+   "ant": 0.5283851020271616,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00017703711042932511,
+   "ant": 0.5283841768840043,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00017703711042932511,
+   "ant": 0.5283841767239993,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 4.2277457588860054e-14,
+   "ant": 0.5283841900177121,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 103,
+   "q": 8,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 4.2277457588860054e-14,
+   "ant": 0.5283841900177121,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 0.6038808936458069,
+   "ant": 0.5493338511661933,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 0.6038808936458069,
+   "ant": 0.5476892089146767,
+   "broadcast_bits": 131128
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.183018183284396,
+   "ant": 0.545467735718033,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.183018183284396,
+   "ant": 0.5453144344177929,
+   "broadcast_bits": 196664
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.04488058416710732,
+   "ant": 0.5446871410609311,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.04488058416710732,
+   "ant": 0.5446782882739046,
+   "broadcast_bits": 262200
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0026290321591588943,
+   "ant": 0.5446230503698299,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0026290321591588943,
+   "ant": 0.5446230189104291,
+   "broadcast_bits": 393272
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00017317456972987833,
+   "ant": 0.5446223365155092,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00017317456972987833,
+   "ant": 0.5446223363913099,
+   "broadcast_bits": 524344
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 4.260363348396226e-14,
+   "ant": 0.5446222860266403,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 8,
+   "subset_seed": 104,
+   "q": 8,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 4.260363348396226e-14,
+   "ant": 0.5446222860266403,
+   "broadcast_bits": 1048632
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.2011745596269692,
+   "ant": 0.5041058541473011,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.2011745596269692,
+   "ant": 0.4965941654038897,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.2736443455324753,
+   "ant": 0.48270455378590343,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.2736443455324753,
+   "ant": 0.4821793952473145,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.06134475094238018,
+   "ant": 0.4792840291927156,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.06134475094238018,
+   "ant": 0.47925750327536665,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.00365846454631522,
+   "ant": 0.4788053284661888,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.00365846454631522,
+   "ant": 0.4788052478123712,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00023299888490256452,
+   "ant": 0.47880424312099606,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00023299888490256452,
+   "ant": 0.4788042427866079,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 3.6327281846513604e-14,
+   "ant": 0.4788042058314467,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 100,
+   "q": 32,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 3.6327281846513604e-14,
+   "ant": 0.47880420583144667,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.1805771412637145,
+   "ant": 0.4950655934695165,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.1805771412637145,
+   "ant": 0.48766367709233666,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.2540257948944703,
+   "ant": 0.4736139000118772,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.2540257948944703,
+   "ant": 0.4732263159698595,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.057693963927370515,
+   "ant": 0.4700405804200907,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.057693963927370515,
+   "ant": 0.47002168045353176,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0035576129137000066,
+   "ant": 0.46972689517646515,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0035576129137000066,
+   "ant": 0.4697268241769328,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00022184441239184765,
+   "ant": 0.46972396445005066,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00022184441239184765,
+   "ant": 0.4697239641705584,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 3.643126043352604e-14,
+   "ant": 0.46972396607633427,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 101,
+   "q": 32,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 3.643126043352604e-14,
+   "ant": 0.46972396607633427,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.4887747826128703,
+   "ant": 0.4886225096443569,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.4887747826128703,
+   "ant": 0.47730116466691674,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.3612758297923319,
+   "ant": 0.46084333364239943,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.3612758297923319,
+   "ant": 0.4601669680883286,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.08035206378308332,
+   "ant": 0.4563051635120538,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.08035206378308332,
+   "ant": 0.45626817439406775,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.004961509879988067,
+   "ant": 0.4558239941298686,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.004961509879988067,
+   "ant": 0.4558238564150189,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00029488345445112605,
+   "ant": 0.4558223291880887,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00029488345445112605,
+   "ant": 0.45582232870424727,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 3.712135194719834e-14,
+   "ant": 0.45582244615063394,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 102,
+   "q": 32,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 3.712135194719834e-14,
+   "ant": 0.455822446150634,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.330032761687858,
+   "ant": 0.46731611236730014,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.330032761687858,
+   "ant": 0.4576256635077083,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.3132097249354906,
+   "ant": 0.44091980226429295,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.3132097249354906,
+   "ant": 0.4403166814462785,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.07046681295013042,
+   "ant": 0.43649502213534663,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.07046681295013042,
+   "ant": 0.43646290064185495,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.004216639618997965,
+   "ant": 0.43599091759945807,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.004216639618997965,
+   "ant": 0.4359908138637055,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00025800393394678615,
+   "ant": 0.4359882822125803,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00025800393394678615,
+   "ant": 0.43598828182290794,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 3.625627224174736e-14,
+   "ant": 0.4359881730024597,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 103,
+   "q": 32,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 3.625627224174736e-14,
+   "ant": 0.4359881730024596,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.1612680435802194,
+   "ant": 0.4869223521675576,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.1612680435802194,
+   "ant": 0.4797046856040557,
+   "broadcast_bits": 524512
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.25512216107732216,
+   "ant": 0.46629281697321856,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.25512216107732216,
+   "ant": 0.46592208976636096,
+   "broadcast_bits": 786656
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.05646011640683314,
+   "ant": 0.46317610972361234,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.05646011640683314,
+   "ant": 0.4631571272241937,
+   "broadcast_bits": 1048800
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.003635911404383562,
+   "ant": 0.46284914456265136,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.003635911404383562,
+   "ant": 0.4628490704422918,
+   "broadcast_bits": 1573088
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.0002157477809713286,
+   "ant": 0.4628462059236317,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.0002157477809713286,
+   "ant": 0.4628462056491925,
+   "broadcast_bits": 2097376
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 3.5617196629680706e-14,
+   "ant": 0.46284624415159337,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 32,
+   "subset_seed": 104,
+   "q": 32,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 3.5617196629680706e-14,
+   "ant": 0.46284624415159337,
+   "broadcast_bits": 4194528
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 2.0034189554985895,
+   "ant": 0.4114271075994981,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 2.0034189554985895,
+   "ant": 0.38925522005047253,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.4580072593376573,
+   "ant": 0.35285543116686524,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.4580072593376573,
+   "ant": 0.35132707359216,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.11159901112993532,
+   "ant": 0.345788386547594,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.11159901112993532,
+   "ant": 0.3456906768553783,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.006846010497577282,
+   "ant": 0.34491155976084353,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.006846010497577282,
+   "ant": 0.3449111967306789,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.0004205640771257692,
+   "ant": 0.34490343257233963,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.0004205640771257692,
+   "ant": 0.3449034311999197,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 2.065178002739307e-14,
+   "ant": 0.3449035076631732,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 100,
+   "q": 128,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 2.065178002739307e-14,
+   "ant": 0.3449035076631732,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 1.887358667593433,
+   "ant": 0.38439117434513215,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 1.887358667593433,
+   "ant": 0.36265035887851127,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.4398535148934227,
+   "ant": 0.320719737154933,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.4398535148934227,
+   "ant": 0.3192738052936053,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.10629054523549376,
+   "ant": 0.3127835953408764,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.10629054523549376,
+   "ant": 0.3126906948860353,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0063552017249321364,
+   "ant": 0.3119059413669268,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0063552017249321364,
+   "ant": 0.311905634729913,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00040963082759728955,
+   "ant": 0.3118997824177282,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00040963082759728955,
+   "ant": 0.31189978112033107,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 2.060310797303121e-14,
+   "ant": 0.31189966502371785,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 101,
+   "q": 128,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 2.060310797303121e-14,
+   "ant": 0.3118996650237178,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 2.0670480489132235,
+   "ant": 0.3858634962731681,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 2.0670480489132235,
+   "ant": 0.3623130376367221,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.48673186164733606,
+   "ant": 0.3255734613667541,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.48673186164733606,
+   "ant": 0.3240121869179609,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.1215140724617273,
+   "ant": 0.31767791998450695,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.1215140724617273,
+   "ant": 0.31758239129169635,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.00748385120471975,
+   "ant": 0.31678952547225925,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.00748385120471975,
+   "ant": 0.31678916722876505,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.0004592352142435606,
+   "ant": 0.31678124376796407,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.0004592352142435606,
+   "ant": 0.3167812423761536,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 1.9824980555931974e-14,
+   "ant": 0.31678101613202114,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 102,
+   "q": 128,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 1.9824980555931974e-14,
+   "ant": 0.31678101613202114,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 2.0022146372595833,
+   "ant": 0.3856679243186083,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 2.0022146372595833,
+   "ant": 0.3630246583278865,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.4610191938188209,
+   "ant": 0.32100144689595117,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.4610191938188209,
+   "ant": 0.31959028628325153,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.11102982053415231,
+   "ant": 0.31262578087460235,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.11102982053415231,
+   "ant": 0.3125352504100987,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.0066044014336878445,
+   "ant": 0.3117424272183634,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.0066044014336878445,
+   "ant": 0.311742113169625,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.00041684194503710986,
+   "ant": 0.31173071670331004,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.00041684194503710986,
+   "ant": 0.31173071545972264,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 2.105670055596222e-14,
+   "ant": 0.31173051953602177,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 103,
+   "q": 128,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 2.105670055596222e-14,
+   "ant": 0.31173051953602177,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "transpose",
+   "orth_err": 2.013186575035753,
+   "ant": 0.35839852305689074,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 4,
+   "decoder": "reorth",
+   "orth_err": 2.013186575035753,
+   "ant": 0.33462341137314294,
+   "broadcast_bits": 2098048
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "transpose",
+   "orth_err": 0.4660723250335671,
+   "ant": 0.29732357101032875,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 6,
+   "decoder": "reorth",
+   "orth_err": 0.4660723250335671,
+   "ant": 0.29586783544818174,
+   "broadcast_bits": 3146624
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "transpose",
+   "orth_err": 0.11173715557011576,
+   "ant": 0.2898031238825231,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 8,
+   "decoder": "reorth",
+   "orth_err": 0.11173715557011576,
+   "ant": 0.28971288362450265,
+   "broadcast_bits": 4195200
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "transpose",
+   "orth_err": 0.006875789047887033,
+   "ant": 0.2889597467698657,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 12,
+   "decoder": "reorth",
+   "orth_err": 0.006875789047887033,
+   "ant": 0.2889594062623061,
+   "broadcast_bits": 6292352
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "transpose",
+   "orth_err": 0.0004293893885621368,
+   "ant": 0.2889534193027065,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": 16,
+   "decoder": "reorth",
+   "orth_err": 0.0004293893885621368,
+   "ant": 0.2889534179618722,
+   "broadcast_bits": 8389504
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": null,
+   "decoder": "transpose",
+   "orth_err": 1.9114079018101443e-14,
+   "ant": 0.28895344391859534,
+   "broadcast_bits": 16778112
+  },
+  {
+   "k": 128,
+   "subset_seed": 104,
+   "q": 128,
+   "b_w": null,
+   "decoder": "reorth",
+   "orth_err": 1.9114079018101443e-14,
+   "ant": 0.28895344391859534,
+   "broadcast_bits": 16778112
+  }
+ ],
+ "args": {
+  "exp": "quant",
+  "env": "e4",
+  "envs": [
+   "e4",
+   "e2",
+   "e3"
+  ],
+  "k": [
+   8,
+   32,
+   128
+  ],
+  "seeds": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "bc": 16,
+  "bw": [
+   4,
+   6,
+   8,
+   12,
+   16,
+   null
+  ],
+  "snr": [
+   0.0,
+   10.0,
+   20.0,
+   null
+  ],
+  "deff": [
+   1.0
+  ],
+  "shrink_kmax": 512,
+  "grassmann": true,
+  "skip_gate": false,
+  "quick": false
+ }
+}

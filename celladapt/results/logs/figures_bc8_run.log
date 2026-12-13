@@ -1,0 +1,6 @@
+figures from swap log: cell_swap_bc8_latest.json (b_c=8)
+wrote fig3_oracle_swap.pdf
+wrote fig4_nmse_vs_k.pdf, fig6_cost_distortion.pdf
+wrote fig5_qstar_vs_spikes.pdf
+wrote fig5_qstar_vs_shift.pdf (legacy outside-energy axis)
+wrote fig_bc_sweep.pdf

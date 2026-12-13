@@ -1,0 +1,7 @@
+{
+  "fit_env": "e3_rma",
+  "num_train_users": 350,
+  "num_users_total": 500,
+  "seed_split": 42,
+  "raw_h_sha256": "915d6952fc3946d0713016d9198b96717f4cb593e4d7449392f51108c476caa4"
+}

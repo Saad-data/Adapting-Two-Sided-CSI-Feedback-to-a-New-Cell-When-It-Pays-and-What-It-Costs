@@ -1,0 +1,26 @@
+BLOCKER: E2 train pool has only 350 users (E1 train 1400). Guide n=700/1350 requires regenerating ~1000 E2 users with Sionna and re-freezing the E2 manifest before those points can be run.
+train E1_fit n=175 subset_seed=200
+  E2 test NMSE=0.8318
+train E1_fit n=175 subset_seed=201
+  E2 test NMSE=0.8531
+train E1_fit n=175 subset_seed=202
+  E2 test NMSE=0.8436
+train E2_fit n=175 subset_seed=200
+  E2 test NMSE=0.8270
+train E2_fit n=175 subset_seed=201
+  E2 test NMSE=0.8115
+train E2_fit n=175 subset_seed=202
+  E2 test NMSE=0.8010
+train E1_fit n=350 subset_seed=200
+  E2 test NMSE=0.7301
+train E1_fit n=350 subset_seed=201
+  E2 test NMSE=0.7173
+train E1_fit n=350 subset_seed=202
+  E2 test NMSE=0.7154
+train E2_fit n=350 subset_seed=200
+  E2 test NMSE=0.7173
+train E2_fit n=350 subset_seed=201
+  E2 test NMSE=0.7163
+train E2_fit n=350 subset_seed=202
+  E2 test NMSE=0.7142
+wrote results/logs/phase4_e2_learning_curves_latest.json

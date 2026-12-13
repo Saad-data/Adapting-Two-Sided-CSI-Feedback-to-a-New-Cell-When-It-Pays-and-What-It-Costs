@@ -1,0 +1,7 @@
+D′ seed=42 transform=0.1596 antenna=0.3252 epochs=181
+D′ seed=43 transform=0.1573 antenna=0.3234 epochs=198
+D′ seed=44 transform=0.1561 antenna=0.3211 epochs=228
+D′ seed=45 transform=0.1637 antenna=0.3282 epochs=196
+D′ seed=46 transform=0.1591 antenna=0.3253 epochs=248
+wrote results/logs/dprime_antenna_r128_latest.json
+D′ antenna 0.3246 ± 0.0023 | transform replay 0.1592 ± 0.0026

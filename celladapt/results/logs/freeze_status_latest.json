@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-10-15T13:43:59.587114+00:00",
+  "git_head": "c2243965febf00cebb824a513dae0891fd7ef8eb",
+  "repo_root": "/Users/saad/Desktop/EIEAI-conference-paper",
+  "pools": {
+    "env": "e4_raymobtime",
+    "included_train": 2115,
+    "collect_pool": 2027,
+    "holdout_episodes": [
+      34,
+      41
+    ],
+    "holdout_users": 88,
+    "included_test": 1007,
+    "k_max": 2027,
+    "episode_blocked": true
+  },
+  "raw_h": "/Users/saad/Desktop/EIEAI-conference-paper/data/raw/e4_raymobtime/H.npy",
+  "manifest": "/Users/saad/Desktop/EIEAI-conference-paper/data/manifests/e4_raymobtime_manifest.json",
+  "note": "Parent pipeline frozen for cell-level subspace adaptation paper."
+}

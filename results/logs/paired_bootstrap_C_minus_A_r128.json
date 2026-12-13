@@ -1,0 +1,28 @@
+{
+  "eval_type": "paired_bootstrap",
+  "created_at": "2026-07-18T07:42:55.503779+00:00",
+  "env": "e4_raymobtime",
+  "cell_a": "C",
+  "cell_b": "A",
+  "log_a": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "log_b": "results/logs/e4_v2_factorial_transfer_r128_latest.json",
+  "num_test_users": 321,
+  "point_estimate_mean_a_minus_b": -0.09810544400943032,
+  "bootstrap_95ci": {
+    "lo": -0.14801240187749998,
+    "hi": -0.057684499546817446,
+    "n_boot": 2000,
+    "unit": "episode",
+    "n_units": 8,
+    "block_ids": [
+      7,
+      8,
+      11,
+      14,
+      15,
+      20,
+      28,
+      45
+    ]
+  }
+}
